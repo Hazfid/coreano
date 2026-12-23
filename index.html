@@ -27,6 +27,23 @@
   .menu small { font-size:14px; color:var(--suave); }
   .menu .continuar { background:var(--acento); border-color:var(--acento); color:var(--fondo); }
   .menu .continuar .icono, .menu .continuar small { color:inherit; }
+  /* Mosaico: ícono grande arriba y nombre corto abajo */
+  .menu.mosaico { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .menu.mosaico.dos { grid-template-columns:1fr 1fr; }
+  .menu.mosaico button { flex-direction:column; justify-content:center; gap:10px; text-align:center; padding:14px 2px; border-radius:18px; min-height:clamp(118px, 21vh, 160px); --tono:var(--acento); }
+  .menu.mosaico .icono, .menu.mosaico .num .icono { width:68px; height:68px; border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:38px; line-height:1; color:var(--tono); background:color-mix(in srgb, var(--tono) 16%, transparent); }
+  .menu.mosaico .num .icono { font-size:28px; }
+  .menu.mosaico .texto { flex:none; max-width:100%; }
+  .menu.mosaico b { font-size:clamp(13px, 3.7vw, 16px); line-height:1.25; }
+  .menu.mosaico.dos b { font-size:16px; padding:0 6px; }
+  .menu.mosaico small { display:none; }
+  .menu.mosaico .aprender { --tono:#b4552d; }
+  .menu.mosaico .propio { --tono:#2f7d5b; }
+  :root[data-tema="oscuro"] .menu.mosaico .aprender { --tono:#f0a27c; }
+  :root[data-tema="oscuro"] .menu.mosaico .propio { --tono:#7fd0a8; }
+  .menu.mosaico .continuar { grid-column:1 / -1; flex-direction:row; justify-content:flex-start; text-align:left; min-height:0; padding:12px 16px; gap:14px; }
+  .menu.mosaico .continuar .icono { width:auto; height:auto; background:none; color:inherit; font-size:28px; }
+  .menu.mosaico .continuar small { display:block; }
   .enunciado { font-size:18px; margin:0 0 14px; }
   .modelo { text-align:center; font-size:44px; font-weight:600; line-height:1.25; margin:6px 0 18px; overflow-wrap:anywhere; }
   .modelo.media { font-size:28px; }
@@ -185,7 +202,7 @@
   <!-- INICIO -->
   <section id="vista-inicio">
     <h2 class="pregunta">¿Qué quieres hacer?</h2>
-    <div class="menu" id="menu"></div>
+    <div class="menu mosaico" id="menu"></div>
   </section>
 
   <!-- ELEGIR TEMA -->
@@ -197,7 +214,7 @@
   <!-- EJERCICIOS -->
   <section id="vista-ejercicios" class="oculto">
     <label class="selector" style="margin-top:6px">Tema <select id="sel-ej"></select></label>
-    <div class="menu" id="menu-ejercicios"></div>
+    <div class="menu mosaico dos" id="menu-ejercicios"></div>
   </section>
   <section id="vista-ejercicio" class="oculto">
     <div class="progreso"><span id="ej-progreso"></span><span id="ej-puntos"></span></div>
@@ -1396,13 +1413,13 @@ const EJERCICIOS = {
   unir: { icono:IC.unir, titulo:"Une con líneas", detalle:"Junta cada palabra con su pareja" },
   iguales: { icono:IC.iguales, titulo:"Marca las iguales", detalle:"Encuentra todas las que son como el modelo" },
   escuchar: { icono:IC.oir, titulo:"Escucha y marca", detalle:"Oye la palabra y elige cuál es" },
-  sistema: { icono:"123", titulo:"¿Cuál número uso?", detalle:"Nativo o chino-coreano: hora, edad, dinero, fechas", solo:"n:" },
+  sistema: { icono:"123", titulo:"¿Cuál número uso?", detalle:"Nativo o chino-coreano: hora, edad, dinero, fechas", solo:"n:", clase:"num" },
   final: { icono:"받", titulo:"¿Cómo suena al final?", detalle:"Elige el sonido del batchim", solo:"b:" },
   particula: { icono:"은", titulo:"¿Qué partícula va?", detalle:"은 o 는, 이 o 가, 을 o 를, 이에요 o 예요", solo:"b:" },
   nivel: { icono:"요", titulo:"Casual, cortés o formal", detalle:"Elige la frase que va con cada persona", solo:["p:", "v:"] }
 };
 function mostrarEjercicios() {
-  pintarMenu("menu-ejercicios", Object.entries(EJERCICIOS).filter(([, e]) => !e.solo || [].concat(e.solo).some(s => filtroEj.startsWith(s))).map(([k, e]) => [e.icono, e.titulo, e.detalle, () => empezarEjercicio(k)]));
+  pintarMenu("menu-ejercicios", Object.entries(EJERCICIOS).filter(([, e]) => !e.solo || [].concat(e.solo).some(s => filtroEj.startsWith(s))).map(([k, e]) => [e.icono, e.titulo, e.detalle, () => empezarEjercicio(k), e.clase]));
 }
 function elegirTemaEj(f) {
   document.getElementById("sel-ej").value = filtroEj = f;
@@ -1644,13 +1661,13 @@ function mostrarInicio() {
   if (hechas && cola.length) op.push([IC.seguir, "Continuar donde me quedé", `${sel ? sel.textContent.replace(/ \(\d+\)$/, "") : ""}: ${hechas} de ${total}`, () => irA("estudiar"), "continuar"]);
   op.push([IC.libro, "Estudiar", "Tarjetas de todas tus palabras o por tema", () => irA("temas")],
     [IC.lapiz, "Ejercicios", "Marcar, unir con líneas, escuchar", () => irA("ejercicios")],
-    ["한", "Aprender el hangul", "El alfabeto: 40 letras con sonido", () => irA("hangul")],
-    ["받", "Aprender el batchim", "La consonante de abajo: cómo suena", () => irA("batchim")],
-    ["123", "Aprender los números", "Las dos formas de contar", () => irA("numeros"), "num"],
-    ["저", "Aprender los pronombres", "Yo, tú, esto, aquí, quién…", () => irA("pronombres"), "num"],
-    ["해", "Aprender los verbos", "Conjugar: casual, cortés y formal", () => irA("verbos")],
-    [IC.mas, "Agregar una palabra", "Escribirla a mano", () => { modoAgregar(); abrirAgregar(false); }],
-    [IC.ajustes, "Configuración", "Cargar un Excel y ver mis palabras", () => irA("config")]);
+    ["한", "Hangul", "El alfabeto: 40 letras con sonido", () => irA("hangul"), "aprender"],
+    ["받", "Batchim", "La consonante de abajo: cómo suena", () => irA("batchim"), "aprender"],
+    ["123", "Números", "Las dos formas de contar", () => irA("numeros"), "num aprender"],
+    ["저", "Pronombres", "Yo, tú, esto, aquí, quién…", () => irA("pronombres"), "aprender"],
+    ["해", "Verbos", "Conjugar: casual, cortés y formal", () => irA("verbos"), "aprender"],
+    [IC.mas, "Agregar", "Escribir una palabra a mano", () => { modoAgregar(); abrirAgregar(false); }, "propio"],
+    [IC.ajustes, "Configuración", "Cargar un Excel y ver mis palabras", () => irA("config"), "propio"]);
   pintarMenu("menu", op);
 }
 function mostrarConfig() {
