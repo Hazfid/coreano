@@ -1,6 +1,6 @@
 // Guarda la app en el equipo para que abra sin internet.
 // armar_web.ps1 cambia la versión sola cuando cambia el contenido.
-const VERSION = "tarjetas-coreano-f352544bac";
+const VERSION = "tarjetas-coreano-e72fdb93a9";
 const ARCHIVOS = ["./", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-maskable-512.png", "icono-180.png"];
 
 self.addEventListener("install", e => {
