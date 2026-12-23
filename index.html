@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a5f">
+<title>Tarjetas de coreano</title>
+<style>
+  :root { --azul:#1f3a5f; --acento:#1f3a5f; --fondo:#f4f1ea; --tarjeta:#fff; --borde:#ddd6c8; --texto:#222; --suave:#6b6457; --verde:#2e7d4f; --rojo:#b23b3b; color-scheme:light; }
+  :root[data-tema="oscuro"] { --azul:#172a44; --acento:#8fb4e3; --fondo:#14171c; --tarjeta:#1f242c; --borde:#363d48; --texto:#e8e6e1; --suave:#a3a09a; --verde:#3a8f5f; --rojo:#c04848; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--texto); transition:background .2s, color .2s; }
+  .tema { background:transparent; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:5px 9px; font-size:16px; cursor:pointer; margin-left:4px; }
+  button { color:inherit; }
+  header { background:var(--azul); color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  header { position:sticky; top:0; z-index:5; min-height:56px; }
+  header h1 { flex:1; }
+  #btn-volver { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:7px 12px; font-size:15px; cursor:pointer; }
+  .pregunta { font-size:24px; margin:10px 0 16px; }
+  .menu { display:grid; gap:12px; }
+  .menu button { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--tarjeta); border:2px solid var(--borde); border-radius:14px; padding:14px; cursor:pointer; font-family:inherit; }
+  .menu button:hover { border-color:var(--acento); }
+  .menu .icono { font-size:28px; width:44px; text-align:center; flex:none; font-weight:600; color:var(--acento); }
+  .menu .num .icono { font-size:20px; }
+  .menu .texto { flex:1; }
+  .menu b { display:block; font-size:17px; }
+  .menu small { font-size:14px; color:var(--suave); }
+  .menu .continuar { background:var(--acento); border-color:var(--acento); color:var(--fondo); }
+  .menu .continuar .icono, .menu .continuar small { color:inherit; }
+  .enunciado { font-size:18px; margin:0 0 14px; }
+  .modelo { text-align:center; font-size:44px; font-weight:600; line-height:1.25; margin:6px 0 18px; overflow-wrap:anywhere; }
+  .modelo.media { font-size:28px; }
+  .modelo img { display:block; margin:0 auto; max-width:100%; max-height:190px; border-radius:12px; }
+  .opciones { display:grid; gap:10px; }
+  .opciones.cuadro { grid-template-columns:repeat(3,1fr); }
+  .opciones.cuadro.ancho { grid-template-columns:1fr 1fr; }
+  .opciones button { background:var(--tarjeta); border:2px solid var(--borde); border-radius:12px; padding:14px 10px; font-size:19px; font-family:inherit; cursor:pointer; min-height:56px; }
+  .opciones.cuadro button { font-size:24px; font-weight:600; }
+  .opciones.cuadro.letras-sueltas button { font-size:36px; }
+  .opciones button.sel { border-color:var(--acento); box-shadow:0 0 0 2px var(--acento); }
+  .opciones button.bien, .unir button.bien { border-color:var(--verde); background:var(--verde); color:#fff; box-shadow:none; }
+  .opciones button.mal, .unir button.mal { border-color:var(--rojo); background:var(--rojo); color:#fff; box-shadow:none; }
+  .opciones button.falto { border:2px dashed var(--verde); }
+  .aviso { min-height:26px; margin:14px 0 10px; font-size:16px; text-align:center; line-height:1.45; }
+  .ancho-total { width:100%; }
+  .unir { position:relative; display:grid; grid-template-columns:1fr 1fr; column-gap:64px; }
+  .unir .col { display:grid; gap:12px; grid-auto-rows:1fr; }
+  .unir svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .unir line { stroke-width:4; stroke-linecap:round; stroke:var(--acento); }
+  .unir line.bien { stroke:var(--verde); } .unir line.mal { stroke:var(--rojo); }
+  .unir button { position:relative; background:var(--tarjeta); border:2px solid var(--borde); border-radius:12px; padding:8px; min-height:68px; font-size:17px; font-family:inherit; cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none; overflow-wrap:anywhere; }
+  .unir .izq button { font-size:20px; font-weight:600; }
+  .unir button.sel { border-color:var(--acento); box-shadow:0 0 0 2px var(--acento); }
+  .unir button::after { content:""; position:absolute; top:50%; width:12px; height:12px; margin-top:-6px; border-radius:50%; background:var(--acento); }
+  .unir .izq button::after { right:-20px; } .unir .der button::after { left:-20px; }
+  .unir button > * { pointer-events:none; }
+  .unir img { max-width:100%; max-height:64px; border-radius:8px; display:block; margin:0 auto; }
+  .repaso { text-align:left; margin:16px 0; }
+  #bloque.solo { border:none; padding-top:0; } #bloque.solo summary { display:none; }
+  header h1 { font-size:18px; margin:0; }
+  main { max-width:560px; margin:0 auto; padding:16px; }
+  .progreso { font-size:14px; color:var(--suave); margin-bottom:8px; display:flex; justify-content:space-between; }
+  .barra { height:6px; background:var(--borde); border-radius:3px; overflow:hidden; margin-bottom:16px; }
+  .barra div { height:100%; background:var(--verde); width:0; transition:width .3s; }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:16px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  .ic { width:1.15em; height:1.15em; vertical-align:-.22em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .foto { display:block; max-width:100%; max-height:220px; margin:4px auto 0; border-radius:12px; }
+  .palabra { font-size:52px; text-align:center; margin:8px 0 4px; font-weight:600; }
+  .escuchar { display:block; margin:0 auto 16px; background:none; border:1px solid var(--borde); border-radius:20px; padding:6px 14px; cursor:pointer; font-size:14px; }
+  details { border-top:1px solid var(--borde); padding:10px 2px; }
+  details:last-of-type { border-bottom:1px solid var(--borde); }
+  summary { cursor:pointer; font-weight:600; color:var(--acento); list-style:none; display:flex; justify-content:space-between; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"＋"; color:var(--suave); }
+  details[open] summary::after { content:"－"; }
+  .contenido { padding-top:8px; line-height:1.5; }
+  .palabra.larga { font-size:38px; }
+  .trozo { white-space:nowrap; display:inline-block; cursor:pointer; border-radius:8px; padding:0 3px; transition:background .15s, color .15s; -webkit-tap-highlight-color:transparent; }
+  .trozo:hover { background:rgba(127,127,127,.12); }
+  .trozo.marcado { background:var(--rojo); color:#fff; }
+  .mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mini-grid .ancha { grid-column:1 / -1; }
+  .mini { display:grid; perspective:800px; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent; }
+  .mini-in { display:grid; transition:transform .45s; transform-style:preserve-3d; min-height:96px; }
+  .mini.volteada .mini-in { transform:rotateY(180deg); }
+  .cara { grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:2px solid var(--acento); border-radius:12px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12px; line-height:1.4; }
+  .cara.frente { background:var(--acento); color:#fff; font-weight:600; font-size:17px; }
+  .cara.frente small { font-weight:400; font-size:12px; opacity:.85; margin-top:4px; }
+  .cara.atras { background:var(--tarjeta); transform:rotateY(180deg); font-size:18px; }
+  .cara.atras .titulo-mini { font-size:12px; color:var(--suave); margin-bottom:4px; }
+  :root[data-tema="oscuro"] .cara.frente { color:#14171c; }
+  .ejemplo-ko { font-size:20px; }
+  .ejemplo-es { color:var(--suave); }
+  .botones { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .botones button { padding:14px; font-size:16px; border:none; border-radius:12px; color:#fff; cursor:pointer; font-weight:600; }
+  .no { background:var(--rojo); } .si { background:var(--verde); }
+  .abrir-todo { background:none; border:none; color:var(--acento); cursor:pointer; font-size:14px; padding:0; margin-bottom:4px; }
+  .fin { text-align:center; padding:30px 10px; }
+  .fin button, .principal { background:var(--acento); color:#fff; border:none; border-radius:10px; padding:12px 18px; font-size:16px; cursor:pointer; }
+  form label { display:block; font-size:14px; font-weight:600; margin:12px 0 4px; }
+  form .ayuda { font-weight:400; color:var(--suave); font-size:13px; }
+  input, textarea { width:100%; padding:10px; border:1px solid var(--borde); border-radius:8px; font-size:16px; font-family:inherit; background:var(--tarjeta); color:var(--texto); }
+  textarea { min-height:70px; }
+  .lista-item { display:flex; justify-content:space-between; align-items:center; background:var(--tarjeta); border:1px solid var(--borde); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .lista-item .ko { font-size:20px; font-weight:600; margin-right:8px; }
+  .lista-item button { background:none; border:none; color:var(--rojo); cursor:pointer; font-size:14px; }
+  .acciones { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  .acciones button, .acciones label.boton { background:var(--tarjeta); border:1px solid var(--borde); border-radius:8px; padding:8px 12px; cursor:pointer; font-size:14px; }
+  .selector { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:14px; font-weight:600; }
+  select { flex:1; min-width:0; padding:10px; border:1px solid var(--borde); border-radius:8px; font-size:16px; font-family:inherit; background:var(--tarjeta); color:var(--texto); }
+  .etiqueta { text-align:center; font-size:13px; color:var(--suave); }
+  .palabra.letra { font-size:104px; line-height:1.15; }
+  .grupo { margin-bottom:22px; }
+  .grupo-cab { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px; }
+  .grupo-cab h2 { font-size:17px; margin:0; }
+  .grupo-cab button { background:none; border:1px solid var(--acento); color:var(--acento); border-radius:8px; padding:6px 12px; font-size:14px; cursor:pointer; white-space:nowrap; }
+  .grupo p, .nota { font-size:14px; color:var(--suave); margin:0 0 10px; line-height:1.45; }
+  .letras { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .letras button { background:var(--tarjeta); border:2px solid var(--borde); border-radius:12px; padding:8px 2px; cursor:pointer; font-family:inherit; }
+  .letras button b { display:block; font-size:32px; line-height:1.2; }
+  .letras button span { font-size:13px; color:var(--rojo); }
+  :root[data-tema="oscuro"] .letras button span { color:#f08a8a; }
+  .letras button.elegida { border-color:var(--acento); background:var(--acento); color:var(--fondo); }
+  .letras button.elegida span, :root[data-tema="oscuro"] .letras button.elegida span { color:inherit; }
+  .letras.con-nombre { grid-template-columns:repeat(3,1fr); }
+  .letras.con-nombre button { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:4px; padding:8px 6px; }
+  .letras .nombre { font-size:15px; line-height:1.3; color:inherit; }
+  .letras .nombre small { display:block; font-size:12px; color:var(--suave); }
+  .letras .elegida .nombre small { color:inherit; }
+  .letras button .nombre, :root[data-tema="oscuro"] .letras button .nombre { color:inherit; }
+  .letras.numeros b { font-size:24px; min-width:32px; }
+  .letras.numeros .nombre { font-size:18px; font-weight:600; }
+  .letras.numeros .nombre small { font-weight:400; }
+  .botones-num { display:flex; gap:8px; margin:0 0 12px; }
+  .botones-num button { flex:1; background:none; border:1px solid var(--acento); color:var(--acento); border-radius:8px; padding:9px; font-size:15px; cursor:pointer; }
+  .tabla-pron { display:grid; gap:6px; }
+  .tabla-pron .fila { display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; align-items:center; gap:4px; background:var(--tarjeta); border:2px solid var(--borde); border-radius:12px; padding:7px 8px; cursor:pointer; font-family:inherit; text-align:center; width:100%; }
+  .tabla-pron .cab { background:none; border:none; padding:0 8px; font-size:13px; font-weight:600; color:var(--suave); cursor:default; }
+  .tabla-pron .es { text-align:left; font-weight:600; font-size:14px; line-height:1.25; }
+  .tabla-pron .ko { font-size:17px; font-weight:600; line-height:1.25; overflow-wrap:anywhere; }
+  .tabla-pron .ko small { display:block; font-size:11px; font-weight:400; color:var(--suave); }
+  .tabla-pron .fila.elegida { border-color:var(--acento); background:var(--acento); color:var(--fondo); }
+  .tabla-pron .fila.elegida small { color:inherit; }
+  #vista-numeros, #vista-hangul, #vista-batchim { padding-bottom:210px; }
+  .tabla-pron.tres .fila { grid-template-columns:1.1fr 1fr 1fr; }
+  #vista-pronombres, #vista-verbos { padding-bottom:300px; }
+  .tabla-pron.verbos .ko { font-size:15px; overflow-wrap:normal; word-break:keep-all; }
+  .tabla-pron.verbos .fila { grid-template-columns:1fr 1fr 1.1fr 1.2fr; }
+  .tabla-pron .es small { display:block; font-size:12px; font-weight:400; color:var(--suave); }
+  .tabla-pron .fila.elegida .es small { color:inherit; }
+  #ficha { position:fixed; left:0; right:0; bottom:0; background:var(--tarjeta); border-top:2px solid var(--acento); box-shadow:0 -4px 16px rgba(0,0,0,.18); padding:12px 16px; }
+  #ficha > div { max-width:528px; margin:0 auto; display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; align-items:start; }
+  #ficha .grande { font-size:60px; line-height:1.1; font-weight:600; }
+  #ficha .datos { font-size:15px; line-height:1.45; }
+  #ficha .datos small { color:var(--suave); font-size:14px; }
+  #ficha .cerrar { background:none; border:none; font-size:20px; cursor:pointer; padding:4px 8px; }
+  #ficha .escuchar { margin:6px 6px 0 0; display:inline-block; }
+  .oculto { display:none !important; }
+  :root[data-tema="oscuro"] .fin button, :root[data-tema="oscuro"] .principal { color:#14171c; }
+  :root[data-tema="oscuro"] .tarjeta { box-shadow:none; }
+</style>
+<script>
+  // Aplica el tema guardado (o el del sistema) antes de pintar la página
+  (function(){
+    let t = null; try { t = localStorage.getItem("tarjetas-coreano-tema"); } catch(e){}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
+<meta name="description" content="Tarjetas y ejercicios para aprender coreano: hangul, números y vocabulario. Gratis y sin anuncios.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Coreano">
+</head>
+<body>
+<header>
+  <button id="btn-volver" class="oculto">‹ Volver</button>
+  <h1 id="titulo">Tarjetas de coreano</h1>
+  <button id="btn-tema" class="tema" title="Cambiar modo claro / noche"></button>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="vista-inicio">
+    <h2 class="pregunta">¿Qué quieres hacer?</h2>
+    <div class="menu" id="menu"></div>
+  </section>
+
+  <!-- ELEGIR TEMA -->
+  <section id="vista-temas" class="oculto">
+    <h2 class="pregunta">¿Qué quieres estudiar?</h2>
+    <div class="menu" id="menu-temas"></div>
+  </section>
+
+  <!-- EJERCICIOS -->
+  <section id="vista-ejercicios" class="oculto">
+    <label class="selector" style="margin-top:6px">Tema <select id="sel-ej"></select></label>
+    <div class="menu" id="menu-ejercicios"></div>
+  </section>
+  <section id="vista-ejercicio" class="oculto">
+    <div class="progreso"><span id="ej-progreso"></span><span id="ej-puntos"></span></div>
+    <div class="barra"><div id="ej-barra"></div></div>
+    <div id="ej-zona"></div>
+  </section>
+
+  <!-- CONFIGURACIÓN -->
+  <section id="vista-config" class="oculto">
+    <div class="menu" id="menu-config" style="margin-top:6px"></div>
+  </section>
+
+  <!-- ESTUDIAR -->
+  <section id="vista-estudiar" class="oculto">
+    <label class="selector">Tema <select id="sel-tema"></select></label>
+    <div class="progreso"><span id="txt-progreso"></span><span id="txt-falladas"></span></div>
+    <div class="barra"><div id="barra"></div></div>
+    <div id="zona-tarjeta"></div>
+  </section>
+
+  <!-- HANGUL -->
+  <section id="vista-hangul" class="oculto">
+    <p class="nota">El alfabeto coreano tiene 40 letras. Toca una para oírla y ver un ejemplo.</p>
+    <div id="tabla-hangul"></div>
+  </section>
+
+  <!-- BATCHIM -->
+  <section id="vista-batchim" class="oculto">
+    <p class="nota">El batchim (받침) es la consonante que va abajo y cierra la sílaba. En 한 (han) es la ㄴ; 하 (ha) no tiene. Toca una palabra para oírla.</p>
+    <div id="tabla-batchim"></div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section id="vista-numeros" class="oculto">
+    <p class="nota">El coreano tiene dos formas de contar y cada una se usa para cosas distintas. Toca un número para oírlo.</p>
+    <div id="tabla-numeros"></div>
+  </section>
+
+  <!-- PRONOMBRES -->
+  <section id="vista-pronombres" class="oculto">
+    <p class="nota">En coreano el pronombre casi siempre se omite cuando se entiende: 먹어요 sirve para «como», «comes» o «come». Se usa sobre todo para aclarar o hacer énfasis. Toca uno para oírlo.</p>
+    <div id="tabla-pronombres"></div>
+  </section>
+
+  <!-- VERBOS -->
+  <section id="vista-verbos" class="oculto">
+    <p class="nota">El verbo va al final de la frase y cambia según a quién le hablas: casual, cortés o formal. Toca un verbo para oír sus frases.</p>
+    <div id="tabla-verbos"></div>
+  </section>
+  <div id="ficha" class="oculto"></div>
+
+  <!-- AGREGAR -->
+  <section id="vista-agregar" class="oculto">
+    <form id="form">
+      <label>Palabra en coreano *</label>
+      <input id="f-ko" required placeholder="학교">
+      <label>Pronunciación (romanización)</label>
+      <input id="f-rom" placeholder="hakgyo">
+      <label>Significado *</label>
+      <input id="f-es" required placeholder="escuela">
+      <label>Imagen <span class="ayuda">— opcional: elígela o pégala aquí con Ctrl+V</span></label>
+      <img id="f-vista" class="foto oculto" alt="">
+      <div class="acciones">
+        <label class="boton" style="margin:0;font-weight:400">Elegir imagen<input type="file" id="f-foto" accept="image/*" class="oculto"></label>
+        <button type="button" id="f-quitar" class="oculto" style="color:var(--rojo)">Quitar imagen</button>
+      </div>
+      <label>Tema <span class="ayuda">— opcional: elige uno o escribe uno nuevo</span></label>
+      <input id="f-tema" list="lista-temas" placeholder="Comida" maxlength="40" autocomplete="off">
+      <datalist id="lista-temas"></datalist>
+      <label>Ejemplo en coreano</label>
+      <input id="f-ej" placeholder="저는 학교에 가요.">
+      <label>Traducción del ejemplo</label>
+      <input id="f-ejes" placeholder="Voy a la escuela.">
+      <p><button class="principal" type="submit">Guardar palabra</button></p>
+      <p id="f-ok" class="ayuda"></p>
+    </form>
+    <details id="bloque">
+      <summary>Agregar en bloque</summary>
+      <div class="contenido">
+        <p class="ayuda" style="color:var(--suave);font-size:14px;margin:0 0 8px">Carga un Excel (.xlsx, puede llevar imágenes) o un CSV, o escribe una palabra por línea separada con <b>|</b>. Columnas en este orden:<br>
+          coreano | pronunciación | significado<br>
+          Opcional, al final: | ejemplo | traducción | imagen (solo en Excel) | tema</p>
+        <div class="acciones"><label class="boton">Cargar Excel o CSV<input type="file" id="b-archivo" accept=".xlsx,.csv,.txt" class="oculto"></label></div>
+        <textarea id="b-texto" style="min-height:180px" placeholder="학교 | hak-kyo | escuela&#10;물 | mul | agua | 물 주세요. | Agua, por favor."></textarea>
+        <label for="b-tema" style="display:block;font-size:14px;font-weight:600;margin:12px 0 4px">Tema para todas <span style="font-weight:400;color:var(--suave)">— opcional</span></label>
+        <input id="b-tema" list="lista-temas" placeholder="Comida" maxlength="40" autocomplete="off">
+        <div class="acciones">
+          <button type="button" id="b-sumar">Sumar a mis palabras</button>
+          <button type="button" id="b-reemplazar" style="color:var(--rojo)">Reemplazar todo</button>
+        </div>
+        <p id="b-ok" style="white-space:pre-line;font-size:14px"></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- LISTA -->
+  <section id="vista-lista" class="oculto">
+    <div class="acciones">
+      <button id="btn-exportar">Guardar copia (descargar)</button>
+      <label class="boton">Cargar copia<input type="file" id="btn-importar" accept=".json" class="oculto"></label>
+      <button id="btn-reiniciar">Restaurar palabras de ejemplo</button>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<script>
+// ---------- Palabras de ejemplo ----------
+const EJEMPLO = [
+  { ko:"밥", rom:"bap", es:"arroz, comida",
+    ej:"밥이 맛있어요.", ejes:"El arroz está rico." },
+  { ko:"커피", rom:"keo-pi", es:"café",
+    ej:"커피를 마셔요.", ejes:"Tomo café." },
+  { ko:"김치", rom:"gim-chi", es:"kimchi",
+    ej:"김치가 매워요.", ejes:"El kimchi pica." },
+  { ko:"맛있어요", rom:"ma-shi-sseo-yo", es:"está rico",
+    ej:"이거 정말 맛있어요.", ejes:"Esto está muy rico." },
+  { ko:"미안해요", rom:"mi-an-hae-yo", es:"lo siento, perdón",
+    ej:"늦어서 미안해요.", ejes:"Perdón por llegar tarde." },
+  { ko:"반갑습니다", rom:"ban-gap-seum-ni-da", es:"mucho gusto",
+    ej:"만나서 반갑습니다.", ejes:"Mucho gusto en conocerle." },
+  { ko:"괜찮아요", rom:"gwaen-cha-na-yo", es:"está bien / no pasa nada",
+    ej:"저는 괜찮아요.", ejes:"Estoy bien." },
+  { ko:"왜요?", rom:"wae-yo", es:"¿por qué?",
+    ej:"왜요? 문제 있어요?", ejes:"¿Por qué? ¿Hay algún problema?" },
+  { ko:"도와주세요", rom:"do-wa-ju-se-yo", es:"ayúdeme, por favor",
+    ej:"좀 도와주세요.", ejes:"Ayúdeme un poco, por favor." },
+  { ko:"천천히 말해 주세요", rom:"cheon-cheon-hi mal-hae ju-se-yo", es:"hable despacio, por favor",
+    ej:"조금 천천히 말해 주세요.", ejes:"Hable un poco más despacio, por favor." },
+  { ko:"안녕하세요", rom:"annyeonghaseyo", es:"hola (formal)",
+    ej:"선생님, 안녕하세요!", ejes:"¡Hola, profesor(a)!" },
+  { ko:"감사합니다", rom:"gamsahamnida", es:"gracias (formal)",
+    ej:"도와주셔서 감사합니다.", ejes:"Gracias por ayudarme." },
+  { ko:"학교", rom:"hakgyo", es:"escuela",
+    ej:"저는 학교에 가요.", ejes:"Voy a la escuela." },
+  { ko:"한국어", rom:"hangugeo", es:"idioma coreano",
+    ej:"한국어를 공부해요.", ejes:"Estudio coreano." },
+  { ko:"비행기", rom:"bihaenggi", es:"avión",
+    ej:"비행기를 타요.", ejes:"Tomo el avión." },
+  { ko:"도서관", rom:"doseogwan", es:"biblioteca",
+    ej:"도서관에서 책을 읽어요.", ejes:"Leo libros en la biblioteca." },
+  { ko:"친구", rom:"chingu", es:"amigo / amiga",
+    ej:"제 친구예요.", ejes:"Es mi amigo." },
+  { ko:"사랑해요", rom:"saranghaeyo", es:"te quiero / te amo",
+    ej:"엄마, 사랑해요.", ejes:"Mamá, te quiero." },
+  { ko:"먹다", rom:"meokda", es:"comer",
+    ej:"밥을 먹어요.", ejes:"Como (comida/arroz)." },
+  { ko:"물", rom:"mul", es:"agua",
+    ej:"물 주세요.", ejes:"Agua, por favor." },
+
+  // ----- Frases del cuaderno (informales, 반말) -----
+  { ko:"뭐 해?", rom:"mwo hae", es:"¿Qué haces?",
+    ej:"지금 뭐 해?", ejes:"¿Qué haces ahora?" },
+  { ko:"뭐야?", rom:"mwoya", es:"¿Qué es?",
+    ej:"이거 뭐야?", ejes:"¿Qué es esto?" },
+  { ko:"어디야?", rom:"eodiya", es:"¿Dónde estás?",
+    ej:"너 지금 어디야?", ejes:"¿Dónde estás ahora?" },
+  { ko:"밥 먹었어?", rom:"bap meogeosseo", es:"¿Has comido?",
+    ej:"아직 밥 안 먹었어?", ejes:"¿Todavía no has comido?" },
+  { ko:"잘 지냈어?", rom:"jal jinaesseo", es:"¿Cómo has estado?",
+    ej:"오랜만이야! 잘 지냈어?", ejes:"¡Cuánto tiempo! ¿Cómo has estado?" },
+  { ko:"오랜만이야", rom:"oraenmaniya", es:"¡Cuánto tiempo!",
+    ej:"와, 진짜 오랜만이야!", ejes:"¡Guau, cuánto tiempo sin verte!" },
+  { ko:"진짜?", rom:"jinjja", es:"¿De verdad?",
+    ej:"진짜? 거짓말 아니지?", ejes:"¿De verdad? ¿No es mentira?" },
+  { ko:"맞아", rom:"maja", es:"Es verdad / Exacto",
+    ej:"맞아, 네 말이 맞아.", ejes:"Sí, tienes razón." },
+  { ko:"아니, 근데", rom:"ani, geunde", es:"No, pero… / Pero es que…",
+    ej:"아니, 근데 진짜야?", ejes:"No, pero… ¿en serio?" },
+  { ko:"그게 아니라", rom:"geuge anira", es:"No es eso, sino que…",
+    ej:"그게 아니라, 시간이 없었어.", ejes:"No es eso, es que no tuve tiempo." },
+  { ko:"잠깐만", rom:"jamkkanman", es:"Un momento",
+    ej:"잠깐만, 전화 왔어.", ejes:"Un momento, me están llamando." },
+  { ko:"기다려 봐", rom:"gidaryeo bwa", es:"Espera (a ver)",
+    ej:"기다려 봐, 금방 갈게.", ejes:"Espera, ya voy." },
+  { ko:"알겠어", rom:"algesseo", es:"Vale / Entendido",
+    ej:"알겠어, 내일 봐.", ejes:"Vale, nos vemos mañana." },
+  { ko:"모르겠어", rom:"moreugesseo", es:"No sé",
+    ej:"나도 모르겠어.", ejes:"Yo tampoco sé." },
+  { ko:"그러니까", rom:"geureonikka", es:"Ya ves / Por eso / Eso digo",
+    ej:"그러니까 내가 말했잖아.", ejes:"¿Ves? Te lo dije." },
+  { ko:"대박", rom:"daebak", es:"¡Qué fuerte! / ¡Increíble!",
+    ej:"대박! 진짜 합격했어?", ejes:"¡Qué fuerte! ¿De verdad aprobaste?" },
+  { ko:"어떡해", rom:"eotteokae", es:"¿Qué hago? / ¡Ay, no!",
+    ej:"지갑을 잃어버렸어. 어떡해!", ejes:"Perdí la cartera. ¡¿Qué hago?!" },
+  { ko:"큰일났다", rom:"keunillatda", es:"La he liado / ¡Estoy en problemas!",
+    ej:"큰일났다! 숙제 안 했어.", ejes:"¡La he liado! No hice la tarea." },
+  { ko:"말도 안 돼", rom:"maldo an dwae", es:"¡No puede ser! / No tiene sentido",
+    ej:"말도 안 돼! 진짜야?", ejes:"¡No puede ser! ¿En serio?" },
+  { ko:"농담해?", rom:"nongdamhae", es:"¿Estás de broma?",
+    ej:"농담해? 진짜야?", ejes:"¿Estás de broma? ¿Es en serio?" },
+  { ko:"웃겨", rom:"utgyeo", es:"¡Qué gracioso!",
+    ej:"너 진짜 웃겨.", ejes:"Eres muy gracioso." },
+
+  { ko:"네가", rom:"ni-ga (se escribe ne-ga)", es:"tú (como sujeto: «tú hiciste…», «tú eres…»)",
+    ej:"이거 네가 했어?", ejes:"¿Esto lo hiciste tú?" }
+];
+
+// ---------- Temas de las palabras de ejemplo ----------
+const TEMAS_EJEMPLO = {
+  "Saludos y cortesía": ["안녕하세요","감사합니다","잘 지냈어?","오랜만이야","밥 먹었어?","미안해요","반갑습니다"],
+  "Personas y lugares": ["친구","사랑해요","네가","학교","한국어","비행기","도서관"],
+  "Comida": ["먹다","물","밥","커피","김치","맛있어요"],
+  "Conversación": ["뭐 해?","뭐야?","어디야?","진짜?","맞아","대박","어떡해","큰일났다","말도 안 돼","농담해?","웃겨","아니, 근데","그게 아니라","잠깐만","기다려 봐","알겠어","모르겠어","그러니까","괜찮아요","왜요?","도와주세요","천천히 말해 주세요"]
+};
+const TEMA_DE = {};
+for (const t in TEMAS_EJEMPLO) TEMAS_EJEMPLO[t].forEach(k => TEMA_DE[k] = t);
+// Pone tema a las palabras de ejemplo que nunca tuvieron uno (no cambia los que tú pusiste)
+function ponerTemas(lista) { lista.forEach(p => { if (p.tema === undefined && TEMA_DE[p.ko]) p.tema = TEMA_DE[p.ko]; }); return lista; }
+ponerTemas(EJEMPLO);
+// Una sola vez: pasa las palabras de ejemplo guardadas a los 4 temas y quita las 4 que se eliminaron (si no las cambiaste)
+const TEMAS_ANTES = ["Lugares y estudio", "Personas y cariño", "Preguntas", "Reacciones"];
+const ELIMINADAS = { "미쳤어?":"¿Estás loco?", "됐어":"Déjalo / Ya está", "설마":"No me digas… / ¿Será posible?", "어쩔 수 없지":"No queda otra" };
+function reunirTemas(d) {
+  if (localStorage.getItem("tarjetas-coreano-temas4")) return d;
+  d.forEach(p => { if (TEMA_DE[p.ko] && TEMAS_ANTES.includes(p.tema)) p.tema = TEMA_DE[p.ko]; });
+  localStorage.setItem("tarjetas-coreano-temas4", "1");
+  return d.filter(p => {
+    if (ELIMINADAS[p.ko] === p.es && !p.foto) return false;
+    if (ELIMINADAS[p.ko] && TEMAS_ANTES.includes(p.tema)) p.tema = "Conversación";
+    return true;
+  });
+}
+
+// ---------- Hangul ----------
+// letra, lo que se oye al tocarla, sonido corto, nombre, cómo suena, al final de la sílaba, ejemplo, pronunciación, significado
+const HANGUL = [
+  { id:"vocales", titulo:"Vocales básicas", nota:"El nombre de cada vocal es su propio sonido. Solas se escriben con una ㅇ muda delante: 아.", letras:[
+    ["ㅏ","아","a","아 (a)","Como la a de «casa».","","아빠","a-ppa","papá"],
+    ["ㅑ","야","ya","야 (ya)","Como ia, en una sola sílaba.","","야구","ya-gu","béisbol"],
+    ["ㅓ","어","eo","어 (eo)","Una o muy abierta, con la boca casi como en la a.","","어머니","eo-meo-ni","madre"],
+    ["ㅕ","여","yeo","여 (yeo)","Como i + ㅓ, en una sola sílaba.","","여우","yeo-u","zorro"],
+    ["ㅗ","오","o","오 (o)","Una o cerrada, con los labios redondos.","","오리","o-ri","pato"],
+    ["ㅛ","요","yo","요 (yo)","Como io, en una sola sílaba.","","요리","yo-ri","cocina, plato"],
+    ["ㅜ","우","u","우 (u)","Como la u de «luna».","","우유","u-yu","leche"],
+    ["ㅠ","유","yu","유 (yu)","Como iu, en una sola sílaba.","","유리","yu-ri","vidrio"],
+    ["ㅡ","으","eu","으 (eu)","Una u con los labios estirados, como al sonreír.","","그림","geu-rim","dibujo"],
+    ["ㅣ","이","i","이 (i)","Como la i de «sí».","","기차","gi-cha","tren"] ]},
+  { id:"consonantes", titulo:"Consonantes básicas", nota:"Al tocarlas suenan con la vocal ㅏ (가 = ga), porque una consonante no se pronuncia sola. A su costado está el nombre de la letra.", letras:[
+    ["ㄱ","가","g / k","기역 (gi-yeok)","Entre g y k, suave.","k, sin soltar el aire","가방","ga-bang","bolso, mochila"],
+    ["ㄴ","나","n","니은 (ni-eun)","Como la n de «no».","n","나무","na-mu","árbol"],
+    ["ㄷ","다","d / t","디귿 (di-geut)","Entre d y t, suave.","t, sin soltar el aire","다리","da-ri","pierna; puente"],
+    ["ㄹ","라","r / l","리을 (ri-eul)","Como la r suave de «pero».","l","라면","ra-myeon","ramen"],
+    ["ㅁ","마","m","미음 (mi-eum)","Como la m de «mano».","m","모자","mo-ja","gorro, sombrero"],
+    ["ㅂ","바","b / p","비읍 (bi-eup)","Entre b y p, suave.","p, sin soltar el aire","바다","ba-da","mar"],
+    ["ㅅ","사","s","시옷 (shi-ot)","Como la s; delante de ㅣ suena sh.","t, sin soltar el aire","사과","sa-gwa","manzana"],
+    ["ㅇ","아","muda / ng","이응 (i-eung)","Al inicio de la sílaba no suena.","ng, como en «parking»","아이","a-i","niño, niña"],
+    ["ㅈ","자","j","지읒 (ji-eut)","Como la j inglesa de «jeans».","t, sin soltar el aire","자전거","ja-jeon-geo","bicicleta"],
+    ["ㅊ","차","ch","치읓 (chi-eut)","Como ch, soltando aire.","t, sin soltar el aire","책","chaek","libro"],
+    ["ㅋ","카","k","키읔 (ki-euk)","Como k, soltando aire.","k, sin soltar el aire","코","ko","nariz"],
+    ["ㅌ","타","t","티읕 (ti-eut)","Como t, soltando aire.","t, sin soltar el aire","토끼","to-kki","conejo"],
+    ["ㅍ","파","p","피읖 (pi-eup)","Como p, soltando aire.","p, sin soltar el aire","포도","po-do","uva"],
+    ["ㅎ","하","h","히읗 (hi-eut)","Como una j muy suave.","casi nunca suena; cambia la letra que sigue","하늘","ha-neul","cielo"] ]},
+  { id:"dobles", titulo:"Consonantes dobles", nota:"Son la misma letra dos veces. Suenan tensas y secas, sin soltar aire. Su nombre lleva 쌍 (ssang), que significa «par».", letras:[
+    ["ㄲ","까","kk","쌍기역 (ssang-gi-yeok)","Como la c de «casa», más tensa.","k, sin soltar el aire","꽃","kkot","flor"],
+    ["ㄸ","따","tt","쌍디귿 (ssang-di-geut)","Como la t de «taza», más tensa.","no se usa al final","딸기","ttal-gi","fresa"],
+    ["ㅃ","빠","pp","쌍비읍 (ssang-bi-eup)","Como la p de «pan», más tensa.","no se usa al final","빵","ppang","pan"],
+    ["ㅆ","싸","ss","쌍시옷 (ssang-shi-ot)","Una s fuerte y tensa.","t, sin soltar el aire","쌀","ssal","arroz crudo"],
+    ["ㅉ","짜","jj","쌍지읒 (ssang-ji-eut)","Como ch tensa, sin aire.","no se usa al final","짜다","jja-da","estar salado"] ]},
+  { id:"compuestas", titulo:"Vocales compuestas", nota:"Se forman juntando dos vocales. Hoy ㅐ y ㅔ suenan casi igual, y ㅙ, ㅚ y ㅞ también.", letras:[
+    ["ㅐ","애","ae","애 (ae)","Como la e de «mesa».","","개","gae","perro"],
+    ["ㅒ","얘","yae","얘 (yae)","Como ie, en una sola sílaba.","","얘기","yae-gi","charla, historia"],
+    ["ㅔ","에","e","에 (e)","Como la e de «mesa».","","게","ge","cangrejo"],
+    ["ㅖ","예","ye","예 (ye)","Como ie, en una sola sílaba.","","예쁘다","ye-ppeu-da","ser bonito"],
+    ["ㅘ","와","wa","와 (wa)","ㅗ + ㅏ. Como ua en «agua».","","과자","gwa-ja","galleta, snack"],
+    ["ㅙ","왜","wae","왜 (wae)","ㅗ + ㅐ. Como ue en «hueso».","","돼지","dwae-ji","cerdo"],
+    ["ㅚ","외","oe","외 (oe)","ㅗ + ㅣ. Se escribe oe, pero suena ue.","","회사","hwe-sa","empresa"],
+    ["ㅝ","워","wo","워 (wo)","ㅜ + ㅓ. Como uo, con la o abierta.","","병원","byeong-won","hospital"],
+    ["ㅞ","웨","we","웨 (we)","ㅜ + ㅔ. Como ue en «hueso».","","웨딩","we-ding","boda"],
+    ["ㅟ","위","wi","위 (wi)","ㅜ + ㅣ. Como ui en «cuidado».","","귀","gwi","oreja"],
+    ["ㅢ","의","ui","의 (ui)","ㅡ + ㅣ dichas rápido, con los labios estirados.","","의사","ui-sa","médico"] ]}
+];
+HANGUL.forEach(g => g.letras = g.letras.map(([ko, oir, son, nombre, como, final, ej, rom, es]) => ({ hangul:g.titulo, ko, oir, son, nombre, nomKo:nombre.split(" (")[0], nomRom:nombre.split(" (")[1].slice(0, -1), como, final, ej, rom, es })));
+
+// ---------- Batchim ----------
+const BATCHIM = [
+  // palabra, letra final, cómo suena, pronunciación, significado, ejemplo, traducción
+  { id:"sonidos", titulo:"Los 7 sonidos finales", nota:"Casi todas las consonantes pueden ir abajo, pero solo se oyen 7 sonidos: k, n, t, l, m, p y ng. La k, la t y la p se cortan, sin soltar el aire.", letras:[
+    ["책","ㄱ","k","chaek","libro","책을 읽어요.","Leo un libro."], ["부엌","ㅋ","k","bu-eok","cocina (lugar)","부엌에 있어요.","Está en la cocina."],
+    ["밖","ㄲ","k","bak","afuera","밖에 있어요.","Está afuera."], ["산","ㄴ","n","san","montaña","산에 가요.","Voy a la montaña."],
+    ["눈","ㄴ","n","nun","nieve; ojo","눈이 와요.","Está nevando."], ["곧","ㄷ","t","got","pronto","곧 가요.","Voy pronto."],
+    ["끝","ㅌ","t","kkeut","fin","수업 끝!","¡Se acabó la clase!"], ["옷","ㅅ","t","ot","ropa","옷을 사요.","Compro ropa."],
+    ["낮","ㅈ","t","nat","día (con sol)","낮에 일해요.","Trabajo de día."], ["꽃","ㅊ","t","kkot","flor","꽃을 좋아해요.","Me gustan las flores."],
+    ["물","ㄹ","l","mul","agua","물 주세요.","Agua, por favor."], ["달","ㄹ","l","dal","luna","달이 예뻐요.","La luna está bonita."],
+    ["밤","ㅁ","m","bam","noche","밤에 자요.","Duermo de noche."], ["곰","ㅁ","m","gom","oso","곰이 커요.","El oso es grande."],
+    ["밥","ㅂ","p","bap","arroz, comida","밥을 먹어요.","Como arroz."], ["앞","ㅍ","p","ap","delante","집 앞에 있어요.","Está delante de la casa."],
+    ["방","ㅇ","ng","bang","habitación","방에 있어요.","Está en la habitación."], ["공","ㅇ","ng","gong","pelota","공을 차요.","Pateo la pelota."]
+  ].map(([ko, letra, suena, rom, es, ej, ejes]) => ({ ko, letra, suena, rom, es, ej, ejes, uso:`Termina en ${letra}, que al final suena ${suena}.` })) },
+  // palabra, cómo suena en hangul, pronunciación, significado, ejemplo, traducción, nota
+  { id:"union", titulo:"Cuando sigue una vocal", nota:"Si el bloque siguiente empieza con ㅇ muda, el batchim se pasa a esa sílaba: 음악 suena 으막. La ㅇ de abajo no se pasa, y la ㅎ se pierde: 좋아요 suena 조아요.", letras:[
+    ["음악","으막","eu-mak","música","음악을 들어요.","Escucho música."], ["단어","다너","da-neo","palabra","단어를 외워요.","Memorizo palabras."],
+    ["한국어","한구거","han-gu-geo","idioma coreano","한국어를 공부해요.","Estudio coreano."], ["할아버지","하라버지","ha-ra-beo-ji","abuelo","할아버지가 계세요.","Está mi abuelo."],
+    ["목요일","모교일","mo-gyo-il","jueves","목요일에 만나요.","Nos vemos el jueves."], ["일요일","이료일","i-ryo-il","domingo","일요일에 쉬어요.","Descanso el domingo."],
+    ["있어요","이써요","i-sseo-yo","hay, tengo","시간이 있어요.","Tengo tiempo."], ["맛있어요","마시써요","ma-shi-sseo-yo","está rico","김치가 맛있어요.","El kimchi está rico."],
+    ["좋아요","조아요","jo-a-yo","está bien, me gusta","날씨가 좋아요.","Hace buen tiempo.","La ㅎ se pierde."], ["읽어요","일거요","il-geo-yo","leo","책을 읽어요.","Leo un libro.","Tiene dos letras abajo (ㄺ): la ㄹ se queda y la ㄱ se pasa."]
+  ].map(([ko, suenaKo, rom, es, ej, ejes, mas]) => ({ ko, suenaKo, rom, es, ej, ejes, uso:`Se escribe ${ko} y suena ${suenaKo}.${mas ? " " + mas : ""}` })) }
+];
+BATCHIM.forEach(g => g.letras.forEach(l => l.batchim = g.titulo));
+const SONIDOS_FINALES = ["k", "n", "t", "l", "m", "p", "ng"];
+// Partículas que cambian según el batchim: para qué, con batchim, ejemplo, traducción, sin batchim, ejemplo, traducción
+const PARTICULAS = [
+  ["Tema","은","책은 재미있어요.","El libro es interesante.","는","저는 학생이에요.","Yo soy estudiante."],
+  ["Sujeto","이","눈이 와요.","Está nevando.","가","친구가 와요.","Viene un amigo."],
+  ["Objeto","을","밥을 먹어요.","Como arroz.","를","커피를 마셔요.","Tomo café."],
+  ["Soy, es","이에요","학생이에요.","Soy estudiante.","예요","친구예요.","Es mi amigo."]
+];
+// ¿Qué partícula va?: traducción, correcta, incorrecta, palabra delante de la partícula
+const CUAL_PARTICULA = [
+  ["Como arroz.","밥을 먹어요.","밥를 먹어요.","밥"], ["Tomo café.","커피를 마셔요.","커피을 마셔요.","커피"],
+  ["Compro ropa.","옷을 사요.","옷를 사요.","옷"], ["Como una manzana.","사과를 먹어요.","사과을 먹어요.","사과"],
+  ["Yo soy estudiante.","저는 학생이에요.","저은 학생이에요.","저"], ["El libro es interesante.","책은 재미있어요.","책는 재미있어요.","책"],
+  ["Es agua.","물이에요.","물예요.","물"], ["Es una silla.","의자예요.","의자이에요.","의자"],
+  ["Es una flor.","꽃이에요.","꽃예요.","꽃"], ["Es mi amigo.","친구예요.","친구이에요.","친구"],
+  ["Está nevando.","눈이 와요.","눈가 와요.","눈"], ["Viene un amigo.","친구가 와요.","친구이 와요.","친구"]
+].map(([es, ko, mala, base]) => {
+  const n = (base.charCodeAt(base.length - 1) - 0xAC00) % 28; // 0 = sin batchim
+  return { batchim:"Partículas", es, ko, mala, regla:`${base} ${n ? "termina en batchim" : "termina en vocal, sin batchim"}.` };
+});
+
+// ---------- Números ----------
+// número, coreano, pronunciación, ejemplo, traducción, forma delante de un objeto (si cambia)
+const NUMEROS = [
+  { id:"nativos", titulo:"Números nativos", nota:"Para contar cosas y personas, la edad y la hora. Llegan hasta 99: 열 + 하나 = 열하나 (11).", letras:[
+    ["1","하나","ha-na","사과 하나 주세요.","Deme una manzana.","한"], ["2","둘","dul","커피 둘 주세요.","Dos cafés, por favor.","두"],
+    ["3","셋","set","하나, 둘, 셋!","¡Uno, dos, tres!","세"], ["4","넷","net","모두 넷이에요.","Son cuatro en total.","네"],
+    ["5","다섯","da-seot","다섯 시예요.","Son las cinco."], ["6","여섯","yeo-seot","여섯 시에 만나요.","Nos vemos a las seis."],
+    ["7","일곱","il-gop","일곱 시에 일어나요.","Me levanto a las siete."], ["8","여덟","yeo-deol","여덟 명이에요.","Somos ocho personas."],
+    ["9","아홉","a-hop","아홉 시에 자요.","Me acuesto a las nueve."], ["10","열","yeol","열 개 주세요.","Deme diez."],
+    ["20","스물","seu-mul","스물다섯 살이에요.","Tengo veinticinco años.","스무"], ["30","서른","seo-reun","서른 살이에요.","Tengo treinta años."],
+    ["40","마흔","ma-heun","마흔 살이에요.","Tengo cuarenta años."], ["50","쉰","swin","쉰 살이에요.","Tengo cincuenta años."],
+    ["60","예순","ye-sun","아버지는 예순이세요.","Mi papá tiene sesenta años."], ["70","일흔","il-heun","할아버지는 일흔이세요.","Mi abuelo tiene setenta años."],
+    ["80","여든","yeo-deun","할머니는 여든이세요.","Mi abuela tiene ochenta años."], ["90","아흔","a-heun","할머니는 아흔이세요.","Mi abuela tiene noventa años."] ]},
+  { id:"chinos", titulo:"Números chino-coreanos", nota:"Para dinero, fechas, minutos, pisos y teléfonos. Se arman juntando: 이 + 십 = 이십 (20), 이십 + 오 = 이십오 (25). En los teléfonos el 0 se dice 공 (gong).", letras:[
+    ["0","영","yeong","삼 대 영으로 이겼어요.","Ganamos tres a cero."], ["1","일","il","일 층이에요.","Es el primer piso."],
+    ["2","이","i","이 층에 있어요.","Está en el segundo piso."], ["3","삼","sam","삼 분 기다려요.","Espero tres minutos."],
+    ["4","사","sa","사 월이에요.","Es abril."], ["5","오","o","오 분 걸려요.","Tarda cinco minutos."],
+    ["6","육","yuk","육 층에 가요.","Voy al sexto piso."], ["7","칠","chil","칠 월이에요.","Es julio."],
+    ["8","팔","pal","팔 층에 살아요.","Vivo en el octavo piso."], ["9","구","gu","구 번 버스를 타요.","Tomo el bus número nueve."],
+    ["10","십","ship","십 분 쉬어요.","Descanso diez minutos."], ["11","십일","shi-bil","십일 월이에요.","Es noviembre."],
+    ["20","이십","i-ship","이십 분 걸려요.","Tarda veinte minutos."], ["100","백","baek","백 점 받았어요!","¡Saqué cien puntos!"],
+    ["1 000","천","cheon","천 원이에요.","Cuesta mil wones."], ["10 000","만","man","만 원이에요.","Cuesta diez mil wones."] ]}
+];
+NUMEROS.forEach(g => g.letras = g.letras.map(([es, ko, rom, ej, ejes, antes]) => ({ numero:g.titulo, es, ko, rom, ej, ejes, antes })));
+// ¿Nativo o chino-coreano?: situación, correcta, pronunciación, incorrecta, regla
+const CUAL_NUMERO = [
+  ["las 3 (hora)","세 시","se shi","삼 시","La hora va con nativos."], ["5 minutos","오 분","o bun","다섯 분","Los minutos van con chino-coreanos."],
+  ["20 años de edad","스무 살","seu-mu sal","이십 살","La edad con 살 va con nativos."], ["2 personas","두 명","du myeong","이 명","Las personas se cuentan con nativos."],
+  ["10 wones","십 원","ship won","열 원","El dinero va con chino-coreanos."], ["tercer piso","삼 층","sam cheung","세 층","El número de piso va con chino-coreanos."],
+  ["4 cosas","네 개","ne gae","사 개","Las cosas se cuentan con nativos."], ["julio","칠월","chi-rwol","일곱월","Los meses van con chino-coreanos."],
+  ["el día 5 del mes","오 일","o il","다섯 일","Las fechas van con chino-coreanos."], ["3 gatos","고양이 세 마리","go-yang-i se ma-ri","고양이 삼 마리","Los animales se cuentan con nativos."],
+  ["1 botella","한 병","han byeong","일 병","Las botellas se cuentan con nativos."], ["bus número 7","칠 번 버스","chil beon beo-seu","일곱 번 버스","Los números de bus van con chino-coreanos."]
+].map(([es, ko, rom, mala, regla]) => ({ numero:"Números", es, ko, rom, mala, regla }));
+
+// ---------- Pronombres ----------
+// Cada pronombre: significado, cuándo se usa, traducción del ejemplo, y sus 3 niveles [coreano, pronunciación, ejemplo]
+const NIVELES = ["Casual", "Cortés", "Formal"];
+const A_QUIEN = { Casual:"a un amigo", Cortés:"a un desconocido", Formal:"en el trabajo o a un jefe" };
+const PRONOMBRES = [
+  { id:"personas", titulo:"Personas", nota:"Casual = amigos y menores. Cortés = la de todos los días, con cualquiera. Formal = trabajo, discursos, noticias. En cortés y formal el pronombre casi siempre es el mismo: lo que cambia es el final del verbo (이에요 → 입니다).", letras:[
+    ["yo","Con amigos 나; con todos los demás 저.","Yo soy estudiante.",
+      ["나","na","나는 학생이야."], ["저","jeo","저는 학생이에요."], ["저","jeo","저는 학생입니다."]],
+    ["tú","너 es solo para amigos y menores. Con los demás no hay pronombre: se usa el nombre + 씨 o el cargo (선생님, 사장님), o no se dice nada.","¿Adónde vas?",
+      ["너","neo","너 어디 가?"], ["민준 씨","min-jun sshi","민준 씨, 어디 가요?"], ["선생님","seon-saeng-nim","선생님, 어디 가십니까?"]],
+    ["él / ella","Al hablar no se usan 그 ni 그녀 (son de libros). 걔 = ese chico o chica, solo con amigos. 그분 = ese señor o señora, con respeto.","¿Quién es él (o ella)?",
+      ["걔","gyae","걔 누구야?"], ["그 사람","geu sa-ram","그 사람 누구예요?"], ["그분","geu-bun","그분은 누구십니까?"]],
+    ["este / esta (persona)","Para presentar a alguien que está contigo. Fíjate que también cambia «mi»: 내 → 제.","Este es mi amigo.",
+      ["얘","yae","얘는 내 친구야."], ["이 사람","i sa-ram","이 사람은 제 친구예요."], ["이분","i-bun","이분은 제 친구입니다."]],
+    ["nosotros","우리 también significa «nuestro» y «mi»: 우리 엄마 = mi mamá. 저희 es la forma humilde: en formal y también en cortés cuando hablas con mayores o clientes.","Nosotros somos estudiantes.",
+      ["우리","u-ri","우리는 학생이야."], ["우리","u-ri","우리는 학생이에요."], ["저희","jeo-hi","저희는 학생입니다."]],
+    ["ustedes","너희 solo con amigos. 여러분 sirve para hablarle a un grupo: una clase, el público.","¿Adónde van ustedes?",
+      ["너희","neo-hi","너희 어디 가?"], ["여러분","yeo-reo-bun","여러분, 어디 가요?"], ["여러분","yeo-reo-bun","여러분, 어디 가십니까?"]] ]},
+  { id:"posesivos", titulo:"Mi, tu", nota:"«Mi» y «yo» delante de 가 usan la misma forma: 나 → 내 (내 이름, 내가) y 저 → 제 (제 이름, 제가).", letras:[
+    ["mi","내 viene de 나 + 의; 제 viene de 저 + 의.","Mi nombre es Minjun.",
+      ["내","nae","내 이름은 민준이야."], ["제","je","제 이름은 민준이에요."], ["제","je","제 이름은 민준입니다."]],
+    ["yo (delante de 가)","Delante de 가, 나 cambia a 내 y 저 cambia a 제.","Yo lo hago.",
+      ["내가","nae-ga","내가 할게."], ["제가","je-ga","제가 할게요."], ["제가","je-ga","제가 하겠습니다."]],
+    ["tu","네 se escribe así pero se dice «ni», para no confundirlo con 내. Con los demás se usa el nombre o el cargo.","¿Es tu mochila?",
+      ["네","ni","네 가방이야?"], ["민준 씨의","min-jun sshi-e","민준 씨의 가방이에요?"], ["선생님의","seon-saeng-ni-me","선생님의 가방입니까?"]] ]},
+  { id:"cosas", titulo:"Esto, eso, aquello", nota:"이 = cerca de mí, 그 = cerca de ti, 저 = lejos de los dos. Al hablar se acortan (이것 → 이거); en formal va la forma completa. Los lugares (여기, 거기, 저기) no cambian: cambia solo el verbo.", letras:[
+    ["esto","Al hablar 이것 se acorta a 이거.","¿Qué es esto?",
+      ["이거","i-geo","이거 뭐야?"], ["이거","i-geo","이거 뭐예요?"], ["이것","i-geot","이것은 무엇입니까?"]],
+    ["eso","Cerca de ti. Al hablar: 그거.","Dame eso.",
+      ["그거","geu-geo","그거 줘."], ["그거","geu-geo","그거 주세요."], ["그것","geu-geot","그것을 주십시오."]],
+    ["aquello","Lejos de los dos. Al hablar: 저거.","¿Qué es aquello?",
+      ["저거","jeo-geo","저거 뭐야?"], ["저거","jeo-geo","저거 뭐예요?"], ["저것","jeo-geot","저것은 무엇입니까?"]],
+    ["aquí","Cerca de mí. No cambia: cambia el verbo.","Siéntate aquí.",
+      ["여기","yeo-gi","여기 앉아."], ["여기","yeo-gi","여기 앉으세요."], ["여기","yeo-gi","여기 앉으십시오."]],
+    ["ahí","Cerca de ti. No cambia: cambia el verbo.","Está ahí.",
+      ["거기","geo-gi","거기 있어."], ["거기","geo-gi","거기 있어요."], ["거기","geo-gi","거기 있습니다."]],
+    ["allá","Lejos de los dos. 저기요 sirve para llamar al mozo.","¡Mira allá!",
+      ["저기","jeo-gi","저기 봐!"], ["저기","jeo-gi","저기 보세요!"], ["저기","jeo-gi","저기 보십시오."]] ]},
+  { id:"preguntas", titulo:"Para preguntar", nota:"Van en el mismo lugar que la respuesta, no al inicio como en español. Casi todas son iguales en los tres niveles: cambia el verbo.", letras:[
+    ["quién","Delante de 가 cambia a 누가: 누가 왔어? (¿Quién vino?). Con respeto: 어느 분.","¿Quién es?",
+      ["누구","nu-gu","누구야?"], ["누구","nu-gu","누구세요?"], ["어느 분","eo-neu bun","어느 분이십니까?"]],
+    ["qué","Forma completa: 무엇, que se usa en formal.","¿Qué haces?",
+      ["뭐","mwo","뭐 해?"], ["뭐","mwo","뭐 해요?"], ["무엇","mu-eot","무엇을 합니까?"]],
+    ["dónde","No cambia: cambia el verbo.","¿Dónde está el baño?",
+      ["어디","eo-di","화장실 어디야?"], ["어디","eo-di","화장실 어디예요?"], ["어디","eo-di","화장실이 어디입니까?"]],
+    ["cuándo","No cambia: cambia el verbo.","¿Cuándo vienes?",
+      ["언제","eon-je","언제 와?"], ["언제","eon-je","언제 와요?"], ["언제","eon-je","언제 옵니까?"]],
+    ["por qué","왜요? solo, también sirve: «¿Por qué?».","¿Por qué no comes?",
+      ["왜","wae","왜 안 먹어?"], ["왜","wae","왜 안 먹어요?"], ["왜","wae","왜 안 먹습니까?"]],
+    ["cuánto","Para precios. Para cantidad se usa 몇 (cuántos).","¿Cuánto cuesta esto?",
+      ["얼마","eol-ma","이거 얼마야?"], ["얼마","eol-ma","이거 얼마예요?"], ["얼마","eol-ma","이것은 얼마입니까?"]],
+    ["cuál","Va delante de otra palabra.","¿De qué país eres?",
+      ["어느","eo-neu","어느 나라 사람이야?"], ["어느","eo-neu","어느 나라 사람이에요?"], ["어느","eo-neu","어느 나라 사람입니까?"]] ]}
+];
+// Tarjeta: la palabra con sus 3 niveles. Para los ejercicios: una «forma» por cada palabra distinta (나 = yo casual, 저 = yo cortés y formal)
+// campo: "pronombre" o "verbo" (dice a qué sección pertenece)
+function armarNiveles(grupos, campo) {
+  grupos.forEach(g => g.letras = g.letras.map(([es, uso, ejes, ...nv]) => {
+    const extra = typeof nv[0] === "object" && !Array.isArray(nv[0]) ? nv.shift() : {}; // {dic, dicRom, frase, fraseEs}
+    const niveles = nv.map(([ko, rom, ej], i) => ({ nivel:NIVELES[i], ko, rom, ej }));
+    const juntas = [];
+    niveles.forEach(n => { const f = juntas.find(x => x.ko === n.ko); if (f) f.niveles.push(n.nivel.toLowerCase()); else juntas.push({ ko:n.ko, rom:n.rom, niveles:[n.nivel.toLowerCase()] }); });
+    const p = { [campo]:g.titulo, es, uso, ejes, niveles, ko:niveles[1].ko, ...extra };
+    p.formas = juntas.map(f => ({ [campo]:g.titulo, ko:f.ko, rom:f.rom, es:juntas.length > 1 ? `${es} (${f.niveles.join(" y ")})` : es }));
+    return p;
+  }));
+  return grupos.flatMap(g => g.letras.flatMap(p => p.formas));
+}
+const FORMAS_PRON = armarNiveles(PRONOMBRES, "pronombre");
+
+// ---------- Verbos (regla 1: 하 se convierte en 해) ----------
+// significado, cuándo se usa, traducción, {forma de diccionario y frase larga}, y los 3 niveles [coreano, pronunciación, ejemplo]
+const VERBOS = [
+  { id:"regla1", titulo:"Regla 1: 하다 → 해", nota:"A los verbos que terminan en 하다 se les quita 다, y 하 se convierte en 해. Casual: 해 · Cortés: 해요 · Formal: 합니다 (하 + ㅂ니다). Es igual para yo, tú, él o nosotros.", letras:[
+    ["amar","당신 es para la pareja. Con amigos: 너를 사랑해. Lo que amas lleva 을/를.","Te amo.",
+      { dic:"사랑하다", dicRom:"sa-rang-ha-da", frase:"저는 매일 가족을 사랑해요.", fraseEs:"Amo a mi familia todos los días." },
+      ["사랑해","sa-rang-hae","나는 너를 사랑해."], ["사랑해요","sa-rang-hae-yo","저는 당신을 사랑해요."], ["사랑합니다","sa-rang-ham-ni-da","저는 당신을 사랑합니다."]],
+    ["estudiar","Lo que estudias lleva 을/를: 한국어를 공부해요.","Estudio coreano.",
+      { dic:"공부하다", dicRom:"gong-bu-ha-da", frase:"저는 매일 도서관에서 한국어를 공부해요.", fraseEs:"Todos los días estudio coreano en la biblioteca." },
+      ["공부해","gong-bu-hae","한국어를 공부해."], ["공부해요","gong-bu-hae-yo","한국어를 공부해요."], ["공부합니다","gong-bu-ham-ni-da","한국어를 공부합니다."]],
+    ["gustar","En coreano se dice «yo gusto de…»: lo que te gusta lleva 을/를.","Me gusta el kimchi.",
+      { dic:"좋아하다", dicRom:"jo-a-ha-da", frase:"저는 주말에 친구들과 영화를 보는 것을 좋아해요.", fraseEs:"Los fines de semana me gusta ver películas con mis amigos." },
+      ["좋아해","jo-a-hae","나는 김치를 좋아해."], ["좋아해요","jo-a-hae-yo","저는 김치를 좋아해요."], ["좋아합니다","jo-a-ham-ni-da","저는 김치를 좋아합니다."]],
+    ["trabajar","El lugar donde trabajas lleva 에서: 회사에서 = en la empresa.","Trabajo en una empresa.",
+      { dic:"일하다", dicRom:"i-ra-da", frase:"저는 아침부터 저녁까지 회사에서 열심히 일해요.", fraseEs:"Trabajo duro en la empresa desde la mañana hasta la noche." },
+      ["일해","i-rae","회사에서 일해."], ["일해요","i-rae-yo","회사에서 일해요."], ["일합니다","i-ram-ni-da","회사에서 일합니다."]],
+    ["ser feliz","Funciona como verbo: 행복해요 = soy feliz o estoy feliz.","Soy feliz.",
+      { dic:"행복하다", dicRom:"haeng-bo-ka-da" },
+      ["행복해","haeng-bo-kae","나는 행복해."], ["행복해요","haeng-bo-kae-yo","저는 행복해요."], ["행복합니다","haeng-bo-kam-ni-da","저는 행복합니다."]],
+    ["cantar","노래 = canción; 노래하다 = cantar.","Canto todos los fines de semana.",
+      { dic:"노래하다", dicRom:"no-rae-ha-da", frase:"저는 주말마다 가족과 함께 노래해요.", fraseEs:"Todos los fines de semana canto con mi familia." },
+      ["노래해","no-rae-hae","나는 주말마다 노래해."], ["노래해요","no-rae-hae-yo","저는 주말마다 노래해요."], ["노래합니다","no-rae-ham-ni-da","저는 주말마다 노래합니다."]] ]}
+];
+const FORMAS_VERB = armarNiveles(VERBOS, "verbo");
+
+// ---------- Datos guardados ----------
+const CLAVE = "tarjetas-coreano-v1";
+const CLAVE_BORRADAS = "tarjetas-coreano-borradas";
+let borradas = [];
+try { borradas = JSON.parse(localStorage.getItem(CLAVE_BORRADAS)) || []; } catch(e){}
+let palabras = cargar();
+function cargar() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(CLAVE)); } catch(e){}
+  if (!Array.isArray(d) || !d.length) return JSON.parse(JSON.stringify(EJEMPLO));
+  // Suma las palabras nuevas del archivo sin tocar las tuyas (ni las que borraste)
+  for (const e of EJEMPLO) {
+    if (!d.some(p => p.ko === e.ko) && !borradas.includes(e.ko)) d.push(JSON.parse(JSON.stringify(e)));
+  }
+  d = reunirTemas(ponerTemas(d));
+  localStorage.setItem(CLAVE, JSON.stringify(d));
+  return d;
+}
+function guardar() { localStorage.setItem(CLAVE, JSON.stringify(palabras)); localStorage.setItem(CLAVE_BORRADAS, JSON.stringify(borradas)); }
+
+// ---------- Fotos (en IndexedDB, porque localStorage solo da unos 5 MB) ----------
+// La palabra guarda p.foto = clave; FOTOS tiene clave -> imagen (data URL)
+const FOTOS = {};
+const bdFotos = new Promise((si, no) => {
+  const r = indexedDB.open("tarjetas-coreano-fotos", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("fotos");
+  r.onsuccess = () => si(r.result); r.onerror = () => no(r.error);
+});
+async function conFotos(modo, hacer) {
+  const bd = await bdFotos;
+  return new Promise((si, no) => {
+    const t = bd.transaction("fotos", modo);
+    hacer(t.objectStore("fotos"));
+    t.oncomplete = () => si(); t.onerror = t.onabort = () => no(t.error);
+  });
+}
+const fotosListas = conFotos("readonly", s => {
+  s.openCursor().onsuccess = e => { const c = e.target.result; if (c) { FOTOS[c.key] = c.value; c.continue(); } };
+}).then(() => { if (cola.length && mazo[cola[0]].foto) mostrarTarjeta(); }).catch(() => {});
+// Recibe [[palabra, data URL], ...] y deja cada foto guardada y enlazada
+async function ponerFotos(pares) {
+  const nuevas = pares.map(([p, datos], i) => [p, "f" + Date.now().toString(36) + "_" + i + Math.random().toString(36).slice(2, 7), datos]);
+  await fotosListas;
+  await conFotos("readwrite", s => nuevas.forEach(([, k, datos]) => s.put(datos, k)));
+  nuevas.forEach(([p, k, datos]) => { FOTOS[k] = datos; p.foto = k; });
+}
+// Borra las fotos que ya no usa ninguna palabra
+function limpiarFotos() {
+  const usadas = new Set(palabras.map(p => p.foto)), sobran = Object.keys(FOTOS).filter(k => !usadas.has(k));
+  if (!sobran.length) return;
+  sobran.forEach(k => delete FOTOS[k]);
+  conFotos("readwrite", s => sobran.forEach(k => s.delete(k))).catch(() => {});
+}
+
+// Achica una imagen a 480 px como máximo; recorte = parte que se quita a cada lado
+async function achicar(archivo, recorte) {
+  const img = await createImageBitmap(archivo);
+  const [l, t, r, b] = (recorte || [0, 0, 0, 0]).map(x => Math.max(0, x));
+  const w = img.width * (1 - l - r), h = img.height * (1 - t - b), k = Math.min(1, 480 / Math.max(w, h));
+  const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+  cv.getContext("2d").drawImage(img, img.width * l, img.height * t, w, h, 0, 0, cv.width, cv.height);
+  return cv.toDataURL("image/webp", 0.8);
+}
+
+// ---------- Leer Excel (.xlsx = zip con XML e imágenes) ----------
+function inflarPropio(src, tam) { // para WebView antiguos sin DecompressionStream
+  const out = new Uint8Array(tam); let o = 0, p = 0, bb = 0, bn = 0;
+  const bits = n => { while (bn < n) { if (p >= src.length) throw new Error("zip"); bb |= src[p++] << bn; bn += 8; } const v = bb & ((1 << n) - 1); bb >>>= n; bn -= n; return v; };
+  const arbol = lens => {
+    const n = new Array(16).fill(0), pos = [0, 0], s = [];
+    lens.forEach(l => n[l]++); n[0] = 0;
+    for (let i = 1; i < 15; i++) pos[i + 1] = pos[i] + n[i];
+    lens.forEach((l, i) => { if (l) s[pos[l]++] = i; });
+    return { n, s };
+  };
+  const simbolo = t => {
+    let code = 0, first = 0, idx = 0;
+    for (let l = 1; l < 16; l++) {
+      code |= bits(1); const c = t.n[l];
+      if (code - c < first) return t.s[idx + code - first];
+      idx += c; first = (first + c) << 1; code <<= 1;
+    }
+    throw new Error("zip");
+  };
+  const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258], LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+  const DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577], DE = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+  let fin;
+  do {
+    fin = bits(1); const tipo = bits(2); let tl, td;
+    if (tipo === 0) { bb = bn = 0; const n = src[p] | src[p + 1] << 8; p += 4; out.set(src.subarray(p, p + n), o); p += n; o += n; continue; }
+    if (tipo === 1) {
+      tl = arbol(Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)); td = arbol(new Array(30).fill(5));
+    } else {
+      const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = new Array(19).fill(0), lens = [];
+      for (let i = 0; i < nc; i++) cl[[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15][i]] = bits(3);
+      const tc = arbol(cl);
+      while (lens.length < nl + nd) {
+        const s = simbolo(tc);
+        if (s < 16) lens.push(s);
+        else { const v = s === 16 ? lens[lens.length - 1] : 0; let r = s === 16 ? 3 + bits(2) : s === 17 ? 3 + bits(3) : 11 + bits(7); while (r--) lens.push(v); }
+      }
+      tl = arbol(lens.slice(0, nl)); td = arbol(lens.slice(nl));
+    }
+    for (let s; (s = simbolo(tl)) !== 256;) {
+      if (s < 256) { out[o++] = s; continue; }
+      s -= 257; let n = LB[s] + bits(LE[s]); const ds = simbolo(td), dist = DB[ds] + bits(DE[ds]);
+      while (n--) { out[o] = out[o - dist]; o++; }
+    }
+  } while (!fin);
+  return out;
+}
+async function inflar(src, tam) {
+  let ds = null;
+  try { ds = new DecompressionStream("deflate-raw"); } catch (e) {}
+  if (!ds) return inflarPropio(src, tam);
+  return new Uint8Array(await new Response(new Blob([src]).stream().pipeThrough(ds)).arrayBuffer());
+}
+function abrirZip(u) {
+  const v = new DataView(u.buffer, u.byteOffset, u.byteLength), entradas = {};
+  let e = u.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("zip");
+  let p = v.getUint32(e + 16, true);
+  for (let i = v.getUint16(e + 10, true); i > 0; i--) {
+    const ln = v.getUint16(p + 28, true), nombre = new TextDecoder().decode(u.subarray(p + 46, p + 46 + ln));
+    entradas[nombre] = { metodo: v.getUint16(p + 10, true), comp: v.getUint32(p + 20, true), tam: v.getUint32(p + 24, true), ini: v.getUint32(p + 42, true) };
+    p += 46 + ln + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return async nombre => {
+    const d = entradas[nombre]; if (!d) return null;
+    const a = d.ini + 30 + v.getUint16(d.ini + 26, true) + v.getUint16(d.ini + 28, true), datos = u.subarray(a, a + d.comp);
+    return d.metodo === 0 ? datos : inflar(datos, d.tam);
+  };
+}
+const hijos = (n, nombre) => n ? [...n.getElementsByTagNameNS("*", nombre)] : [];
+const atrR = (n, nombre) => { const a = [...n.attributes].find(x => x.prefix && x.localName === nombre); return a ? a.value : null; }; // r:id, r:embed
+async function leerExcel(u) {
+  const zip = abrirZip(u);
+  const xml = async r => { const b = r && await zip(r); return b ? new DOMParser().parseFromString(new TextDecoder().decode(b), "application/xml") : null; };
+  const enlaces = async ruta => { // id -> ruta completa dentro del zip
+    const i = ruta.lastIndexOf("/") + 1, base = ruta.slice(0, i), res = {};
+    for (const r of hijos(await xml(base + "_rels/" + ruta.slice(i) + ".rels"), "Relationship")) {
+      if (r.getAttribute("TargetMode") === "External") continue;
+      const t = r.getAttribute("Target"), partes = [];
+      for (const x of (t.startsWith("/") ? t : base + t).split("/")) { if (x === "..") partes.pop(); else if (x && x !== ".") partes.push(x); }
+      res[r.getAttribute("Id")] = partes.join("/");
+    }
+    return res;
+  };
+  const libro = "xl/workbook.xml", hoja1 = hijos(await xml(libro), "sheet")[0];
+  if (!hoja1) throw new Error("hoja");
+  const rutaHoja = (await enlaces(libro))[atrR(hoja1, "id")], hoja = await xml(rutaHoja), relHoja = await enlaces(rutaHoja);
+  const texto = n => hijos(n, "t").filter(t => t.parentNode.localName !== "rPh").map(t => t.textContent).join("");
+  const comunes = hijos(await xml("xl/sharedStrings.xml"), "si").map(texto);
+
+  // Textos e imágenes puestas con «Colocar en celda»
+  const filas = {}, altos = {}, fotos = {}, enCelda = [];
+  let nf = 0;
+  for (const f of hijos(hoja, "row")) {
+    nf = +f.getAttribute("r") || nf + 1;
+    if (f.getAttribute("ht")) altos[nf] = +f.getAttribute("ht");
+    let nc = 0;
+    for (const c of hijos(f, "c")) {
+      const letras = (c.getAttribute("r") || "").replace(/\d/g, "");
+      nc = letras ? [...letras].reduce((a, l) => a * 26 + l.charCodeAt(0) - 64, 0) : nc + 1;
+      if (c.getAttribute("vm")) enCelda.push([nf, +c.getAttribute("vm")]);
+      if (nc > 7) continue;
+      const tipo = c.getAttribute("t"), val = hijos(c, "v")[0];
+      const t = tipo === "e" ? "" : tipo === "inlineStr" ? texto(c) : !val ? "" : tipo === "s" ? comunes[+val.textContent] : val.textContent;
+      if (t && t.trim()) (filas[nf] = filas[nf] || [])[nc - 1] = t.replace(/\s+/g, " ").trim();
+    }
+  }
+  const agregar = (fila, ruta, recorte) => { if (ruta && !fotos[fila]) fotos[fila] = { ruta, recorte }; };
+  if (enCelda.length) {
+    const meta = await xml("xl/metadata.xml"), rv = hijos(await xml("xl/richData/rdrichvalue.xml"), "rv");
+    const formas = hijos(await xml("xl/richData/rdrichvaluestructure.xml"), "s");
+    const relImg = hijos(await xml("xl/richData/richValueRel.xml"), "rel"), rutas = await enlaces("xl/richData/richValueRel.xml");
+    const valores = hijos(hijos(meta, "valueMetadata")[0], "rc");
+    const futuro = hijos(hijos(meta, "futureMetadata").find(x => x.getAttribute("name") === "XLRICHVALUE"), "rvb");
+    for (const [fila, vm] of enCelda) {
+      const rc = valores[vm - 1], rvb = rc && futuro[+rc.getAttribute("v")], r = rvb && rv[+rvb.getAttribute("i")];
+      if (!r) continue;
+      const pos = hijos(formas[+r.getAttribute("s")], "k").findIndex(k => k.getAttribute("n") === "_rvRel:LocalImageIdentifier");
+      const dato = pos >= 0 && hijos(r, "v")[pos], rel = dato && relImg[+dato.textContent];
+      if (rel) agregar(fila, rutas[atrR(rel, "id")]);
+    }
+  }
+  // Imágenes sueltas sobre la hoja: cuenta la fila de su esquina superior izquierda
+  const dib = hijos(hoja, "drawing")[0], rutaDib = dib && relHoja[atrR(dib, "id")];
+  if (rutaDib) {
+    const relDib = await enlaces(rutaDib), dx = await xml(rutaDib), fmt = hijos(hoja, "sheetFormatPr")[0];
+    const altoBase = fmt && +fmt.getAttribute("defaultRowHeight") || 15;
+    for (const a of [...hijos(dx, "twoCellAnchor"), ...hijos(dx, "oneCellAnchor")]) {
+      const blip = hijos(a, "blip")[0], de = hijos(a, "from")[0]; if (!blip || !de) continue;
+      let fila = +hijos(de, "row")[0].textContent + 1;
+      const alto = altos[fila] || altoBase, baja = +hijos(de, "rowOff")[0].textContent / 12700;
+      const hasta = hijos(a, "to")[0], ext = hijos(a, "ext").find(x => x.getAttribute("cy"));
+      const sale = hasta ? +hijos(hasta, "row")[0].textContent + 1 > fila : ext && baja + ext.getAttribute("cy") / 12700 > alto;
+      if (sale && baja > alto * 0.6) fila++; // apenas toca la fila de arriba: es de la siguiente
+      const s = hijos(a, "srcRect")[0];
+      agregar(fila, relDib[atrR(blip, "embed")], s && ["l", "t", "r", "b"].map(k => (+s.getAttribute(k) || 0) / 100000));
+    }
+  }
+  let ilegibles = 0, sinPalabra = 0; const porPalabra = {};
+  for (const n of Object.keys(fotos)) {
+    const ko = filas[n] && filas[n][0];
+    if (!ko || (n === Object.keys(filas)[0] && TITULO.test(ko))) { sinPalabra++; continue; }
+    try {
+      const datos = await achicar(new Blob([await zip(fotos[n].ruta)]), fotos[n].recorte);
+      if (!porPalabra[ko]) porPalabra[ko] = datos;
+    } catch (e) { ilegibles++; }
+  }
+  // Una línea por fila de Excel, para que los avisos digan el número de fila correcto
+  const lineas = [], celda = t => /["|\t]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  for (const n of Object.keys(filas)) lineas[n - 1] = Array.from({ length: 7 }, (_, i) => celda(filas[n][i] || "")).join("\t");
+  return { texto: Array.from(lineas, l => l || "").join("\n"), fotos: porPalabra, ilegibles, sinPalabra };
+}
+
+// ---------- Utilidades ----------
+const IC = Object.fromEntries(Object.entries({
+  oir:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+  libro:'<path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',
+  lapiz:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
+  mas:'<path d="M12 5v14M5 12h14"/>',
+  ajustes:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  hoja:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+  lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  seguir:'<path d="M7 4l12 8-12 8z"/>',
+  visto:'<path d="M4 12l5 5L20 6"/>',
+  unir:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l10 10"/>',
+  iguales:'<path d="M5 9h14M5 15h14"/>',
+  sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  luna:'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>'
+}).map(([k, d]) => [k, `<svg class="ic" viewBox="0 0 24 24">${d}</svg>`]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hablar(texto) {
+  if (!("speechSynthesis" in window)) { alert("Tu navegador no tiene voz."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = "ko-KR"; u.rate = 0.85;
+  const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ko"));
+  if (voz) u.voice = voz;
+  speechSynthesis.speak(u);
+}
+function barajar(a) { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+// ---------- Estudiar ----------
+const SIN_TEMA = "Sin tema", CLAVE_FILTRO = "tarjetas-coreano-filtro";
+const temaDe = p => p.tema || SIN_TEMA;
+// Temas que existen, en orden alfabético y con «Sin tema» al final
+function temas() {
+  return [...new Set(palabras.map(temaDe))].sort((a, b) => (a === SIN_TEMA) - (b === SIN_TEMA) || a.localeCompare(b, "es"));
+}
+// «comida» y «Comida» son el mismo tema
+function mismoTema(t) {
+  t = String(t || "").replace(/\s+/g, " ").trim();
+  if (t.toLowerCase() === SIN_TEMA.toLowerCase()) return "";
+  return temas().find(x => x.toLowerCase() === t.toLowerCase()) || t;
+}
+let filtro = "todas"; // "todas", "t:tema", "h:v" (vocales), "h:c" (consonantes), "h:grupo de hangul" o "n:grupo de números"
+try { filtro = localStorage.getItem(CLAVE_FILTRO) || "todas"; } catch(e){}
+let filtroEj = "todas"; // tema elegido para los ejercicios
+try { filtroEj = localStorage.getItem(CLAVE_FILTRO + "-ej") || "todas"; } catch(e){}
+let mazo = []; // tarjetas del tema elegido
+function mazoDe(f) {
+  return f === "todas" ? palabras.slice()
+    : f.startsWith("t:") ? palabras.filter(p => temaDe(p) === f.slice(2))
+    : f.startsWith("n:") ? NUMEROS.find(g => "n:" + g.id === f).letras
+    : f.startsWith("b:") ? BATCHIM.find(g => "b:" + g.id === f).letras
+    : f.startsWith("p:") ? PRONOMBRES.find(g => "p:" + g.id === f).letras
+    : f.startsWith("v:") ? VERBOS.find(g => "v:" + g.id === f).letras
+    : HANGUL.filter(g => f === (g.letras[0].final ? "h:c" : "h:v") || f === "h:" + g.id).flatMap(g => g.letras);
+}
+function pintarTemas() {
+  const sel = document.getElementById("sel-tema"), ts = temas();
+  const op = (v, t, n) => `<option value="${esc(v)}">${esc(t)} (${n})</option>`;
+  // Hangul: solo vocales y consonantes; un grupo suelto aparece mientras lo estás estudiando
+  const letras = f => mazoDe(f).length, suelto = f => HANGUL.filter(g => "h:" + g.id === f).map(g => op(f, g.titulo, g.letras.length)).join("");
+  const opciones = f => op("todas", "Todas mis palabras", palabras.length)
+    + `<optgroup label="Mis temas">${ts.map(t => op("t:" + t, t, palabras.filter(p => temaDe(p) === t).length)).join("")}</optgroup>`
+    + `<optgroup label="Hangul (alfabeto)">${op("h:v", "Vocales", letras("h:v"))}${op("h:c", "Consonantes", letras("h:c"))}${suelto(f)}</optgroup>`
+    + `<optgroup label="Batchim">${BATCHIM.map(g => op("b:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
+    + `<optgroup label="Números">${NUMEROS.map(g => op("n:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
+    + `<optgroup label="Pronombres">${PRONOMBRES.map(g => op("p:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
+    + `<optgroup label="Verbos">${VERBOS.map(g => op("v:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`;
+  sel.innerHTML = opciones(filtro);
+  if (![...sel.options].some(o => o.value === filtro)) filtro = "todas"; // el tema ya no existe
+  sel.value = filtro;
+  const se = document.getElementById("sel-ej");
+  se.innerHTML = opciones(filtroEj);
+  if (![...se.options].some(o => o.value === filtroEj)) filtroEj = "todas";
+  se.value = filtroEj;
+  document.getElementById("lista-temas").innerHTML = ts.filter(t => t !== SIN_TEMA).map(t => `<option value="${esc(t)}">`).join("");
+}
+function elegirTema(f) {
+  filtro = f;
+  try { localStorage.setItem(CLAVE_FILTRO, f); } catch(e){}
+  nuevaRonda(false);
+}
+document.getElementById("sel-tema").onchange = e => elegirTema(e.target.value);
+
+let cola = [], total = 0, sabidas = 0, falladas = new Set();
+function nuevaRonda(soloFalladas) {
+  if (!soloFalladas) {
+    pintarTemas();
+    mazo = mazoDe(filtro);
+  }
+  const idx = soloFalladas ? [...falladas] : mazo.map((_, i) => i);
+  cola = barajar(idx); total = cola.length; sabidas = 0; falladas = new Set();
+  mostrarTarjeta();
+}
+function trozos(texto) {
+  const partes = String(texto ?? "").trim().split(/\s+/);
+  if (partes.length < 2) return esc(texto);
+  return partes.map(w => `<span class="trozo" data-t="${esc(w)}">${esc(w)}</span>`).join(" ");
+}
+function mini(titulo, html, ancha) {
+  return `<div class="mini${ancha ? " ancha" : ""}"><div class="mini-in">
+    <div class="cara frente">${titulo}<small>toca para ver</small></div>
+    <div class="cara atras"><div class="titulo-mini">${titulo}</div><div>${html}</div></div>
+  </div></div>`;
+}
+
+function mostrarTarjeta() {
+  const zona = document.getElementById("zona-tarjeta");
+  const hechas = sabidas + falladas.size;
+  document.getElementById("txt-progreso").textContent = `${hechas} de ${total}`;
+  document.getElementById("txt-falladas").textContent = `✓ ${sabidas}   ✗ ${falladas.size}`;
+  document.getElementById("barra").style.width = total ? (hechas/total*100)+"%" : "0";
+
+  if (!mazo.length) { zona.innerHTML = `<div class="fin"><p>No tienes palabras. Agrega algunas en «Agregar».</p></div>`; return; }
+  if (!cola.length) {
+    const n = falladas.size;
+    zona.innerHTML = `<div class="fin"><h2>¡Terminaste!</h2><p>Sabías ${sabidas} de ${total}.</p>
+      ${n ? `<p><button id="repasar">Repasar las ${n} que no sabía</button></p>` : ""}
+      <p><button id="otra">Empezar otra vez</button></p></div>`;
+    if (n) document.getElementById("repasar").onclick = () => nuevaRonda(true);
+    document.getElementById("otra").onclick = () => nuevaRonda(false);
+    return;
+  }
+  const p = mazo[cola[0]];
+  if (p.niveles) { tarjetaPronombre(zona, p); return; }
+  let html = `<div class="tarjeta">
+    ${p.hangul || p.batchim || p.numero || p.pronombre || filtro === "todas" && p.tema ? `<div class="etiqueta">${esc(p.hangul || p.batchim || p.numero || p.pronombre || p.tema)}</div>` : ""}
+    ${p.hangul ? "" : FOTOS[p.foto] ? `<img class="foto" alt="" src="${esc(FOTOS[p.foto])}">` : ""}
+    <div class="palabra${String(p.ko).length > 7 ? " larga" : p.hangul ? " letra" : ""}">${trozos(p.ko)}</div>
+    <button class="escuchar" id="btn-oir">${IC.oir} Escuchar</button>
+    <button class="abrir-todo" id="abrir-todo">Voltear todas</button>
+    <div class="mini-grid">`;
+  if (p.hangul) {
+    html += mini("Sonido", `<strong>${esc(p.son)}</strong>`) + mini("Nombre", `${esc(p.nombre)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-nom">${IC.oir}</button>`)
+      + mini("Cómo suena", esc(p.como) + (p.final ? `<br><small>Al final de la sílaba: ${esc(p.final)}</small>` : ""), true)
+      + mini("Ejemplo", `<div class="ejemplo-ko">${esc(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div>${esc(p.rom)}</div><div class="ejemplo-es">${esc(p.es)}</div>`, true);
+  } else {
+  html += mini(p.numero ? "Número" : "Significado", `<strong>${esc(p.es)}</strong>${p.antes ? `<br><small>Delante de un objeto: ${esc(p.antes)}</small>` : ""}${p.uso ? `<br><small>${esc(p.uso)}</small>` : ""}`, !p.rom || p.uso);
+  if (p.rom) html += mini("Pronunciación", esc(p.rom));
+  if (p.ej) html += mini("Ejemplo", `<div class="ejemplo-ko">${trozos(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div class="ejemplo-es">${esc(p.ejes)}</div>`, true);
+  }
+  html += `</div><div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div></div>`;
+  zona.innerHTML = html;
+
+  document.getElementById("btn-oir").onclick = () => hablar(p.oir || p.ko);
+  const be = document.getElementById("btn-oir-ej"); if (be) be.onclick = e => { e.stopPropagation(); hablar(p.ej); };
+  const bn = document.getElementById("btn-oir-nom"); if (bn) bn.onclick = e => { e.stopPropagation(); hablar(p.nomKo); };
+  // Frases largas: 1er toque marca la palabra en rojo, 2º toque la pronuncia
+  zona.querySelectorAll(".trozo").forEach(t => t.onclick = e => {
+    e.stopPropagation();
+    if (t.classList.contains("marcado")) { hablar(t.dataset.t); return; }
+    t.parentElement.querySelectorAll(".trozo.marcado").forEach(o => o.classList.remove("marcado"));
+    t.classList.add("marcado");
+  });
+  const minis = zona.querySelectorAll(".mini");
+  minis.forEach(m => m.onclick = () => m.classList.toggle("volteada"));
+  document.getElementById("abrir-todo").onclick = () => {
+    const voltear = [...minis].some(m => !m.classList.contains("volteada"));
+    minis.forEach(m => m.classList.toggle("volteada", voltear));
+  };
+  botonesTarjeta(zona);
+}
+function botonesTarjeta() {
+  document.getElementById("btn-si").onclick = () => { cola.shift(); sabidas++; mostrarTarjeta(); };
+  document.getElementById("btn-no").onclick = () => {
+    falladas.add(cola.shift()); // cada tarjeta sale una sola vez por ronda
+    mostrarTarjeta();
+  };
+}
+// Pronombre: se ve en español y se voltean sus formas casual, cortés y formal
+function tarjetaPronombre(zona, p) {
+  const oir = t => `<button class="escuchar" style="display:inline;margin:0" data-oir="${esc(t)}">${IC.oir}</button>`;
+  zona.innerHTML = `<div class="tarjeta"><div class="etiqueta">${esc(p.pronombre || p.verbo)}</div>
+    <div class="palabra${p.es.length > 7 ? " larga" : ""}">${esc(p.es)}</div>
+    ${p.dic ? `<p style="text-align:center;margin:0 0 6px;font-size:20px"><b>${esc(p.dic)}</b> <small style="color:var(--suave)">${esc(p.dicRom)}</small> ${oir(p.dic)}</p>` : ""}
+    <p class="nota" style="text-align:center">${esc(p.ejes)}</p>
+    <button class="abrir-todo" id="abrir-todo">Voltear todas</button>
+    <div class="mini-grid">${p.niveles.map(n => mini(n.nivel, `<strong class="ejemplo-ko">${esc(n.ko)}</strong> · ${esc(n.rom)} ${oir(n.ko)}
+      <div class="ejemplo-ko">${trozos(n.ej)} ${oir(n.ej)}</div>`, true)).join("")}
+      ${mini("Cuándo se usa", esc(p.uso), true)}
+      ${p.frase ? mini("Frase larga", `<div class="ejemplo-ko">${trozos(p.frase)} ${oir(p.frase)}</div><div class="ejemplo-es">${esc(p.fraseEs)}</div>`, true) : ""}</div>
+    <div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div></div>`;
+  zona.querySelectorAll("[data-oir]").forEach(b => b.onclick = e => { e.stopPropagation(); hablar(b.dataset.oir); });
+  zona.querySelectorAll(".trozo").forEach(t => t.onclick = e => {
+    e.stopPropagation();
+    if (t.classList.contains("marcado")) { hablar(t.dataset.t); return; }
+    t.parentElement.querySelectorAll(".trozo.marcado").forEach(o => o.classList.remove("marcado"));
+    t.classList.add("marcado");
+  });
+  const minis = zona.querySelectorAll(".mini");
+  minis.forEach(m => m.onclick = () => m.classList.toggle("volteada"));
+  document.getElementById("abrir-todo").onclick = () => {
+    const voltear = [...minis].some(m => !m.classList.contains("volteada"));
+    minis.forEach(m => m.classList.toggle("volteada", voltear));
+  };
+  botonesTarjeta(zona);
+}
+
+// ---------- Agregar / editar ----------
+let editando = null;
+const btnGuardar = document.querySelector('#form button[type="submit"]');
+function modoAgregar() {
+  editando = null; document.getElementById("form").reset();
+  btnGuardar.textContent = "Guardar palabra"; document.getElementById("f-ok").textContent = "";
+  verFoto(); fotoForm = undefined;
+}
+// Imagen del formulario: undefined = no se tocó, null = quitarla, texto = imagen nueva
+let fotoForm;
+function verFoto(datos) {
+  const v = document.getElementById("f-vista");
+  if (datos) v.src = datos; else v.removeAttribute("src");
+  v.classList.toggle("oculto", !datos); document.getElementById("f-quitar").classList.toggle("oculto", !datos);
+}
+async function elegirFoto(archivo) {
+  const ok = document.getElementById("f-ok");
+  try { fotoForm = await achicar(archivo); verFoto(fotoForm); ok.textContent = ""; }
+  catch (e) { ok.textContent = "✗ Esa imagen no se puede leer. Usa una JPG o PNG."; }
+}
+document.getElementById("f-foto").onchange = async e => { const f = e.target.files[0]; if (f) { await elegirFoto(f); e.target.value = ""; } };
+document.getElementById("f-quitar").onclick = () => { fotoForm = null; verFoto(); };
+document.getElementById("form").onpaste = e => {
+  const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(f => f.type.startsWith("image/"));
+  if (f) { e.preventDefault(); elegirFoto(f); }
+};
+function editar(i) {
+  const p = palabras[i], s = (id, val) => document.getElementById(id).value = val || "";
+  editando = i;
+  s("f-ko", p.ko); fotoForm = undefined; verFoto(FOTOS[p.foto]); s("f-rom", p.rom); s("f-es", p.es); s("f-ej", p.ej); s("f-ejes", p.ejes); s("f-tema", p.tema);
+  btnGuardar.textContent = "Guardar cambios";
+  document.getElementById("f-ok").textContent = `Editando «${p.ko}»`;
+  abrirAgregar(false);
+}
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const nueva = { ko:v("f-ko"), rom:v("f-rom"), es:v("f-es"), ej:v("f-ej"), ejes:v("f-ejes"), tema:mismoTema(v("f-tema")) };
+  const repetida = palabras.findIndex((p, i) => p.ko === nueva.ko && i !== editando);
+  if (repetida >= 0) { document.getElementById("f-ok").textContent = `✗ «${nueva.ko}» ya está en tu lista. Búscala en «Mis palabras» y edítala.`; return; }
+  if (fotoForm === null) nueva.foto = undefined;
+  else if (fotoForm) {
+    btnGuardar.disabled = true;
+    try { await ponerFotos([[nueva, fotoForm]]); }
+    catch (err) { document.getElementById("f-ok").textContent = "✗ La imagen no se pudo guardar en este equipo. Quítala para guardar solo la palabra."; return; }
+    finally { btnGuardar.disabled = false; }
+  }
+  let msg;
+  if (editando !== null) { palabras[editando] = { ...palabras[editando], ...nueva }; msg = "✓ Cambios guardados."; }
+  else { palabras.push(nueva); msg = "✓ Guardada. Ya tienes " + palabras.length + " palabras."; }
+  borradas = borradas.filter(k => k !== nueva.ko);
+  guardar(); limpiarFotos();
+  modoAgregar();
+  document.getElementById("f-ok").textContent = msg;
+  nuevaRonda(false);
+};
+
+// ---------- Agregar en bloque ----------
+// Cambia la lista completa; las de ejemplo que no estén en ella no vuelven al abrir la app
+function reemplazarTodo(lista) {
+  palabras = lista;
+  borradas = EJEMPLO.map(e => e.ko).filter(k => !lista.some(p => p.ko === k));
+  guardar(); limpiarFotos(); modoAgregar(); nuevaRonda(false);
+}
+const TITULO = /^(coreano|palabra|ko)$/i; // primera celda de la fila de títulos
+// Separa una línea en columnas respetando las comillas de los CSV
+function columnas(l, sep) {
+  const c = [""]; let dentro = false;
+  for (let i = 0; i < l.length; i++) {
+    const ch = l[i], k = c.length - 1;
+    if (dentro) {
+      if (ch !== '"') c[k] += ch;
+      else if (l[i + 1] === '"') { c[k] += '"'; i++; }
+      else dentro = false;
+    }
+    else if (ch === '"' && !c[k].trim()) { c[k] = ""; dentro = true; }
+    else if (ch === sep) c.push("");
+    else c[k] += ch;
+  }
+  return c.map(x => x.trim());
+}
+function leerBloque(texto) {
+  const lista = [], malas = [], vistas = new Set(); let repetidas = 0;
+  const lineas = texto.replace(/^\uFEFF/, "").split(/\r?\n/), llenas = lineas.filter(l => l.trim());
+  const SEPS = ["|", "\t", ";", ","], tiene = (l, s) => columnas(l, s).length > 1;
+  const comun = SEPS.find(s => llenas.every(l => tiene(l, s))); // el que aparece en todas las líneas
+  let primera = true;
+  lineas.forEach((l, n) => {
+    if (!l.trim()) return;
+    const c = columnas(l, comun || SEPS.find(s => tiene(l, s)) || "|");
+    const titulo = primera && TITULO.test(c[0]); primera = false;
+    if (titulo) return; // fila de títulos del CSV
+    while (c.length > 3 && !c[c.length - 1]) c.pop();
+    if (c.length === 3 && !c[2]) c.pop(); // columna vacía al final
+    if (c.length === 2) c.splice(1, 0, ""); // solo coreano | significado
+    const [ko, rom, es, ej, ejes, , tema] = c; // la 6ª es la de la imagen
+    if (!es || !/[\u3131-\u318E\uAC00-\uD7A3]/.test(ko)) { malas.push(`Línea ${n + 1}: ${l.trim()}`); return; }
+    if (vistas.has(ko)) { repetidas++; return; }
+    vistas.add(ko);
+    lista.push({ ko, rom, es, ej: ej || "", ejes: ejes || "", tema: tema || "" });
+  });
+  return { lista, malas, repetidas };
+}
+let fotosBloque = {}, ocupado = false; // fotos del Excel cargado: coreano -> imagen
+async function procesarBloque(reemplazar) {
+  if (ocupado) return;
+  ocupado = true;
+  try { await guardarBloque(reemplazar); } finally { ocupado = false; }
+}
+async function guardarBloque(reemplazar) {
+  const caja = document.getElementById("b-texto"), decir = t => document.getElementById("b-ok").textContent = t;
+  let { lista, malas, repetidas } = leerBloque(caja.value);
+  if (malas.length) { decir(`✗ No se guardó nada. Falta el coreano o el significado en:\n${malas.join("\n")}`); return; }
+  if (!lista.length) { decir("✗ Escribe o pega al menos una palabra."); return; }
+  if (reemplazar) {
+    if (!confirm(`Se borrarán tus ${palabras.length} palabras y quedarán solo las ${lista.length} nuevas. ¿Seguir?`)) return;
+  }
+  const general = document.getElementById("b-tema").value, vistos = {};
+  lista.forEach(p => { const t = mismoTema(p.tema || general); p.tema = vistos[t.toLowerCase()] = vistos[t.toLowerCase()] || t; });
+  // También pone la foto y el tema a las palabras que ya tenías
+  const destino = reemplazar ? lista : lista.map(n => palabras.find(p => p.ko === n.ko) || n);
+  let cambiadas = 0;
+  destino.forEach((p, i) => { if (lista[i].tema && p.tema !== lista[i].tema) { p.tema = lista[i].tema; cambiadas++; } });
+  const conFoto = destino.filter(p => fotosBloque[p.ko]);
+  let avisoFotos = "";
+  if (conFoto.length) {
+    try { await ponerFotos(conFoto.map(p => [p, fotosBloque[p.ko]])); avisoFotos = `\n${conFoto.length} imágenes guardadas.`; }
+    catch (e) { avisoFotos = "\n✗ Las imágenes no se pudieron guardar en este equipo."; }
+  }
+  if (reemplazar) reemplazarTodo(lista);
+  else {
+    const nuevas = lista.filter(n => !palabras.some(p => p.ko === n.ko));
+    repetidas += lista.length - nuevas.length;
+    lista = nuevas;
+    palabras.push(...nuevas);
+    borradas = borradas.filter(k => !nuevas.some(n => n.ko === k));
+    guardar(); limpiarFotos(); modoAgregar(); nuevaRonda(false);
+  }
+  caja.value = document.getElementById("b-tema").value = ""; fotosBloque = {};
+  decir(`✓ ${lista.length} agregadas. Tienes ${palabras.length} palabras.` + (repetidas ? `\n${repetidas} repetidas no se agregaron.` : "") + (cambiadas ? `\n${cambiadas} que ya tenías cambiaron de tema.` : "") + avisoFotos);
+}
+document.getElementById("b-archivo").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const decir = t => document.getElementById("b-ok").textContent = t;
+  f.arrayBuffer().then(async b => {
+    e.target.value = ""; fotosBloque = {};
+    const u = new Uint8Array(b), utf16 = u[0] === 0xFF && u[1] === 0xFE; // «Texto Unicode» de Excel
+    if (u[0] === 0xD0 && u[1] === 0xCF) { decir("✗ Es un Excel antiguo (.xls) o con contraseña. Guárdalo como «Libro de Excel (.xlsx)» sin contraseña."); return; }
+    let t, extra = "";
+    if (u[0] === 0x50 && u[1] === 0x4B) {
+      let x;
+      try { x = await leerExcel(u); } catch (err) { decir("✗ No se pudo leer ese Excel. Guárdalo de nuevo como .xlsx y prueba otra vez."); return; }
+      t = x.texto; fotosBloque = x.fotos;
+      extra = ` y ${Object.keys(x.fotos).length} imágenes` + (x.sinPalabra ? ` (${x.sinPalabra} imágenes están en filas sin palabra)` : "") + (x.ilegibles ? ` (${x.ilegibles} imágenes con formato que no se puede leer; usa JPG o PNG)` : "");
+    }
+    else t = new TextDecoder(utf16 ? "utf-16le" : "utf-8").decode(b);
+    const { lista, malas } = leerBloque(t);
+    document.getElementById("b-texto").value = t;
+    document.getElementById("b-ok").textContent = malas.length
+      ? `✗ ${malas.length} líneas sin coreano o sin significado:\n${malas.slice(0, 10).join("\n")}\nSi el coreano sale como «???», en Excel guarda como «CSV UTF-8».`
+      : `Archivo leído: ${lista.length} palabras${extra}. Ahora toca «Sumar a mis palabras» o «Reemplazar todo».`;
+  });
+};
+document.getElementById("b-sumar").onclick = () => procesarBloque(false);
+document.getElementById("b-reemplazar").onclick = () => procesarBloque(true);
+
+// ---------- Lista ----------
+const abiertos = new Set(); // temas desplegados en la lista
+function mostrarLista() {
+  const l = document.getElementById("lista");
+  const fila = (p, i) => `<div class="lista-item"><div><span class="ko">${esc(p.ko)}</span>${esc(p.es)}</div>
+    <div><button class="editar" data-i="${i}" style="color:var(--acento)">Editar</button> <button class="borrar" data-i="${i}">Borrar</button></div></div>`;
+  l.innerHTML = `<p class="ayuda">${palabras.length} palabras. Toca un tema para ver las suyas.</p>` + (temas().map(t => {
+    const suyas = palabras.map((p, i) => [p, i]).filter(([p]) => temaDe(p) === t);
+    return `<details data-tema-lista="${esc(t)}"${abiertos.has(t) ? " open" : ""}><summary>${esc(t)} (${suyas.length})</summary><div class="contenido">
+      <div class="acciones" style="margin-top:0"><button class="estudiar-tema">Estudiar este tema</button></div>${suyas.map(([p, i]) => fila(p, i)).join("")}</div></details>`;
+  }).join("") || "<p>No hay palabras.</p>");
+  l.querySelectorAll("details").forEach(d => {
+    const t = d.dataset.temaLista;
+    d.ontoggle = () => { d.open ? abiertos.add(t) : abiertos.delete(t); };
+    d.querySelector(".estudiar-tema").onclick = () => { elegirTema("t:" + t); irA("estudiar"); };
+  });
+  l.querySelectorAll(".editar").forEach(b => b.onclick = () => editar(+b.dataset.i));
+  l.querySelectorAll(".borrar").forEach(b => b.onclick = () => {
+    const p = palabras[+b.dataset.i];
+    if (confirm(`¿Borrar «${p.ko}»?`)) {
+      palabras.splice(+b.dataset.i, 1);
+      if (!borradas.includes(p.ko)) borradas.push(p.ko);
+      guardar(); limpiarFotos(); mostrarLista(); nuevaRonda(false);
+    }
+  });
+}
+// La copia lleva las fotos dentro (fotoDatos), para poder pasarla a otro equipo
+function textoCopia() {
+  return JSON.stringify(palabras.map(({ foto, ...p }) => FOTOS[foto] ? { ...p, fotoDatos: FOTOS[foto] } : p), null, 2);
+}
+document.getElementById("btn-exportar").onclick = async () => {
+  await fotosListas;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([textoCopia()], {type:"application/json"}));
+  a.download = "mis-palabras-coreano.json"; a.click();
+};
+document.getElementById("btn-importar").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(async t => {
+    e.target.value = ""; // permite volver a elegir el mismo archivo
+    let d = null;
+    try { d = JSON.parse(t); } catch(_) {}
+    if (!Array.isArray(d) || !d.length || !d.every(p => p && p.ko && p.es)) { alert("Ese archivo no es una copia válida."); return; }
+    if (!confirm(`Se reemplazarán tus ${palabras.length} palabras por las ${d.length} de la copia. ¿Seguir?`)) return;
+    const pares = d.filter(p => String(p.fotoDatos || "").startsWith("data:image/")).map(p => [p, p.fotoDatos]);
+    d.forEach(p => { delete p.fotoDatos; delete p.foto; });
+    let aviso = "Copia cargada.";
+    if (pares.length) { try { await ponerFotos(pares); } catch (_) { aviso = "Copia cargada, pero las imágenes no se pudieron guardar."; } }
+    reemplazarTodo(ponerTemas(d)); mostrarLista(); alert(aviso);
+  });
+};
+document.getElementById("btn-reiniciar").onclick = () => {
+  if (confirm("Esto reemplaza tus palabras por las de ejemplo. ¿Seguir?")) {
+    palabras = JSON.parse(JSON.stringify(EJEMPLO)); borradas = []; guardar(); limpiarFotos(); mostrarLista(); nuevaRonda(false);
+  }
+};
+
+// ---------- Tabla del hangul ----------
+const ficha = document.getElementById("ficha");
+document.getElementById("tabla-hangul").innerHTML = HANGUL.map((g, i) => `<div class="grupo">
+  <div class="grupo-cab"><h2>${g.titulo} (${g.letras.length})</h2><button data-g="${g.id}">Estudiar</button></div><p>${g.nota}</p>
+  <div class="letras${g.letras[0].final ? " con-nombre" : ""}">${g.letras.map((l, j) => `<button data-l="${i},${j}"><div><b>${l.ko}</b><span>${l.son}</span></div>${l.final ? `<div class="nombre">${l.nomKo}<small>${l.nomRom}</small></div>` : ""}</button>`).join("")}</div></div>`).join("");
+function cerrarFicha() {
+  ficha.classList.add("oculto");
+  document.querySelectorAll(".letras .elegida, .tabla-pron .elegida").forEach(b => b.classList.remove("elegida"));
+}
+document.querySelectorAll("#tabla-hangul [data-g]").forEach(b => b.onclick = () => { elegirTema("h:" + b.dataset.g); irA("estudiar"); });
+document.querySelectorAll("#tabla-hangul [data-l]").forEach(b => b.onclick = () => {
+  const [i, j] = b.dataset.l.split(","), p = HANGUL[i].letras[j];
+  abrirFicha(b, p.ko, `<b>${p.nombre}</b><br>${p.como}${p.final ? `<br><small>Al final de la sílaba: ${p.final}</small>` : ""}
+    <br><b>${p.ej}</b> · ${p.rom} · ${p.es}`, [...new Set([p.oir, p.nomKo, p.ej])]);
+});
+// Panel de abajo con los datos de la letra o el número; dice el primero de los audios
+function abrirFicha(b, grande, datos, audios) {
+  cerrarFicha(); b.classList.add("elegida");
+  ficha.innerHTML = `<div><div class="grande">${grande}</div><div class="datos">${datos}<br>${audios.map(t => `<button class="escuchar" data-t="${t}">${IC.oir} ${t}</button>`).join("")}</div>
+    <button class="cerrar" title="Cerrar">×</button></div>`;
+  ficha.classList.remove("oculto");
+  ficha.querySelectorAll(".escuchar").forEach(b => b.onclick = () => hablar(b.dataset.t));
+  ficha.querySelector(".cerrar").onclick = cerrarFicha;
+  hablar(audios[0]);
+}
+
+// ---------- Tabla del batchim ----------
+(() => {
+  const t = document.getElementById("tabla-batchim");
+  const cab = (...c) => `<div class="fila cab">${c.map(x => `<span>${x}</span>`).join("")}</div>`;
+  t.innerHTML = BATCHIM.map((g, i) => `<div class="grupo">
+  <div class="grupo-cab"><h2>${g.titulo} (${g.letras.length})</h2></div><p>${g.nota}</p>
+  <div class="botones-num"><button data-est="b:${g.id}">${IC.libro} Estudiar</button><button data-ejer="b:${g.id}">${IC.lapiz} Ejercicios</button></div>
+  ${g.id === "sonidos"
+    ? `<div class="letras con-nombre">${g.letras.map((l, j) => `<button data-bat="${i},${j}"><b style="font-size:${l.ko.length > 1 ? 21 : 32}px">${l.ko}</b><div class="nombre">${l.letra} → ${l.suena}<small>${l.rom}</small></div></button>`).join("")}</div>`
+    : `<div class="tabla-pron tres">${cab("", "Se escribe", "Suena")}${g.letras.map((l, j) => `<button class="fila" data-bat="${i},${j}"><span class="es">${l.es}</span><span class="ko">${l.ko}</span><span class="ko">${l.suenaKo}<small>${l.rom}</small></span></button>`).join("")}</div>`}</div>`).join("")
+  + `<div class="grupo"><div class="grupo-cab"><h2>Qué partícula va</h2></div><p>Algunas partículas tienen dos formas. Mira si la palabra de delante termina en batchim.</p>
+  <div class="botones-num"><button data-part>${IC.lapiz} Practicar las partículas</button></div>
+  <div class="tabla-pron tres">${cab("", "Con batchim", "Sin batchim")}${PARTICULAS.map((p, i) => `<button class="fila" data-par="${i}"><span class="es">${p[0]}</span><span class="ko">${p[1]}<small>${p[2]}</small></span><span class="ko">${p[4]}<small>${p[5]}</small></span></button>`).join("")}</div></div>`;
+  t.querySelectorAll("[data-est]").forEach(b => b.onclick = () => { elegirTema(b.dataset.est); irA("estudiar"); });
+  t.querySelectorAll("[data-ejer]").forEach(b => b.onclick = () => { elegirTemaEj(b.dataset.ejer); irA("ejercicios"); });
+  t.querySelector("[data-part]").onclick = () => { elegirTemaEj("b:sonidos"); empezarEjercicio("particula"); };
+  t.querySelectorAll("[data-bat]").forEach(b => b.onclick = () => {
+    const [i, j] = b.dataset.bat.split(","), p = BATCHIM[i].letras[j];
+    abrirFicha(b, p.ko.length > 1 ? "" : p.ko, `<b>${p.ko} (${p.rom})</b> = ${p.es}<br><small>${p.uso}</small><br>${p.ej}<br><small>${p.ejes}</small>`, [p.ko, p.ej]);
+  });
+  t.querySelectorAll("[data-par]").forEach(b => b.onclick = () => {
+    const p = PARTICULAS[b.dataset.par];
+    abrirFicha(b, "", `<b>${p[0]}: ${p[1]} / ${p[4]}</b><br><small>Con batchim:</small> ${p[2]} <small>${p[3]}</small><br><small>Sin batchim:</small> ${p[5]} <small>${p[6]}</small>`, [p[2], p[5]]);
+  });
+})();
+
+// ---------- Tabla de números ----------
+document.getElementById("tabla-numeros").innerHTML = NUMEROS.map((g, i) => `<div class="grupo">
+  <div class="grupo-cab"><h2>${g.titulo} (${g.letras.length})</h2></div><p>${g.nota}</p>
+  <div class="botones-num"><button data-est="n:${g.id}">${IC.libro} Estudiar</button><button data-ejer="n:${g.id}">${IC.lapiz} Ejercicios</button></div>
+  <div class="letras con-nombre numeros">${g.letras.map((l, j) => `<button data-num="${i},${j}"><b>${l.es}</b><div class="nombre">${l.ko}<small>${l.rom}</small></div></button>`).join("")}</div></div>`).join("");
+document.querySelectorAll("#tabla-numeros [data-est]").forEach(b => b.onclick = () => { elegirTema(b.dataset.est); irA("estudiar"); });
+document.querySelectorAll("#tabla-numeros [data-ejer]").forEach(b => b.onclick = () => { elegirTemaEj(b.dataset.ejer); irA("ejercicios"); });
+document.querySelectorAll("#tabla-numeros [data-num]").forEach(b => b.onclick = () => {
+  const [i, j] = b.dataset.num.split(","), p = NUMEROS[i].letras[j];
+  abrirFicha(b, p.es.length > 3 ? "" : p.es, `<b>${p.ko} (${p.rom})</b> = ${p.es}${p.antes ? `<br><small>Delante de un objeto cambia a <b>${p.antes}</b>: ${p.antes} ${p.es === "20" ? "살 = 20 años" : `개 = ${p.es} ${p.es === "1" ? "cosa" : "cosas"}`}</small>` : ""}
+    <br>${p.ej}<br><small>${p.ejes}</small>`, [p.ko, p.ej]);
+});
+
+// ---------- Tablas de pronombres y verbos (casual · cortés · formal) ----------
+function tablaNiveles(id, grupos, pre) {
+  const t = document.getElementById(id);
+  t.innerHTML = grupos.map((g, i) => `<div class="grupo">
+  <div class="grupo-cab"><h2>${g.titulo} (${g.letras.length})</h2></div><p>${g.nota}</p>
+  <div class="botones-num"><button data-est="${pre}:${g.id}">${IC.libro} Estudiar</button><button data-ejer="${pre}:${g.id}">${IC.lapiz} Ejercicios</button></div>
+  <div class="tabla-pron${pre === "v" ? " verbos" : ""}"><div class="fila cab"><span></span>${NIVELES.map(n => `<span>${n}</span>`).join("")}</div>
+  ${g.letras.map((l, j) => `<button class="fila" data-pro="${i},${j}"><span class="es">${l.es}${l.dic ? `<small>${l.dic}</small>` : ""}</span>${l.niveles.map(n => `<span class="ko">${n.ko}<small>${n.rom}</small></span>`).join("")}</button>`).join("")}</div></div>`).join("");
+  t.querySelectorAll("[data-est]").forEach(b => b.onclick = () => { elegirTema(b.dataset.est); irA("estudiar"); });
+  t.querySelectorAll("[data-ejer]").forEach(b => b.onclick = () => { elegirTemaEj(b.dataset.ejer); irA("ejercicios"); });
+  t.querySelectorAll("[data-pro]").forEach(b => b.onclick = () => {
+    const [i, j] = b.dataset.pro.split(","), p = grupos[i].letras[j];
+    abrirFicha(b, "", `<b>${p.es}</b>${p.dic ? ` (${p.dic})` : ""}: ${p.ejes}<br><small>${p.uso}</small>${p.niveles.map(n => `<br><small>${n.nivel}:</small> <b>${n.ko}</b> · ${n.ej}`).join("")}${p.frase ? `<br><small>Frase larga:</small> ${p.frase}<br><small>${p.fraseEs}</small>` : ""}`, p.niveles.map(n => n.ej).concat(p.frase ? [p.frase] : []));
+  });
+}
+tablaNiveles("tabla-pronombres", PRONOMBRES, "p");
+tablaNiveles("tabla-verbos", VERBOS, "v");
+
+// ---------- Ejercicios ----------
+const zonaEj = document.getElementById("ej-zona");
+let ej = null; // ejercicio en curso
+const respuesta = p => p.hangul ? p.son : p.es;
+const dibujoDe = p => p.hangul ? "" : FOTOS[p.foto] ? `<img alt="" src="${esc(FOTOS[p.foto])}">` : "";
+const oirDe = p => p.oir || p.ko;
+// Letras que hoy suenan igual: no pueden competir en «Escucha y marca»
+const SUENAN_IGUAL = ["ㅐㅔ", "ㅒㅖ", "ㅙㅚㅞ"];
+const mismoSonido = (a, b) => oirDe(a) === oirDe(b) || (a.hangul && b.hangul && SUENAN_IGUAL.some(g => g.includes(a.ko) && g.includes(b.ko)));
+// Letras de forma parecida, para «Marca las iguales»
+const SE_PARECEN = ["ㅏㅑㅓㅕㅣ", "ㅗㅛㅜㅠㅡ", "ㄱㅋㄲㄴ", "ㄴㄷㄹㅌㄸ", "ㅁㅂㅍㅃ", "ㅅㅈㅊㅆㅉ", "ㅇㅎㅁ", "ㅐㅒㅔㅖ", "ㅘㅙㅚㅗ", "ㅝㅞㅟㅜ", "ㅢㅟㅚㅡ"];
+function parecido(a, b) {
+  if (a.hangul) return SE_PARECEN.some(g => g.includes(a.ko) && g.includes(b.ko)) ? 1 : 0;
+  return [...a.ko].filter(c => c.trim() && b.ko.includes(c)).length * 2 - Math.abs(a.ko.length - b.ko.length);
+}
+// Otras tarjetas para completar: primero del mismo tema y luego del resto
+function otras(p, n, sirve) {
+  const res = [], todas = reservaDe(p);
+  for (const q of [...barajar(ej.base.slice()), ...barajar(todas.slice())]) {
+    if (res.length === n) break;
+    if (q.ko !== p.ko && respuesta(q) !== respuesta(p) && !res.some(r => r.ko === q.ko || respuesta(r) === respuesta(q)) && (!sirve || sirve(q))) res.push(q);
+  }
+  return res;
+}
+const reservaDe = p => p.hangul ? HANGUL.flatMap(g => g.letras) : p.batchim ? BATCHIM.flatMap(g => g.letras) : p.numero ? NUMEROS.flatMap(g => g.letras) : p.pronombre ? FORMAS_PRON : p.verbo ? FORMAS_VERB : palabras;
+const EJERCICIOS = {
+  marcar: { icono:IC.visto, titulo:"Marca la respuesta", detalle:"Elige el significado, la palabra o la de la imagen" },
+  unir: { icono:IC.unir, titulo:"Une con líneas", detalle:"Junta cada palabra con su pareja" },
+  iguales: { icono:IC.iguales, titulo:"Marca las iguales", detalle:"Encuentra todas las que son como el modelo" },
+  escuchar: { icono:IC.oir, titulo:"Escucha y marca", detalle:"Oye la palabra y elige cuál es" },
+  sistema: { icono:"123", titulo:"¿Cuál número uso?", detalle:"Nativo o chino-coreano: hora, edad, dinero, fechas", solo:"n:" },
+  final: { icono:"받", titulo:"¿Cómo suena al final?", detalle:"Elige el sonido del batchim", solo:"b:" },
+  particula: { icono:"은", titulo:"¿Qué partícula va?", detalle:"은 o 는, 이 o 가, 을 o 를, 이에요 o 예요", solo:"b:" },
+  nivel: { icono:"요", titulo:"Casual, cortés o formal", detalle:"Elige la frase que va con cada persona", solo:["p:", "v:"] }
+};
+function mostrarEjercicios() {
+  pintarMenu("menu-ejercicios", Object.entries(EJERCICIOS).filter(([, e]) => !e.solo || [].concat(e.solo).some(s => filtroEj.startsWith(s))).map(([k, e]) => [e.icono, e.titulo, e.detalle, () => empezarEjercicio(k)]));
+}
+function elegirTemaEj(f) {
+  document.getElementById("sel-ej").value = filtroEj = f;
+  try { localStorage.setItem(CLAVE_FILTRO + "-ej", f); } catch(_){}
+  mostrarEjercicios();
+}
+document.getElementById("sel-ej").onchange = e => elegirTemaEj(e.target.value);
+function empezarEjercicio(tipo) {
+  let base = tipo === "sistema" ? CUAL_NUMERO.slice() : tipo === "particula" ? CUAL_PARTICULA.slice()
+    : tipo === "final" ? BATCHIM[0].letras.map(l => ({ ...l, pregunta:l.ko, resp:l.suena, regla:l.uso, enunciado:"¿Con qué sonido termina?", mala:barajar(SONIDOS_FINALES.filter(s => s !== l.suena)).slice(0, 3) })) : mazoDe(filtroEj).slice();
+  if (base[0] && base[0].niveles && tipo !== "nivel") base = base.flatMap(p => p.formas); // pronombres: cada forma por separado
+  base = barajar(base);
+  ej = { tipo, base, rondas:[], i:0, bien:0, hechas:0, total:0, fallos:new Set() };
+  irA("ejercicio");
+  document.getElementById("titulo").textContent = EJERCICIOS[tipo].titulo;
+  if (!base.length || !base[0].hangul && !base[0].batchim && !base[0].numero && !base[0].pronombre && !base[0].verbo && new Set(palabras.map(respuesta)).size < 4) {
+    ej = null; pintarAvance();
+    zonaEj.innerHTML = "<p class='enunciado'>Necesitas al menos 4 palabras con significados distintos para hacer ejercicios.</p>"; return;
+  }
+  if (tipo === "unir") {
+    // Grupos de 5; si sobran pocas, se completa con otras
+    for (let i = 0; i < base.length && ej.rondas.length < 3; i += 5) {
+      const g = [];
+      base.slice(i, i + 5).forEach(p => { if (!g.some(q => respuesta(q) === respuesta(p))) g.push(p); });
+      if (g.length < 4 && i) break;
+      if (g.length < 4) for (const q of otras(g[0], 8)) if (g.length < 4 && !g.some(r => r.ko === q.ko || respuesta(r) === respuesta(q))) g.push(q);
+      ej.rondas.push(g);
+    }
+    ej.total = ej.rondas.reduce((n, g) => n + g.length, 0);
+  } else {
+    let lista = base;
+    if (tipo === "iguales") { const cortas = base.filter(p => p.ko.length <= 6); if (cortas.length) lista = cortas; }
+    ej.rondas = lista.slice(0, tipo === "iguales" ? 6 : 10);
+    ej.total = ej.rondas.length;
+  }
+  rondaEjercicio();
+}
+function pintarAvance() {
+  document.getElementById("ej-progreso").textContent = ej ? `${ej.hechas} de ${ej.total}` : "";
+  document.getElementById("ej-puntos").textContent = ej ? `✓ ${ej.bien}   ✗ ${ej.hechas - ej.bien}` : "";
+  document.getElementById("ej-barra").style.width = ej && ej.total ? ej.hechas / ej.total * 100 + "%" : "0";
+}
+function anotar(p, bien) { ej.hechas++; if (bien) ej.bien++; else ej.fallos.add(p); pintarAvance(); }
+function rondaEjercicio() {
+  pintarAvance();
+  if (ej.i >= ej.rondas.length) { finEjercicio(); return; }
+  ({ sistema:ejSistema, particula:ejSistema, final:ejSistema, nivel:ejNivel, marcar:ejMarcar, escuchar:ejMarcar, unir:ejUnir, iguales:ejIguales })[ej.tipo](ej.rondas[ej.i]);
+  scrollTo(0, 0);
+}
+function siguiente(texto) {
+  zonaEj.querySelector(".aviso").innerHTML = texto;
+  const b = zonaEj.querySelector("#ej-boton");
+  b.textContent = ej.i + 1 < ej.rondas.length ? "Siguiente" : "Ver resultado";
+  b.classList.remove("oculto"); b.onclick = () => { ej.i++; rondaEjercicio(); };
+  b.scrollIntoView({ block:"nearest" });
+}
+const resumenDe = p => `<b>${esc(p.ko)}</b> · ${p.hangul ? "" : p.rom ? esc(p.rom) + " · " : ""}${esc(respuesta(p))}`;
+const PIE = `<p class="aviso"></p><button class="principal ancho-total oculto" id="ej-boton"></button>`;
+
+function ejMarcar(p) {
+  const oir = ej.tipo === "escuchar", dib = dibujoDe(p);
+  const modos = oir ? ["oir"] : dib ? ["significado", "palabra", "dibujo", "dibujo"] : ["significado", "palabra"];
+  const modo = modos[Math.floor(Math.random() * modos.length)];
+  const sirve = oir ? q => !mismoSonido(p, q) : modo === "dibujo" ? q => dibujoDe(q) !== dib : null;
+  const ops = barajar([p, ...otras(p, 3, sirve)]);
+  const enunciado = { oir:"Escucha y marca lo que oyes.", significado:p.hangul ? "¿Cómo suena?" : p.numero ? "¿Qué número es?" : "¿Qué significa?", palabra:p.hangul ? "¿Qué letra suena así?" : "¿Cómo se dice en coreano?", dibujo:"¿Qué es?" }[modo];
+  const texto = modo === "significado" ? p.ko : respuesta(p);
+  const modelo = modo === "oir" ? `<button class="escuchar" id="ej-oir" style="font-size:20px;padding:14px 24px;margin:0 auto">${IC.oir} Escuchar</button>` : modo === "dibujo" ? dib : esc(texto);
+  zonaEj.innerHTML = `<p class="enunciado">${enunciado}</p><div class="modelo${texto.length > 12 ? " media" : ""}">${modelo}</div>
+    <div class="opciones">${ops.map(q => `<button>${esc(modo === "significado" ? respuesta(q) : q.ko)}</button>`).join("")}</div>${PIE}`;
+  if (oir) { document.getElementById("ej-oir").onclick = () => hablar(oirDe(p)); hablar(oirDe(p)); }
+  const bs = [...zonaEj.querySelectorAll(".opciones button")];
+  bs.forEach((b, i) => b.onclick = () => {
+    const bien = ops[i] === p;
+    bs.forEach(x => x.disabled = true);
+    b.classList.add(bien ? "bien" : "mal"); bs[ops.indexOf(p)].classList.add("bien");
+    if (!oir) hablar(oirDe(p));
+    anotar(p, bien); siguiente(`${bien ? "¡Bien!" : "La correcta es:"} ${resumenDe(p)}`);
+  });
+}
+
+function ejSistema(p) {
+  const buena = p.resp || p.ko, ops = barajar([buena].concat(p.mala));
+  zonaEj.innerHTML = `<p class="enunciado">${p.enunciado || "¿Cuál es la forma correcta?"}</p><div class="modelo${p.pregunta ? "" : " media"}">${esc(p.pregunta || p.es)}</div>
+    <div class="opciones">${ops.map(o => `<button>${esc(o)}</button>`).join("")}</div>${PIE}`;
+  const bs = [...zonaEj.querySelectorAll(".opciones button")];
+  bs.forEach((b, i) => b.onclick = () => {
+    const bien = ops[i] === buena;
+    bs.forEach(x => x.disabled = true);
+    b.classList.add(bien ? "bien" : "mal"); bs[ops.indexOf(buena)].classList.add("bien");
+    hablar(p.ko); anotar(p, bien); siguiente(`${bien ? "¡Bien!" : "La correcta es:"} ${p.resp ? `<b>${p.resp}</b><br>` : ""}${resumenDe(p)}<br>${esc(p.regla)}`);
+  });
+}
+
+// Pronombres: misma frase en casual, cortés y formal; hay que elegir la que va con la persona
+function ejNivel(p) {
+  const n = p.niveles[Math.floor(Math.random() * 3)], ops = barajar(p.niveles.slice());
+  zonaEj.innerHTML = `<p class="enunciado">Se lo dices <b>${A_QUIEN[n.nivel]}</b> (${n.nivel.toLowerCase()}):</p><div class="modelo media">${esc(p.ejes)}</div>
+    <div class="opciones">${ops.map(o => `<button>${esc(o.ej)}</button>`).join("")}</div>${PIE}`;
+  const bs = [...zonaEj.querySelectorAll(".opciones button")];
+  bs.forEach((b, i) => b.onclick = () => {
+    const bien = ops[i] === n;
+    bs.forEach(x => x.disabled = true);
+    b.classList.add(bien ? "bien" : "mal"); bs[ops.indexOf(n)].classList.add("bien");
+    hablar(n.ej); anotar({ ko:n.ej, es:`${n.nivel}: ${p.ejes}` }, bien);
+    siguiente(`${bien ? "¡Bien!" : "La correcta es:"} <b>${esc(n.ej)}</b><br><small>${p.niveles.map(x => `${x.nivel}: ${esc(x.ej)}`).join("<br>")}</small>`);
+  });
+}
+
+function ejIguales(p) {
+  const todas = reservaDe(p).filter(q => q.ko !== p.ko);
+  const otros = barajar(todas).sort((a, b) => parecido(p, b) - parecido(p, a)).slice(0, 5).map(q => q.ko);
+  const n = 3 + Math.floor(Math.random() * 3), celdas = Array(n).fill(p.ko);
+  while (celdas.length < 12) celdas.push(otros[celdas.length % otros.length]);
+  barajar(celdas);
+  const largo = Math.max(...celdas.map(c => c.length));
+  zonaEj.innerHTML = `<p class="enunciado">Marca todas las que son iguales a esta:</p><div class="modelo${p.ko.length > 7 ? " media" : ""}">${esc(p.ko)}</div>
+    <div class="opciones cuadro${p.hangul ? " letras-sueltas" : largo > 4 ? " ancho" : ""}">${celdas.map(c => `<button>${esc(c)}</button>`).join("")}</div>${PIE}`;
+  const bs = [...zonaEj.querySelectorAll(".opciones button")], b = document.getElementById("ej-boton");
+  bs.forEach(x => x.onclick = () => { x.classList.toggle("sel"); b.classList.toggle("oculto", !bs.some(y => y.classList.contains("sel"))); });
+  b.textContent = "Comprobar";
+  b.onclick = () => {
+    let malas = 0, faltan = 0;
+    bs.forEach((x, i) => {
+      const es = celdas[i] === p.ko, sel = x.classList.contains("sel");
+      x.disabled = true; x.classList.remove("sel");
+      if (sel) x.classList.add(es ? "bien" : "mal"); else if (es) x.classList.add("falto");
+      if (sel && !es) malas++; if (es && !sel) faltan++;
+    });
+    hablar(oirDe(p));
+    anotar(p, !malas && !faltan);
+    siguiente((malas || faltan ? [malas && `${malas} no ${malas > 1 ? "eran iguales" : "era igual"}`, faltan && `te ${faltan > 1 ? "faltaron" : "faltó"} ${faltan}`].filter(Boolean).join(" y ") + "." : `¡Bien! Eran ${n}.`) + "<br>" + resumenDe(p));
+  };
+}
+
+function ejUnir(grupo) {
+  const conDibujo = grupo.every(dibujoDe) && new Set(grupo.map(dibujoDe)).size === grupo.length && Math.random() < 0.6;
+  const izq = barajar(grupo.slice()), der = barajar(grupo.slice()), falladas = new Set(); let quedan = grupo.length, sel = null, linea = null;
+  zonaEj.innerHTML = `<p class="enunciado">Une cada ${grupo[0].hangul ? "letra con su sonido" : conDibujo ? "palabra con su imagen" : grupo[0].numero ? "palabra con su número" : "palabra con su significado"}. Arrastra el dedo, o toca una y luego la otra.</p>
+    <div class="unir"><div class="col izq">${izq.map((p, i) => `<button data-l="i" data-n="${i}"><span>${esc(p.ko)}</span></button>`).join("")}</div>
+    <div class="col der">${der.map((p, i) => `<button data-l="d" data-n="${i}">${conDibujo ? dibujoDe(p) : `<span>${esc(respuesta(p))}</span>`}</button>`).join("")}</div><svg></svg></div>${PIE}`;
+  const caja = zonaEj.querySelector(".unir"), svg = caja.querySelector("svg");
+  const palabraDe = b => (b.dataset.l === "i" ? izq : der)[b.dataset.n];
+  const punto = b => { const c = caja.getBoundingClientRect(), r = b.getBoundingClientRect(); return [(b.dataset.l === "i" ? r.right + 12 : r.left - 12) - c.left, r.top + r.height / 2 - c.top]; };
+  const trazar = (a, b) => {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); svg.append(l);
+    [["x1", a[0]], ["y1", a[1]], ["x2", b[0]], ["y2", b[1]]].forEach(([k, v]) => l.setAttribute(k, v)); return l;
+  };
+  // Las líneas hechas se guardan en % para que sigan en su sitio si cambia el tamaño
+  const fijar = l => { const c = caja.getBoundingClientRect(); [["x1", c.width], ["x2", c.width], ["y1", c.height], ["y2", c.height]].forEach(([k, t]) => l.setAttribute(k, l.getAttribute(k) / t * 100 + "%")); };
+  const soltar = () => { if (sel) sel.classList.remove("sel"); sel = null; if (linea) linea.remove(); linea = null; };
+  const unir = (a, b) => {
+    soltar();
+    const p = palabraDe(a.dataset.l === "i" ? a : b), bien = palabraDe(a) === palabraDe(b), l = trazar(punto(a), punto(b));
+    l.classList.add(bien ? "bien" : "mal");
+    if (!bien) {
+      falladas.add(p); a.classList.add("mal"); b.classList.add("mal");
+      setTimeout(() => { l.remove(); a.classList.remove("mal"); b.classList.remove("mal"); }, 700); return;
+    }
+    fijar(l); [a, b].forEach(x => { x.classList.remove("mal"); x.classList.add("bien"); x.disabled = true; });
+    hablar(oirDe(p)); anotar(p, !falladas.has(p));
+    if (!--quedan) siguiente(falladas.size ? "¡Listo! Todas unidas." : "¡Todas bien a la primera!");
+  };
+  caja.onpointerdown = e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    if (b.hasPointerCapture && b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId);
+    if (sel && sel !== b && sel.dataset.l !== b.dataset.l) { unir(sel, b); return; }
+    soltar(); sel = b; b.classList.add("sel");
+    const p = punto(b); linea = trazar(p, p);
+  };
+  caja.onpointermove = e => {
+    if (!linea || !e.buttons) return;
+    const c = caja.getBoundingClientRect(); linea.setAttribute("x2", e.clientX - c.left); linea.setAttribute("y2", e.clientY - c.top);
+  };
+  caja.onpointerup = e => {
+    if (!sel) return;
+    const d = document.elementFromPoint(e.clientX, e.clientY), b = d && d.closest(".unir button");
+    if (b && !b.disabled && b.dataset.l !== sel.dataset.l) unir(sel, b);
+    else if (b === sel) { const p = punto(b); linea.setAttribute("x2", p[0]); linea.setAttribute("y2", p[1]); } // solo la tocó: queda elegida
+    else soltar();
+  };
+  caja.onpointercancel = caja.onpointerleave = e => { if (e.buttons || e.type === "pointercancel") soltar(); };
+}
+
+function finEjercicio() {
+  const f = [...ej.fallos], tipo = ej.tipo;
+  zonaEj.innerHTML = `<div class="fin"><h2>${f.length ? "¡Terminaste!" : "¡Todo bien!"}</h2><p>Acertaste ${ej.bien} de ${ej.total}.</p>
+    ${f.length ? `<div class="repaso"><b>Para repasar:</b>${f.map(p => `<div class="lista-item" style="margin-top:8px"><div>${resumenDe(p)}</div><button class="oir-fallo" style="font-size:20px">${IC.oir}</button></div>`).join("")}</div>` : ""}
+    <p><button id="ej-otra">Hacer otra vez</button></p><p><button id="ej-cambiar">Elegir otro ejercicio</button></p></div>`;
+  zonaEj.querySelectorAll(".oir-fallo").forEach((b, i) => b.onclick = () => hablar(oirDe(f[i])));
+  document.getElementById("ej-otra").onclick = () => empezarEjercicio(tipo);
+  document.getElementById("ej-cambiar").onclick = volver;
+}
+
+// ---------- Pantallas ----------
+const vistas = { inicio:"Tarjetas de coreano", temas:"Estudiar", estudiar:"Estudiar", ejercicios:"Ejercicios", ejercicio:"Ejercicios", hangul:"Hangul", batchim:"Batchim", numeros:"Números", pronombres:"Pronombres", verbos:"Verbos", config:"Configuración", agregar:"Agregar palabra", lista:"Mis palabras" };
+let actual = "inicio";
+const previas = []; // pantallas por las que se pasó, para «Volver»
+function irA(n, volviendo) {
+  if (n === "inicio") previas.length = 0;
+  else if (!volviendo && n !== actual) previas.push(actual);
+  actual = n;
+  for (const m in vistas) document.getElementById("vista-"+m).classList.toggle("oculto", m !== n);
+  document.getElementById("titulo").textContent = vistas[n];
+  document.getElementById("btn-volver").classList.toggle("oculto", n === "inicio");
+  if (n === "inicio") mostrarInicio();
+  if (n === "temas") mostrarTemas();
+  if (n === "ejercicios") mostrarEjercicios();
+  if (n === "config") mostrarConfig();
+  if (n === "lista") mostrarLista();
+  cerrarFicha();
+  scrollTo(0, 0);
+}
+// La usa también el botón «atrás» del celular. Devuelve false si ya está en el inicio
+function volver() {
+  if (!ficha.classList.contains("oculto")) { cerrarFicha(); return true; }
+  if (actual === "inicio") return false;
+  irA(previas.pop() || "inicio", true);
+  return true;
+}
+document.getElementById("btn-volver").onclick = () => { cerrarFicha(); volver(); };
+// Un solo uso por pantalla: agregar una palabra (o editarla) o cargar muchas
+function abrirAgregar(muchas) {
+  const b = document.getElementById("bloque");
+  document.getElementById("form").classList.toggle("oculto", muchas);
+  b.classList.toggle("oculto", !muchas); b.classList.add("solo"); b.open = true;
+  irA("agregar");
+  document.getElementById("titulo").textContent = muchas ? "Cargar Excel" : editando !== null ? "Editar palabra" : "Agregar palabra";
+}
+// opciones: [icono, título, detalle, acción, clase]
+function pintarMenu(id, opciones) {
+  const m = document.getElementById(id);
+  m.innerHTML = opciones.map(([ic, t, d, , c]) => `<button class="${c || ""}">${ic ? `<span class="icono">${ic}</span>` : ""}<span class="texto"><b>${esc(t)}</b><small>${esc(d)}</small></span></button>`).join("");
+  m.querySelectorAll("button").forEach((b, i) => b.onclick = opciones[i][3]);
+}
+const cuantas = n => n === 1 ? "1 palabra" : n + " palabras";
+function mostrarInicio() {
+  const hechas = sabidas + falladas.size, op = [], sel = document.getElementById("sel-tema").selectedOptions[0];
+  if (hechas && cola.length) op.push([IC.seguir, "Continuar donde me quedé", `${sel ? sel.textContent.replace(/ \(\d+\)$/, "") : ""}: ${hechas} de ${total}`, () => irA("estudiar"), "continuar"]);
+  op.push([IC.libro, "Estudiar", "Tarjetas de todas tus palabras o por tema", () => irA("temas")],
+    [IC.lapiz, "Ejercicios", "Marcar, unir con líneas, escuchar", () => irA("ejercicios")],
+    ["한", "Aprender el hangul", "El alfabeto: 40 letras con sonido", () => irA("hangul")],
+    ["받", "Aprender el batchim", "La consonante de abajo: cómo suena", () => irA("batchim")],
+    ["123", "Aprender los números", "Las dos formas de contar", () => irA("numeros"), "num"],
+    ["저", "Aprender los pronombres", "Yo, tú, esto, aquí, quién…", () => irA("pronombres"), "num"],
+    ["해", "Aprender los verbos", "Conjugar: casual, cortés y formal", () => irA("verbos")],
+    [IC.mas, "Agregar una palabra", "Escribirla a mano", () => { modoAgregar(); abrirAgregar(false); }],
+    [IC.ajustes, "Configuración", "Cargar un Excel y ver mis palabras", () => irA("config")]);
+  pintarMenu("menu", op);
+}
+function mostrarConfig() {
+  pintarMenu("menu-config", [
+    [IC.hoja, "Cargar un Excel", "Muchas palabras a la vez, con imágenes", () => { document.getElementById("b-ok").textContent = ""; abrirAgregar(true); }],
+    [IC.lista, "Ver mis palabras", "Editar, borrar y guardar copia", () => irA("lista")]]);
+}
+function mostrarTemas() {
+  pintarMenu("menu-temas", [["", "Todas mis palabras", cuantas(palabras.length), () => { elegirTema("todas"); irA("estudiar"); }, "continuar"]].concat(temas().map(t => ["", t, cuantas(palabras.filter(p => temaDe(p) === t).length), () => { elegirTema("t:" + t); irA("estudiar"); }])));
+  if (!palabras.length) document.getElementById("menu-temas").innerHTML = "<p>Todavía no tienes palabras.</p>";
+}
+
+// ---------- Modo claro / noche ----------
+const btnTema = document.getElementById("btn-tema");
+function pintarBotonTema() { btnTema.innerHTML = document.documentElement.dataset.tema === "oscuro" ? IC.sol : IC.luna; }
+btnTema.onclick = () => {
+  const t = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
+  document.documentElement.dataset.tema = t;
+  try { localStorage.setItem("tarjetas-coreano-tema", t); } catch(e){}
+  pintarBotonTema();
+};
+pintarBotonTema();
+
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+nuevaRonda(false);
+irA("inicio");
+</script>
+<script>
+// ---------- Solo en la versión web: abrir sin internet e instalar ----------
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Pide al navegador que no borre las palabras guardadas si le falta espacio
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+(function () {
+  const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (instalada) return;
+  const caja = document.createElement("div");
+  caja.className = "menu oculto"; caja.id = "instalar"; caja.style.marginTop = "12px";
+  document.getElementById("menu").after(caja);
+  const poner = (detalle, accion) => {
+    pintarMenu("instalar", [["↓", "Instalar en este equipo", detalle, accion]]);
+    caja.classList.remove("oculto");
+  };
+  let pedido = null;
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); pedido = e;
+    poner("Queda con su ícono y abre sin internet", async () => { const p = pedido; if (!p) return; pedido = null; p.prompt(); await p.userChoice; caja.classList.add("oculto"); });
+  });
+  addEventListener("appinstalled", () => caja.classList.add("oculto"));
+  // iPhone y iPad no ofrecen botón: se instala desde el menú Compartir
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+    poner("Toca Compartir y luego «Agregar a pantalla de inicio»", () => {});
+})();
+</script>
+</body>
+</html>
