@@ -126,9 +126,11 @@
   .acciones button, .acciones label.boton { background:var(--tarjeta); border:1px solid var(--borde); border-radius:8px; padding:8px 12px; cursor:pointer; font-size:14px; }
   .selector { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:14px; font-weight:600; }
   select { flex:1; min-width:0; padding:10px; border:1px solid var(--borde); border-radius:8px; font-size:16px; font-family:inherit; background:var(--tarjeta); color:var(--texto); }
+  .que-estudio { font-size:20px; margin:0 0 8px; }
   .etiqueta { text-align:center; font-size:13px; color:var(--suave); }
   .palabra.letra { font-size:104px; line-height:1.15; }
   .grupo { margin-bottom:22px; }
+  .cambios { margin:4px 0 0; padding-left:20px; line-height:1.5; font-size:15px; }
   .grupo-cab { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px; }
   .grupo-cab h2 { font-size:17px; margin:0; }
   .grupo-cab button { background:none; border:1px solid var(--acento); color:var(--acento); border-radius:8px; padding:6px 12px; font-size:14px; cursor:pointer; white-space:nowrap; }
@@ -159,9 +161,11 @@
   .tabla-pron .ko small { display:block; font-size:11px; font-weight:400; color:var(--suave); }
   .tabla-pron .fila.elegida { border-color:var(--acento); background:var(--acento); color:var(--fondo); }
   .tabla-pron .fila.elegida small { color:inherit; }
-  #vista-numeros, #vista-hangul, #vista-batchim { padding-bottom:210px; }
+  #vista-numeros, #vista-hangul { padding-bottom:230px; }
   .tabla-pron.tres .fila { grid-template-columns:1.1fr 1fr 1fr; }
-  #vista-pronombres, #vista-verbos { padding-bottom:300px; }
+  #vista-pronombres, #vista-verbos, #vista-batchim { padding-bottom:300px; }
+  .son { color:var(--rojo); }
+  :root[data-tema="oscuro"] .son { color:#f08a8a; }
   .tabla-pron.verbos .ko { font-size:15px; overflow-wrap:normal; word-break:keep-all; }
   .tabla-pron.verbos .fila { grid-template-columns:1fr 1fr 1.1fr 1.2fr; }
   .tabla-pron .es small { display:block; font-size:12px; font-weight:400; color:var(--suave); }
@@ -213,7 +217,7 @@
 
   <!-- EJERCICIOS -->
   <section id="vista-ejercicios" class="oculto">
-    <label class="selector" style="margin-top:6px">Tema <select id="sel-ej"></select></label>
+    <label class="selector" style="margin-top:6px">Practicar con: <select id="sel-ej"></select></label>
     <div class="menu mosaico dos" id="menu-ejercicios"></div>
   </section>
   <section id="vista-ejercicio" class="oculto">
@@ -227,9 +231,12 @@
     <div class="menu" id="menu-config" style="margin-top:6px"></div>
   </section>
 
+  <!-- NOVEDADES -->
+  <section id="vista-novedades" class="oculto"></section>
+
   <!-- ESTUDIAR -->
   <section id="vista-estudiar" class="oculto">
-    <label class="selector">Tema <select id="sel-tema"></select></label>
+    <h2 class="que-estudio" id="txt-tema"></h2>
     <div class="progreso"><span id="txt-progreso"></span><span id="txt-falladas"></span></div>
     <div class="barra"><div id="barra"></div></div>
     <div id="zona-tarjeta"></div>
@@ -491,18 +498,27 @@ HANGUL.forEach(g => g.letras = g.letras.map(([ko, oir, son, nombre, como, final,
 
 // ---------- Batchim ----------
 const BATCHIM = [
-  // palabra, letra final, cómo suena, pronunciación, significado, ejemplo, traducción
-  { id:"sonidos", titulo:"Los 7 sonidos finales", nota:"Casi todas las consonantes pueden ir abajo, pero solo se oyen 7 sonidos: k, n, t, l, m, p y ng. La k, la t y la p se cortan, sin soltar el aire.", letras:[
-    ["책","ㄱ","k","chaek","libro","책을 읽어요.","Leo un libro."], ["부엌","ㅋ","k","bu-eok","cocina (lugar)","부엌에 있어요.","Está en la cocina."],
-    ["밖","ㄲ","k","bak","afuera","밖에 있어요.","Está afuera."], ["산","ㄴ","n","san","montaña","산에 가요.","Voy a la montaña."],
-    ["눈","ㄴ","n","nun","nieve; ojo","눈이 와요.","Está nevando."], ["곧","ㄷ","t","got","pronto","곧 가요.","Voy pronto."],
-    ["끝","ㅌ","t","kkeut","fin","수업 끝!","¡Se acabó la clase!"], ["옷","ㅅ","t","ot","ropa","옷을 사요.","Compro ropa."],
-    ["낮","ㅈ","t","nat","día (con sol)","낮에 일해요.","Trabajo de día."], ["꽃","ㅊ","t","kkot","flor","꽃을 좋아해요.","Me gustan las flores."],
-    ["물","ㄹ","l","mul","agua","물 주세요.","Agua, por favor."], ["달","ㄹ","l","dal","luna","달이 예뻐요.","La luna está bonita."],
-    ["밤","ㅁ","m","bam","noche","밤에 자요.","Duermo de noche."], ["곰","ㅁ","m","gom","oso","곰이 커요.","El oso es grande."],
-    ["밥","ㅂ","p","bap","arroz, comida","밥을 먹어요.","Como arroz."], ["앞","ㅍ","p","ap","delante","집 앞에 있어요.","Está delante de la casa."],
-    ["방","ㅇ","ng","bang","habitación","방에 있어요.","Está en la habitación."], ["공","ㅇ","ng","gong","pelota","공을 차요.","Pateo la pelota."]
-  ].map(([ko, letra, suena, rom, es, ej, ejes]) => ({ ko, letra, suena, rom, es, ej, ejes, uso:`Termina en ${letra}, que al final suena ${suena}.` })) },
+  // palabra, letra final, cómo suena, cómo suena ante vocal, pronunciación, significado, y dos ejemplos [frase, pronunciación, traducción]: sin vocal y con vocal después. Entre [ ] va el sonido que se pinta
+  { id:"sonidos", titulo:"Los 7 sonidos finales", nota:"Casi todas las consonantes pueden ir abajo, pero solo se oyen 7 sonidos: k, n, t, l, m, p y ng. La k, la t y la p se cortan, sin soltar el aire. Si después viene una vocal, la letra recupera su sonido: 옷 suena ot, pero 옷을 suena o-seul.", letras:[
+    ["책","ㄱ","k","g","chaek","libro",["책상","chae[k]-ssang","escritorio"],["책을 읽어요.","chae-[g]eul il-geo-yo","Leo un libro."]],
+    ["부엌","ㅋ","k","k con aire","bu-eok","cocina (lugar)",["부엌도 커요.","bu-eo[k]-tto keo-yo","La cocina también es grande."],["부엌에 있어요.","bu-eo-[k]e i-sseo-yo","Está en la cocina."]],
+    ["밖","ㄲ","k","kk","bak","afuera",["밖도 추워요.","ba[k]-tto chu-wo-yo","Afuera también hace frío."],["밖에 있어요.","ba-[kk]e i-sseo-yo","Está afuera."]],
+    ["산","ㄴ","n","n","san","montaña",["산도 좋아요.","sa[n]-do jo-a-yo","La montaña también me gusta."],["산에 가요.","sa-[n]e ga-yo","Voy a la montaña."]],
+    ["눈","ㄴ","n","n","nun","nieve; ojo",["눈사람","nu[n]-ssa-ram","muñeco de nieve"],["눈이 와요.","nu-[n]i wa-yo","Está nevando."]],
+    ["곧","ㄷ","t","d","got","pronto",["곧 가요.","go[t] kka-yo","Voy pronto."],["곧이어 시작해요.","go-[d]i-eo shi-ja-kae-yo","Enseguida empieza."]],
+    ["끝","ㅌ","t","t con aire","kkeut","fin",["수업 끝!","su-eop kkeu[t]","¡Se acabó la clase!"],["끝에 있어요.","kkeu-[t]e i-sseo-yo","Está al final."]],
+    ["옷","ㅅ","t","s","ot","ropa",["옷 가게","o[t] kka-ge","tienda de ropa"],["옷을 사요.","o-[s]eul sa-yo","Compro ropa."]],
+    ["낮","ㅈ","t","j","nat","día (con sol)",["낮잠","na[t]-jjam","siesta"],["낮에 일해요.","na-[j]e il-hae-yo","Trabajo de día."]],
+    ["꽃","ㅊ","t","ch","kkot","flor",["꽃집","kko[t]-jjip","florería"],["꽃을 좋아해요.","kko-[ch]eul jo-a-hae-yo","Me gustan las flores."]],
+    ["물","ㄹ","l","r","mul","agua",["물 주세요.","mu[l] ju-se-yo","Agua, por favor."],["물이 차가워요.","mu-[r]i cha-ga-wo-yo","El agua está fría."]],
+    ["달","ㄹ","l","r","dal","luna",["달도 예뻐요.","da[l]-do ye-ppeo-yo","La luna también está bonita."],["달이 예뻐요.","da-[r]i ye-ppeo-yo","La luna está bonita."]],
+    ["밤","ㅁ","m","m","bam","noche",["밤도 좋아요.","ba[m]-do jo-a-yo","La noche también me gusta."],["밤에 자요.","ba-[m]e ja-yo","Duermo de noche."]],
+    ["곰","ㅁ","m","m","gom","oso",["곰도 자요.","go[m]-do ja-yo","El oso también duerme."],["곰이 커요.","go-[m]i keo-yo","El oso es grande."]],
+    ["밥","ㅂ","p","b","bap","arroz, comida",["밥도 먹어요.","ba[p]-tto meo-geo-yo","También como arroz."],["밥을 먹어요.","ba-[b]eul meo-geo-yo","Como arroz."]],
+    ["앞","ㅍ","p","p con aire","ap","delante",["앞집","a[p]-jjip","la casa de enfrente"],["앞에 있어요.","a-[p]e i-sseo-yo","Está delante."]],
+    ["방","ㅇ","ng","ng","bang","habitación",["방도 커요.","ba[ng]-do keo-yo","La habitación también es grande."],["방에 있어요.","ba[ng]-e i-sseo-yo","Está en la habitación."]],
+    ["공","ㅇ","ng","ng","gong","pelota",["공도 있어요.","go[ng]-do i-sseo-yo","También hay una pelota."],["공을 차요.","go[ng]-eul cha-yo","Pateo la pelota."]]
+  ].map(([ko, letra, suena, suenaV, rom, es, sin, con]) => ({ ko, letra, suena, suenaV, rom, es, sin, con, uso:`Termina en ${letra}, que al final suena ${suena}.` })) },
   // palabra, cómo suena en hangul, pronunciación, significado, ejemplo, traducción, nota
   { id:"union", titulo:"Cuando sigue una vocal", nota:"Si el bloque siguiente empieza con ㅇ muda, el batchim se pasa a esa sílaba: 음악 suena 으막. La ㅇ de abajo no se pasa, y la ㅎ se pierde: 좋아요 suena 조아요.", letras:[
     ["음악","으막","eu-mak","música","음악을 들어요.","Escucho música."], ["단어","다너","da-neo","palabra","단어를 외워요.","Memorizo palabras."],
@@ -513,6 +529,12 @@ const BATCHIM = [
   ].map(([ko, suenaKo, rom, es, ej, ejes, mas]) => ({ ko, suenaKo, rom, es, ej, ejes, uso:`Se escribe ${ko} y suena ${suenaKo}.${mas ? " " + mas : ""}` })) }
 ];
 BATCHIM.forEach(g => g.letras.forEach(l => l.batchim = g.titulo));
+// Pinta el sonido que va entre [ ]
+const pintar = r => r.replace(/\[(\w+)\]/, '<b class="son">$1</b>');
+const anteVocal = p => p.suenaV !== p.suena ? `Si sigue una vocal, suena ${p.suenaV}` : p.letra === "ㅇ" ? "Si sigue una vocal, no cambia" : `Si sigue una vocal, sigue siendo ${p.suena}, en la otra sílaba`;
+// Cada consonante del hangul ante vocal: cómo suena, ejemplo, pronunciación
+const ANTE_VOCAL = {"ㄱ":["g","책을","chae-[g]eul"],"ㄴ":["n","산에","sa-[n]e"],"ㄷ":["d","곧이어","go-[d]i-eo"],"ㄹ":["r","물이","mu-[r]i"],"ㅁ":["m","밤에","ba-[m]e"],"ㅂ":["b","밥을","ba-[b]eul"],"ㅅ":["s","옷을","o-[s]eul"],"ㅇ":["ng, no se pasa","방에","ba[ng]-e"],"ㅈ":["j","낮에","na-[j]e"],"ㅊ":["ch","꽃을","kko-[ch]eul"],"ㅋ":["k con aire","부엌에","bu-eo-[k]e"],"ㅌ":["t con aire","끝에","kkeu-[t]e"],"ㅍ":["p con aire","앞에","a-[p]e"],"ㅎ":["se pierde","좋아요","jo-a-yo"],"ㄲ":["kk","밖에","ba-[kk]e"],"ㅆ":["ss","있어요","i-[ss]eo-yo"]};
+const alFinal = p => !p.final ? "" : `<br><small>Al final de la sílaba: ${p.final}${ANTE_VOCAL[p.ko] ? `.<br>Si sigue una vocal: ${ANTE_VOCAL[p.ko][0]}, ${ANTE_VOCAL[p.ko][1]} (${pintar(ANTE_VOCAL[p.ko][2])})` : ""}</small>`;
 const SONIDOS_FINALES = ["k", "n", "t", "l", "m", "p", "ng"];
 // Partículas que cambian según el batchim: para qué, con batchim, ejemplo, traducción, sin batchim, ejemplo, traducción
 const PARTICULAS = [
@@ -889,6 +911,7 @@ const IC = Object.fromEntries(Object.entries({
   ajustes:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   hoja:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
   lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  nuevo:'<path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6.1-5.3-2.9-5.3 2.9 1.1-6.1L3.4 9.4l6-.8z"/>',
   seguir:'<path d="M7 4l12 8-12 8z"/>',
   visto:'<path d="M4 12l5 5L20 6"/>',
   unir:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l10 10"/>',
@@ -935,8 +958,16 @@ function mazoDe(f) {
     : f.startsWith("v:") ? VERBOS.find(g => "v:" + g.id === f).letras
     : HANGUL.filter(g => f === (g.letras[0].final ? "h:c" : "h:v") || f === "h:" + g.id).flatMap(g => g.letras);
 }
+const GRUPOS = { h:HANGUL, b:BATCHIM, n:NUMEROS, p:PRONOMBRES, v:VERBOS };
+// Nombre de lo que se estudia; vacío si ese tema ya no existe
+function nombreTema(f) {
+  if (f === "todas") return "Todas mis palabras";
+  if (f === "h:v" || f === "h:c") return f === "h:v" ? "Vocales" : "Consonantes";
+  const id = f.slice(2), g = (GRUPOS[f[0]] || []).find(g => g.id === id);
+  return f.startsWith("t:") ? (temas().includes(id) ? id : "") : g ? g.titulo : "";
+}
 function pintarTemas() {
-  const sel = document.getElementById("sel-tema"), ts = temas();
+  const ts = temas();
   const op = (v, t, n) => `<option value="${esc(v)}">${esc(t)} (${n})</option>`;
   // Hangul: solo vocales y consonantes; un grupo suelto aparece mientras lo estás estudiando
   const letras = f => mazoDe(f).length, suelto = f => HANGUL.filter(g => "h:" + g.id === f).map(g => op(f, g.titulo, g.letras.length)).join("");
@@ -947,9 +978,8 @@ function pintarTemas() {
     + `<optgroup label="Números">${NUMEROS.map(g => op("n:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
     + `<optgroup label="Pronombres">${PRONOMBRES.map(g => op("p:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
     + `<optgroup label="Verbos">${VERBOS.map(g => op("v:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`;
-  sel.innerHTML = opciones(filtro);
-  if (![...sel.options].some(o => o.value === filtro)) filtro = "todas"; // el tema ya no existe
-  sel.value = filtro;
+  if (!nombreTema(filtro)) filtro = "todas"; // el tema ya no existe
+  document.getElementById("txt-tema").textContent = nombreTema(filtro);
   const se = document.getElementById("sel-ej");
   se.innerHTML = opciones(filtroEj);
   if (![...se.options].some(o => o.value === filtroEj)) filtroEj = "todas";
@@ -961,7 +991,6 @@ function elegirTema(f) {
   try { localStorage.setItem(CLAVE_FILTRO, f); } catch(e){}
   nuevaRonda(false);
 }
-document.getElementById("sel-tema").onchange = e => elegirTema(e.target.value);
 
 let cola = [], total = 0, sabidas = 0, falladas = new Set();
 function nuevaRonda(soloFalladas) {
@@ -1005,7 +1034,7 @@ function mostrarTarjeta() {
   const p = mazo[cola[0]];
   if (p.niveles) { tarjetaPronombre(zona, p); return; }
   let html = `<div class="tarjeta">
-    ${p.hangul || p.batchim || p.numero || p.pronombre || filtro === "todas" && p.tema ? `<div class="etiqueta">${esc(p.hangul || p.batchim || p.numero || p.pronombre || p.tema)}</div>` : ""}
+    ${filtro === "todas" && p.tema ? `<div class="etiqueta">${esc(p.tema)}</div>` : ""}
     ${p.hangul ? "" : FOTOS[p.foto] ? `<img class="foto" alt="" src="${esc(FOTOS[p.foto])}">` : ""}
     <div class="palabra${String(p.ko).length > 7 ? " larga" : p.hangul ? " letra" : ""}">${trozos(p.ko)}</div>
     <button class="escuchar" id="btn-oir">${IC.oir} Escuchar</button>
@@ -1013,11 +1042,12 @@ function mostrarTarjeta() {
     <div class="mini-grid">`;
   if (p.hangul) {
     html += mini("Sonido", `<strong>${esc(p.son)}</strong>`) + mini("Nombre", `${esc(p.nombre)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-nom">${IC.oir}</button>`)
-      + mini("Cómo suena", esc(p.como) + (p.final ? `<br><small>Al final de la sílaba: ${esc(p.final)}</small>` : ""), true)
+      + mini("Cómo suena", esc(p.como) + alFinal(p), true)
       + mini("Ejemplo", `<div class="ejemplo-ko">${esc(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div>${esc(p.rom)}</div><div class="ejemplo-es">${esc(p.es)}</div>`, true);
   } else {
   html += mini(p.numero ? "Número" : "Significado", `<strong>${esc(p.es)}</strong>${p.antes ? `<br><small>Delante de un objeto: ${esc(p.antes)}</small>` : ""}${p.uso ? `<br><small>${esc(p.uso)}</small>` : ""}`, !p.rom || p.uso);
   if (p.rom) html += mini("Pronunciación", esc(p.rom));
+  if (p.sin) html += [["Sola o ante consonante", p.sin, `Suena ${p.suena}`], ["Ante vocal", p.con, anteVocal(p)]].map(([t, e, n]) => mini(t, `<div class="ejemplo-ko">${trozos(e[0])} <button class="escuchar" style="display:inline;margin:0" data-oir="${esc(e[0])}">${IC.oir}</button></div><div>${pintar(e[1])}</div><div class="ejemplo-es">${esc(e[2])}</div><small>${n}.</small>`, true)).join("");
   if (p.ej) html += mini("Ejemplo", `<div class="ejemplo-ko">${trozos(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div class="ejemplo-es">${esc(p.ejes)}</div>`, true);
   }
   html += `</div><div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div></div>`;
@@ -1025,6 +1055,7 @@ function mostrarTarjeta() {
 
   document.getElementById("btn-oir").onclick = () => hablar(p.oir || p.ko);
   const be = document.getElementById("btn-oir-ej"); if (be) be.onclick = e => { e.stopPropagation(); hablar(p.ej); };
+  zona.querySelectorAll("[data-oir]").forEach(b => b.onclick = e => { e.stopPropagation(); hablar(b.dataset.oir); });
   const bn = document.getElementById("btn-oir-nom"); if (bn) bn.onclick = e => { e.stopPropagation(); hablar(p.nomKo); };
   // Frases largas: 1er toque marca la palabra en rojo, 2º toque la pronuncia
   zona.querySelectorAll(".trozo").forEach(t => t.onclick = e => {
@@ -1051,7 +1082,7 @@ function botonesTarjeta() {
 // Pronombre: se ve en español y se voltean sus formas casual, cortés y formal
 function tarjetaPronombre(zona, p) {
   const oir = t => `<button class="escuchar" style="display:inline;margin:0" data-oir="${esc(t)}">${IC.oir}</button>`;
-  zona.innerHTML = `<div class="tarjeta"><div class="etiqueta">${esc(p.pronombre || p.verbo)}</div>
+  zona.innerHTML = `<div class="tarjeta">
     <div class="palabra${p.es.length > 7 ? " larga" : ""}">${esc(p.es)}</div>
     ${p.dic ? `<p style="text-align:center;margin:0 0 6px;font-size:20px"><b>${esc(p.dic)}</b> <small style="color:var(--suave)">${esc(p.dicRom)}</small> ${oir(p.dic)}</p>` : ""}
     <p class="nota" style="text-align:center">${esc(p.ejes)}</p>
@@ -1312,7 +1343,7 @@ function cerrarFicha() {
 document.querySelectorAll("#tabla-hangul [data-g]").forEach(b => b.onclick = () => { elegirTema("h:" + b.dataset.g); irA("estudiar"); });
 document.querySelectorAll("#tabla-hangul [data-l]").forEach(b => b.onclick = () => {
   const [i, j] = b.dataset.l.split(","), p = HANGUL[i].letras[j];
-  abrirFicha(b, p.ko, `<b>${p.nombre}</b><br>${p.como}${p.final ? `<br><small>Al final de la sílaba: ${p.final}</small>` : ""}
+  abrirFicha(b, p.ko, `<b>${p.nombre}</b><br>${p.como}${alFinal(p)}
     <br><b>${p.ej}</b> · ${p.rom} · ${p.es}`, [...new Set([p.oir, p.nomKo, p.ej])]);
 });
 // Panel de abajo con los datos de la letra o el número; dice el primero de los audios
@@ -1344,7 +1375,9 @@ function abrirFicha(b, grande, datos, audios) {
   t.querySelector("[data-part]").onclick = () => { elegirTemaEj("b:sonidos"); empezarEjercicio("particula"); };
   t.querySelectorAll("[data-bat]").forEach(b => b.onclick = () => {
     const [i, j] = b.dataset.bat.split(","), p = BATCHIM[i].letras[j];
-    abrirFicha(b, p.ko.length > 1 ? "" : p.ko, `<b>${p.ko} (${p.rom})</b> = ${p.es}<br><small>${p.uso}</small><br>${p.ej}<br><small>${p.ejes}</small>`, [p.ko, p.ej]);
+    abrirFicha(b, p.ko.length > 1 ? "" : p.ko, `<b>${p.ko} (${p.rom})</b> = ${p.es}<br>${p.sin
+      ? `<small>${p.uso}</small><br>${p.sin[0]} · ${pintar(p.sin[1])}<br><small>${p.sin[2]}</small><br><small>${anteVocal(p)}.</small><br>${p.con[0]} · ${pintar(p.con[1])}<br><small>${p.con[2]}</small>`
+      : `<small>${p.uso}</small><br>${p.ej}<br><small>${p.ejes}</small>`}`, p.sin ? [p.ko, p.sin[0], p.con[0]] : [p.ko, p.ej]);
   });
   t.querySelectorAll("[data-par]").forEach(b => b.onclick = () => {
     const p = PARTICULAS[b.dataset.par];
@@ -1415,6 +1448,7 @@ const EJERCICIOS = {
   escuchar: { icono:IC.oir, titulo:"Escucha y marca", detalle:"Oye la palabra y elige cuál es" },
   sistema: { icono:"123", titulo:"¿Cuál número uso?", detalle:"Nativo o chino-coreano: hora, edad, dinero, fechas", solo:"n:", clase:"num" },
   final: { icono:"받", titulo:"¿Cómo suena al final?", detalle:"Elige el sonido del batchim", solo:"b:" },
+  cambio: { icono:"옷", titulo:"¿Cambia el sonido?", detalle:"La misma letra ante consonante y ante vocal", solo:"b:" },
   particula: { icono:"은", titulo:"¿Qué partícula va?", detalle:"은 o 는, 이 o 가, 을 o 를, 이에요 o 예요", solo:"b:" },
   nivel: { icono:"요", titulo:"Casual, cortés o formal", detalle:"Elige la frase que va con cada persona", solo:["p:", "v:"] }
 };
@@ -1429,6 +1463,8 @@ function elegirTemaEj(f) {
 document.getElementById("sel-ej").onchange = e => elegirTemaEj(e.target.value);
 function empezarEjercicio(tipo) {
   let base = tipo === "sistema" ? CUAL_NUMERO.slice() : tipo === "particula" ? CUAL_PARTICULA.slice()
+    : tipo === "cambio" ? BATCHIM[0].letras.filter(l => l.suena !== l.suenaV).flatMap(l => [l.sin, l.con].map((e, i) => ({ batchim:l.batchim, ko:e[0], rom:e[1].replace(/[\[\]]/g, ""), es:e[2], pregunta:e[0], enunciado:`Aquí, ¿cómo suena la ${l.letra} de ${l.ko}?`,
+        resp:i ? l.suenaV : l.suena, mala:i ? l.suena : l.suenaV, regla:i ? `Sigue una vocal: la ${l.letra} pasa a la otra sílaba y suena ${l.suenaV}.` : `No sigue una vocal: la ${l.letra} suena ${l.suena}.` })))
     : tipo === "final" ? BATCHIM[0].letras.map(l => ({ ...l, pregunta:l.ko, resp:l.suena, regla:l.uso, enunciado:"¿Con qué sonido termina?", mala:barajar(SONIDOS_FINALES.filter(s => s !== l.suena)).slice(0, 3) })) : mazoDe(filtroEj).slice();
   if (base[0] && base[0].niveles && tipo !== "nivel") base = base.flatMap(p => p.formas); // pronombres: cada forma por separado
   base = barajar(base);
@@ -1466,7 +1502,7 @@ function anotar(p, bien) { ej.hechas++; if (bien) ej.bien++; else ej.fallos.add(
 function rondaEjercicio() {
   pintarAvance();
   if (ej.i >= ej.rondas.length) { finEjercicio(); return; }
-  ({ sistema:ejSistema, particula:ejSistema, final:ejSistema, nivel:ejNivel, marcar:ejMarcar, escuchar:ejMarcar, unir:ejUnir, iguales:ejIguales })[ej.tipo](ej.rondas[ej.i]);
+  ({ sistema:ejSistema, particula:ejSistema, final:ejSistema, cambio:ejSistema, nivel:ejNivel, marcar:ejMarcar, escuchar:ejMarcar, unir:ejUnir, iguales:ejIguales })[ej.tipo](ej.rondas[ej.i]);
   scrollTo(0, 0);
 }
 function siguiente(texto) {
@@ -1614,8 +1650,31 @@ function finEjercicio() {
   document.getElementById("ej-cambiar").onclick = volver;
 }
 
+// ---------- Novedades ----------
+// Copia de NOTAS_DE_PARCHE.md: versión, fecha, cambios. La primera es la versión actual
+const NOVEDADES = [
+  ["1.19", "22-12-2026", ["En «Los 7 sonidos finales», cada palabra tiene dos ejemplos: sin vocal después (옷 가게, ot) y con vocal (옷을, o-seul).", "El sonido que cambia va en color.", "Ejercicio nuevo: «¿Cambia el sonido?».", "En Hangul, cada consonante dice cómo suena si sigue una vocal."]],
+  ["1.18", "22-12-2026", ["El modo claro / noche se cambia solo desde el inicio.", "Estudiar ya no vuelve a preguntar el tema: muestra el nombre de lo que elegiste.", "En Ejercicios, la lista ahora se llama «Practicar con».", "Nueva pantalla: Novedades, en Configuración."]],
+  ["1.17", "22-12-2026", ["Inicio en cuadrícula de 3 × 3, con íconos grandes y un color por grupo.", "Ejercicios en 2 columnas."]],
+  ["1.16", "22-12-2026", ["Sin emojis; íconos de línea en los botones.", "Se puede elegir, cambiar o quitar la imagen de una palabra."]],
+  ["1.15", "22-12-2026", ["Ejemplos más generales en los pronombres."]],
+  ["1.14", "22-12-2026", ["Nueva sección: Batchim.", "Ejercicios nuevos: «¿Cómo suena al final?» y «¿Qué partícula va?»."]],
+  ["1.13", "21-12-2026", ["Nuevas secciones: Pronombres y Verbos (regla 1), en casual, cortés y formal.", "Ejercicio nuevo: «Casual, cortés o formal»."]],
+  ["1.12", "20-12-2026", ["10 palabras y frases nuevas."]],
+  ["1.11", "20-12-2026", ["Las palabras de ejemplo quedan en 4 temas."]],
+  ["1.10", "20-12-2026", ["Nueva sección: Números. Ejercicio nuevo: «¿Cuál número uso?»."]],
+  ["1.9", "20-12-2026", ["Nombre de cada consonante, con audio."]],
+  ["1.8", "20-12-2026", ["Nuevas secciones: Ejercicios y Configuración."]],
+  ["1.7", "20-12-2026", ["Pantalla de inicio con botones y «Volver»."]],
+  ["1.6", "20-12-2026", ["Temas para las palabras y nueva sección: Hangul."]],
+  ["1.5", "19-12-2026", ["Carga de Excel con imágenes."]],
+  ["1.4", "19-12-2026", ["Agregar muchas palabras a la vez."]],
+  ["1.2", "16-12-2026", ["En las frases se puede tocar y oír cada palabra."]],
+  ["1.1", "16-12-2026", ["Tarjetas que se voltean al tocarlas."]]
+];
+
 // ---------- Pantallas ----------
-const vistas = { inicio:"Tarjetas de coreano", temas:"Estudiar", estudiar:"Estudiar", ejercicios:"Ejercicios", ejercicio:"Ejercicios", hangul:"Hangul", batchim:"Batchim", numeros:"Números", pronombres:"Pronombres", verbos:"Verbos", config:"Configuración", agregar:"Agregar palabra", lista:"Mis palabras" };
+const vistas = { inicio:"Tarjetas de coreano", temas:"Estudiar", estudiar:"Estudiar", ejercicios:"Ejercicios", ejercicio:"Ejercicios", hangul:"Hangul", batchim:"Batchim", numeros:"Números", pronombres:"Pronombres", verbos:"Verbos", config:"Configuración", novedades:"Novedades", agregar:"Agregar palabra", lista:"Mis palabras" };
 let actual = "inicio";
 const previas = []; // pantallas por las que se pasó, para «Volver»
 function irA(n, volviendo) {
@@ -1625,6 +1684,7 @@ function irA(n, volviendo) {
   for (const m in vistas) document.getElementById("vista-"+m).classList.toggle("oculto", m !== n);
   document.getElementById("titulo").textContent = vistas[n];
   document.getElementById("btn-volver").classList.toggle("oculto", n === "inicio");
+  btnTema.classList.toggle("oculto", n !== "inicio");
   if (n === "inicio") mostrarInicio();
   if (n === "temas") mostrarTemas();
   if (n === "ejercicios") mostrarEjercicios();
@@ -1657,8 +1717,8 @@ function pintarMenu(id, opciones) {
 }
 const cuantas = n => n === 1 ? "1 palabra" : n + " palabras";
 function mostrarInicio() {
-  const hechas = sabidas + falladas.size, op = [], sel = document.getElementById("sel-tema").selectedOptions[0];
-  if (hechas && cola.length) op.push([IC.seguir, "Continuar donde me quedé", `${sel ? sel.textContent.replace(/ \(\d+\)$/, "") : ""}: ${hechas} de ${total}`, () => irA("estudiar"), "continuar"]);
+  const hechas = sabidas + falladas.size, op = [];
+  if (hechas && cola.length) op.push([IC.seguir, "Continuar donde me quedé", `${nombreTema(filtro)}: ${hechas} de ${total}`, () => irA("estudiar"), "continuar"]);
   op.push([IC.libro, "Estudiar", "Tarjetas de todas tus palabras o por tema", () => irA("temas")],
     [IC.lapiz, "Ejercicios", "Marcar, unir con líneas, escuchar", () => irA("ejercicios")],
     ["한", "Hangul", "El alfabeto: 40 letras con sonido", () => irA("hangul"), "aprender"],
@@ -1673,8 +1733,10 @@ function mostrarInicio() {
 function mostrarConfig() {
   pintarMenu("menu-config", [
     [IC.hoja, "Cargar un Excel", "Muchas palabras a la vez, con imágenes", () => { document.getElementById("b-ok").textContent = ""; abrirAgregar(true); }],
-    [IC.lista, "Ver mis palabras", "Editar, borrar y guardar copia", () => irA("lista")]]);
+    [IC.lista, "Ver mis palabras", "Editar, borrar y guardar copia", () => irA("lista")],
+    [IC.nuevo, "Novedades", `Versión ${NOVEDADES[0][0]}: qué cambió`, () => irA("novedades")]]);
 }
+document.getElementById("vista-novedades").innerHTML = NOVEDADES.map(([v, f, c], i) => `<div class="grupo"><div class="grupo-cab"><h2>Versión ${v}${i ? "" : " (actual)"}</h2><small style="color:var(--suave)">${f}</small></div><ul class="cambios">${c.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 function mostrarTemas() {
   pintarMenu("menu-temas", [["", "Todas mis palabras", cuantas(palabras.length), () => { elegirTema("todas"); irA("estudiar"); }, "continuar"]].concat(temas().map(t => ["", t, cuantas(palabras.filter(p => temaDe(p) === t).length), () => { elegirTema("t:" + t); irA("estudiar"); }])));
   if (!palabras.length) document.getElementById("menu-temas").innerHTML = "<p>Todavía no tienes palabras.</p>";
