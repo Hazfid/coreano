@@ -18,7 +18,7 @@
   #btn-volver { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:7px 12px; font-size:15px; cursor:pointer; }
   #btn-inicio { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:6px 10px; cursor:pointer; line-height:0; }
   #btn-inicio .ic { width:20px; height:20px; }
-  #estado-voz { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:30; max-width:min(92vw, 420px); background:var(--azul); color:#fff; border-radius:12px; padding:10px 14px; font-size:14px; line-height:1.35; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.3); pointer-events:none; }
+  #estado-voz { position:fixed; left:50%; top:8px; transform:translateX(-50%); z-index:30; max-width:min(92vw, 420px); background:var(--azul); color:#fff; border-radius:12px; padding:10px 14px; font-size:14px; line-height:1.35; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.3); pointer-events:none; }
   .sonando { outline:3px solid var(--acento); outline-offset:2px; animation:latido .8s ease-in-out infinite; }
   @keyframes latido { 50% { outline-color:transparent; } }
   .pregunta { font-size:24px; margin:10px 0 16px; }
@@ -200,6 +200,9 @@
   .tabla-pron .es small { display:block; font-size:12px; font-weight:400; color:var(--suave); }
   .tabla-pron .fila.elegida .es small { color:inherit; }
   #ficha { position:fixed; left:0; right:0; bottom:0; background:var(--tarjeta); border-top:2px solid var(--acento); box-shadow:0 -4px 16px rgba(0,0,0,.18); padding:12px 16px; }
+  #ficha { max-height:45vh; overflow-y:auto; box-sizing:border-box; }
+  #ficha .cerrar { position:sticky; top:0; }
+  #vista-numeros, #vista-hangul, #vista-pronombres, #vista-verbos, #vista-batchim, #vista-presentarse, #vista-cortesia, #vista-silabas { padding-bottom:max(300px, calc(45vh + 16px)) !important; }
   #ficha > div { max-width:528px; margin:0 auto; display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; align-items:start; }
   #ficha .grande { font-size:60px; line-height:1.1; font-weight:600; }
   #ficha .datos { font-size:15px; line-height:1.45; }
@@ -209,6 +212,19 @@
   .oculto { display:none !important; }
   :root[data-tema="oscuro"] .fin button, :root[data-tema="oscuro"] .principal { color:#14171c; }
   :root[data-tema="oscuro"] .tarjeta { box-shadow:none; }
+  .ancho-borde { display:block; width:100%; margin:12px 0; padding:12px; font-size:15px; font-family:inherit; border:2px solid var(--acento); border-radius:12px; background:none; color:var(--acento); cursor:pointer; }
+  .tabla-pron.par .fila { grid-template-columns:1fr 1.35fr; }
+  .armar { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; } .armar label { font-size:13px; font-weight:600; min-width:0; } .armar label:first-child { grid-column:1 / -1; } .armar select, .armar input { width:100%; margin-top:4px; font-weight:400; }
+  #vista-presentarse, #vista-cortesia, #vista-silabas { padding-bottom:260px; }
+  #tabla-silabas .letras button { padding:6px 2px; } #tabla-silabas .letras button b { font-size:28px; }
+  .g-inicio h2 { font-size:15px; margin:16px 0 8px; color:var(--suave); }
+  .g-inicio .menu.mosaico button { min-height:0; padding:10px 2px; gap:6px; border-radius:16px; }
+  .g-inicio .menu.mosaico .icono, .g-inicio .menu.mosaico .num .icono { width:48px; height:48px; border-radius:14px; font-size:27px; }
+  .g-inicio .menu.mosaico .num .icono { font-size:19px; }
+  #menu-hoy .continuar { padding:16px; } #menu-hoy .continuar b { font-size:21px; } #menu-hoy .continuar .icono { font-size:32px; }
+  #menu-pie { grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  #menu-pie button { padding:9px 10px; gap:6px; } #menu-pie .icono { font-size:20px; width:28px; } #menu-pie b { font-size:14px; } #menu-pie small { display:none; }
+  .fin button.suave { background:none; color:var(--acento) !important; border:2px solid var(--acento); }
   /* ---------- Computadora: menú a la izquierda y más columnas ---------- */
   #lateral, .teclas { display:none; }
   @media (min-width:900px) and (min-height:560px) {
@@ -221,10 +237,10 @@
     main > section { max-width:1040px; margin:0 auto; }
     #vista-sumar, #vista-agregar, #vista-config, #vista-guia, #vista-novedades, #vista-ejercicio, #vista-lista { max-width:760px; }
     #btn-inicio:not(.oculto) { display:none; }
-    #menu { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+    #menu-grupos { display:grid; grid-template-columns:1fr 1fr; column-gap:28px; } .g-inicio .menu.mosaico button { min-height:130px; }
+    #menu-pie { display:none; }
     #menu-ejercicios { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-    #menu button, #menu-ejercicios button { min-height:170px; }
-    #menu .continuar { min-height:0; }
+    #menu-ejercicios button { min-height:170px; }
     #menu-temas { grid-template-columns:repeat(3,minmax(0,1fr)); }
     #menu-temas .continuar { grid-column:1 / -1; }
     .tarjeta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); column-gap:28px; padding:28px; }
@@ -273,8 +289,9 @@
 <main>
   <!-- INICIO -->
   <section id="vista-inicio">
-    <h2 class="pregunta">¿Qué quieres hacer?</h2>
-    <div class="menu mosaico" id="menu"></div>
+    <div class="menu" id="menu-hoy"></div>
+    <div id="menu-grupos"></div>
+    <div class="menu" id="menu-pie"></div>
   </section>
 
   <!-- ELEGIR TEMA -->
@@ -297,6 +314,10 @@
   <!-- CONFIGURACIÓN -->
   <section id="vista-config" class="oculto">
     <div class="menu" id="menu-config" style="margin-top:6px"></div>
+    <div class="grupo" style="margin-top:22px"><h2>Repaso de hoy</h2>
+      <p>Si la sabes, vuelve en 3, 7, 14, 30, 60 y 120 días. Si no, sale otra vez en la misma tanda y también mañana.</p>
+      <label class="selector">Nuevas al día: <select id="sel-pordia"><option>0</option><option>3</option><option>5</option><option>10</option><option>15</option></select></label>
+      <label class="selector">Nuevas de: <select id="sel-hoy"></select></label></div>
     <small style="display:block;margin-top:16px;color:var(--suave)">El sonido no son grabaciones: usa la voz de tu equipo o navegador. Algunas voces necesitan internet.</small>
   </section>
 
@@ -350,6 +371,28 @@
   <section id="vista-verbos" class="oculto">
     <p class="nota">El verbo va al final de la frase y cambia según a quién le hablas: casual, cortés o formal. Toca un verbo para oír sus frases.</p>
     <div id="tabla-verbos"></div>
+  </section>
+  <!-- PRESENTARSE -->
+  <section id="vista-presentarse" class="oculto">
+    <div class="grupo"><div class="grupo-cab"><h2>Arma tu presentación</h2></div><p>Completa los datos y la app escribe las frases. Tu nombre se queda en este equipo.</p>
+      <div class="armar"><label>Nombre, en hangul<input id="pr-nombre" maxlength="12" autocomplete="off" placeholder="민준"></label>
+      <label>País<select id="pr-pais"></select></label><label>Trabajo<select id="pr-trabajo"></select></label><label>Idioma que hablas<select id="pr-idioma"></select></label>
+      <label>Forma de hablar<select id="pr-nivel"><option value="c">Cortés (해요)</option><option value="f">Formal (합니다)</option></select></label></div>
+      <p id="pr-aviso"></p><div id="pr-texto"></div><button type="button" id="pr-todo" class="ancho-borde"></button></div>
+    <div id="tabla-presentarse"></div>
+  </section>
+
+  <!-- EXPRESIONES -->
+  <section id="vista-cortesia" class="oculto">
+    <p class="nota">Frases que se dicen siempre igual. Toca una para oírla y ver cuándo se usa.</p>
+    <button type="button" id="pr-situaciones" class="ancho-borde"></button>
+    <div id="tabla-cortesia"></div>
+  </section>
+
+  <!-- SÍLABAS -->
+  <section id="vista-silabas" class="oculto">
+    <p class="nota">Una sílaba se arma con consonante + vocal: ㄱ + ㅏ = 가 (ga). Si la vocal es vertical (ㅏ ㅓ ㅣ) va a la derecha; si es horizontal (ㅗ ㅜ ㅡ), abajo. Toca una para oírla.</p>
+    <div id="tabla-silabas"></div>
   </section>
   <div id="ficha" class="oculto"></div>
   <div id="aviso" class="oculto" role="alertdialog" aria-modal="true"></div>
@@ -612,12 +655,27 @@ const BATCHIM = [
     ["목요일","모교일","mo-gyo-il","jueves","목요일에 만나요.","Nos vemos el jueves."], ["일요일","이료일","i-ryo-il","domingo","일요일에 쉬어요.","Descanso el domingo."],
     ["있어요","이써요","i-sseo-yo","hay, tengo","시간이 있어요.","Tengo tiempo."], ["맛있어요","마시써요","ma-shi-sseo-yo","está rico","김치가 맛있어요.","El kimchi está rico."],
     ["좋아요","조아요","jo-a-yo","está bien, me gusta","날씨가 좋아요.","Hace buen tiempo.","La ㅎ se pierde."], ["읽어요","일거요","il-geo-yo","leo","책을 읽어요.","Leo un libro.","Tiene dos letras abajo (ㄺ): la ㄹ se queda y la ㄱ se pasa."]
-  ].map(([ko, suenaKo, rom, es, ej, ejes, mas]) => ({ ko, suenaKo, rom, es, ej, ejes, uso:`Se escribe ${ko} y suena ${suenaKo}.${mas ? " " + mas : ""}` })) }
+  ].map(([ko, suenaKo, rom, es, ej, ejes, mas]) => ({ ko, suenaKo, rom, es, ej, ejes, uso:`Se escribe ${ko} y suena ${suenaKo}.${mas ? " " + mas : ""}` })) },
+  // Dos letras abajo: palabra, letras, pronunciación, significado, ante consonante y ante vocal [se escribe, suena], qué se oye en cada caso, dos ejemplos, sonidos falsos para el ejercicio, nota
+  { id:"dobles", titulo:"Dos letras abajo", nota:"Ante consonante suena solo una: en ㄺ y ㄻ casi siempre la segunda; en las demás, la primera. Ante vocal se oyen las dos: la primera se queda y la segunda pasa a la otra sílaba. Si la segunda es ㅎ, ante vocal se pierde.", letras:[
+    ["닭","ㄺ","dak","pollo, gallo",["닭도","닥또"],["닭이","달기"],"k","l y g",["닭도 먹어요.","da[k]-tto meo-geo-yo","También como pollo."],["닭이 커요.","da[l]-[g]i keo-yo","El gallo es grande."],[["달또","다또"],["다기","다리"]]],
+    ["흙","ㄺ","heuk","tierra",["흙도","흑또"],["흙이","흘기"],"k","l y g",["흙도 있어요.","heu[k]-tto i-sseo-yo","También hay tierra."],["흙이 많아요.","heu[l]-[g]i ma-na-yo","Hay mucha tierra."],[["흘또","흐또"],["흐기","흐리"]]],
+    ["삶","ㄻ","sam","vida",["삶도","삼도"],["삶이","살미"],"m","l y m",["삶도 중요해요.","sa[m]-do jung-yo-hae-yo","La vida también es importante."],["삶이 즐거워요.","sa[l]-[m]i jeul-geo-wo-yo","La vida es alegre."],[["살도","사도"],["사미","사리"]]],
+    ["값","ㅄ","gap","precio",["값도","갑또"],["값이","갑씨"],"p","p y ss",["값도 싸요.","ga[p]-tto ssa-yo","El precio también es bajo."],["값이 비싸요.","ga[p]-[ss]i bi-ssa-yo","El precio es alto."],[["가또","갈또"],["가비","가씨"]]],
+    ["몫","ㄳ","mok","parte que toca a cada uno",["몫도","목또"],["몫이","목씨"],"k","k y ss",["제 몫도 있어요.","je mo[k]-tto i-sseo-yo","También está mi parte."],["제 몫이에요.","je mo[k]-[ss]i-e-yo","Es mi parte."],[["모또","몰또"],["모기","모씨"]]],
+    ["읽다","ㄺ","ik-tta","leer",["읽다","익따"],["읽어요","일거요"],"k","l y g",["책을 읽습니다.","chae-geul i[k]-sseum-ni-da","Leo un libro. (formal)"],["책을 읽어요.","chae-geul i[l]-[g]eo-yo","Leo un libro."],[["일따","이따"],["이거요","이러요"]]],
+    ["밝다","ㄺ","bak-tta","ser claro, luminoso",["밝다","박따"],["밝아요","발가요"],"k","l y g",["방이 밝습니다.","bang-i ba[k]-sseum-ni-da","La habitación es luminosa. (formal)"],["방이 밝아요.","bang-i ba[l]-[g]a-yo","La habitación es luminosa."],[["발따","바따"],["바가요","바라요"]]],
+    ["앉다","ㄵ","an-tta","sentarse",["앉다","안따"],["앉아요","안자요"],"n","n y j",["여기 앉습니다.","yeo-gi a[n]-sseum-ni-da","Me siento aquí. (formal)"],["여기 앉아요.","yeo-gi a[n]-[j]a-yo","Me siento aquí."],[["아따","알따"],["아나요","아자요"]]],
+    ["없다","ㅄ","eop-tta","no haber, no tener",["없다","업따"],["없어요","업써요"],"p","p y ss",["시간이 없습니다.","shi-ga-ni eo[p]-sseum-ni-da","No tengo tiempo. (formal)"],["시간이 없어요.","shi-ga-ni eo[p]-[ss]eo-yo","No tengo tiempo."],[["어따","얼따"],["어버요","어써요"]]],
+    ["짧다","ㄼ","jjal-tta","ser corto",["짧다","짤따"],["짧아요","짤바요"],"l","l y b",["머리가 짧습니다.","meo-ri-ga jja[l]-sseum-ni-da","El pelo es corto. (formal)"],["머리가 짧아요.","meo-ri-ga jja[l]-[b]a-yo","El pelo es corto."],[["짭따","짜따"],["짜바요","짜라요"]]],
+    ["많다","ㄶ","man-ta","haber mucho",["많다","만타"],["많아요","마나요"],"n","n",["사람이 많습니다.","sa-ra-mi ma[n]-sseum-ni-da","Hay mucha gente. (formal)"],["사람이 많아요.","sa-ra-mi ma-[n]a-yo","Hay mucha gente."],[["만다","마타"],["만하요","마하요"]],"La ㅎ le da aire a la ㄷ (만타) y ante vocal se pierde."],
+    ["싫다","ㅀ","shil-ta","no gustar",["싫다","실타"],["싫어요","시러요"],"l","r",["저는 싫습니다.","jeo-neun shi[l]-sseum-ni-da","No me gusta. (formal)"],["저는 싫어요.","jeo-neun shi-[r]eo-yo","No me gusta."],[["실다","시타"],["실허요","시허요"]],"La ㅎ le da aire a la ㄷ (실타) y ante vocal se pierde."]
+  ].map(([ko, letra, rom, es, cons, voc, suena, suenaV, sin, con, malas, mas]) => ({ ko, letra, rom, es, cons, voc, suena, suenaV, sin, con, malas, dobles:true, uso:mas || `${letra}: ante consonante se oye ${suena}; ante vocal, ${suenaV}.` })) }
 ];
 BATCHIM.forEach(g => g.letras.forEach(l => l.batchim = g.titulo));
 // Pinta el sonido que va entre [ ]
 const pintar = r => r.replace(/\[(\w+)\]/, '<b class="son">$1</b>');
-const anteVocal = p => p.suenaV !== p.suena ? `Si sigue una vocal, suena ${p.suenaV}` : p.letra === "ㅇ" ? "Si sigue una vocal, no cambia" : `Si sigue una vocal, sigue siendo ${p.suena}, en la otra sílaba`;
+const anteVocal = p => p.dobles ? `Si sigue una vocal, se oye ${p.suenaV}` : p.suenaV !== p.suena ? `Si sigue una vocal, suena ${p.suenaV}` : p.letra === "ㅇ" ? "Si sigue una vocal, no cambia" : `Si sigue una vocal, sigue siendo ${p.suena}, en la otra sílaba`;
 // Cada consonante del hangul ante vocal: cómo suena, ejemplo, pronunciación
 const ANTE_VOCAL = {"ㄱ":["g","책을","chae-[g]eul"],"ㄴ":["n","산에","sa-[n]e"],"ㄷ":["d","곧이어","go-[d]i-eo"],"ㄹ":["r","물이","mu-[r]i"],"ㅁ":["m","밤에","ba-[m]e"],"ㅂ":["b","밥을","ba-[b]eul"],"ㅅ":["s","옷을","o-[s]eul"],"ㅇ":["ng, no se pasa","방에","ba[ng]-e"],"ㅈ":["j","낮에","na-[j]e"],"ㅊ":["ch","꽃을","kko-[ch]eul"],"ㅋ":["k con aire","부엌에","bu-eo-[k]e"],"ㅌ":["t con aire","끝에","kkeu-[t]e"],"ㅍ":["p con aire","앞에","a-[p]e"],"ㅎ":["se pierde","좋아요","jo-a-yo"],"ㄲ":["kk","밖에","ba-[kk]e"],"ㅆ":["ss","있어요","i-[ss]eo-yo"]};
 const alFinal = p => !p.final ? "" : `<br><small>Al final de la sílaba: ${p.final}${ANTE_VOCAL[p.ko] ? `.<br>Si sigue una vocal: ${ANTE_VOCAL[p.ko][0]}, ${ANTE_VOCAL[p.ko][1]} (${pintar(ANTE_VOCAL[p.ko][2])})` : ""}</small>`;
@@ -770,6 +828,110 @@ const VERBOS = [
       ["노래해","no-rae-hae","나는 주말마다 노래해."], ["노래해요","no-rae-hae-yo","저는 주말마다 노래해요."], ["노래합니다","no-rae-ham-ni-da","저는 주말마다 노래합니다."]] ]}
 ];
 const FORMAS_VERB = armarNiveles(VERBOS, "verbo");
+
+// ---------- Presentarse, expresiones y sílabas (campo p.curso) ----------
+// Cada tarjeta: coreano, pronunciación, significado, ejemplo, traducción, cuándo se usa
+const PRESENTARSE = [
+  { id:"frases", titulo:"Frases para presentarte", nota:"제 = mi, 저는 = yo. El final 이에요 / 예요 (cortés) y 입니다 (formal) significan «soy» o «es». Va 이에요 si la palabra de delante termina en batchim y 예요 si termina en vocal.", letras:[
+    ["제 이름은 민준이에요","je i-reu-meun min-ju-ni-e-yo","me llamo Minjun","제 이름은 민준입니다.","Me llamo Minjun. (formal)","제 이름은 = mi nombre."],
+    ["저는 학생이에요","jeo-neun hak-ssaeng-i-e-yo","soy estudiante","저는 학생입니다.","Soy estudiante. (formal)","Cambia 학생 por tu trabajo."],
+    ["저는 페루 사람이에요","jeo-neun pe-ru sa-ra-mi-e-yo","soy peruano o peruana","저는 멕시코 사람이에요.","Soy mexicano o mexicana.","País + 사람 (persona). No cambia para hombre o mujer."],
+    ["페루에서 왔어요","pe-ru-e-seo wa-sseo-yo","vengo de Perú","저는 스페인에서 왔어요.","Vengo de España.","에서 = desde. Otra forma de decir de dónde eres."],
+    ["저는 스페인어를 해요","jeo-neun seu-pe-i-neo-reul hae-yo","hablo español","저는 영어를 조금 해요.","Hablo un poco de inglés.","Idioma + 를 해요."],
+    ["한국어를 배워요","han-gu-geo-reul bae-wo-yo","aprendo coreano","요즘 한국어를 배워요.","Últimamente aprendo coreano.","배우다 = aprender."],
+    ["만나서 반가워요","man-na-seo ban-ga-wo-yo","mucho gusto (cortés)","만나서 반갑습니다.","Mucho gusto. (formal)","Se dice al final de la presentación."],
+    ["이름이 뭐예요?","i-reu-mi mwo-ye-yo","¿cómo te llamas?","이름이 뭐예요? 저는 서연이에요.","¿Cómo te llamas? Yo soy Seoyeon.","Más formal: 성함이 어떻게 되세요?"] ]},
+  { id:"paises", titulo:"Países", nota:"País + 사람 = persona de ese país: 한국 사람 (coreano). En textos formales también se usa 인: 한국인.", letras:[
+    ["한국","han-guk","Corea","한국 사람이에요.","Es coreano."], ["페루","pe-ru","Perú","페루 사람이에요.","Es peruano."],
+    ["멕시코","mek-shi-ko","México","멕시코 사람이에요.","Es mexicano."], ["아르헨티나","a-reu-hen-ti-na","Argentina","아르헨티나 사람이에요.","Es argentino."],
+    ["칠레","chil-le","Chile","칠레 사람이에요.","Es chileno."], ["콜롬비아","kol-lom-bi-a","Colombia","콜롬비아 사람이에요.","Es colombiano."],
+    ["스페인","seu-pe-in","España","스페인 사람이에요.","Es español."], ["미국","mi-guk","Estados Unidos","미국 사람이에요.","Es estadounidense."],
+    ["브라질","beu-ra-jil","Brasil","브라질 사람이에요.","Es brasileño."], ["일본","il-bon","Japón","일본 사람이에요.","Es japonés."],
+    ["중국","jung-guk","China","중국 사람이에요.","Es chino."], ["영국","yeong-guk","Reino Unido","영국 사람이에요.","Es británico."] ]},
+  { id:"idiomas", titulo:"Idiomas", nota:"Casi siempre es el país + 어: 한국 → 한국어. El inglés es distinto: 영어.", letras:[
+    ["한국어","han-gu-geo","idioma coreano","한국어가 재미있어요.","El coreano es divertido."], ["스페인어","seu-pe-i-neo","español","스페인어를 해요.","Hablo español."],
+    ["영어","yeong-eo","inglés","영어를 조금 해요.","Hablo un poco de inglés."], ["일본어","il-bo-neo","japonés","일본어를 몰라요.","No sé japonés."],
+    ["중국어","jung-gu-geo","chino","중국어가 어려워요.","El chino es difícil."], ["프랑스어","peu-rang-seu-eo","francés","프랑스어를 배워요.","Aprendo francés."],
+    ["포르투갈어","po-reu-tu-ga-reo","portugués","포르투갈어를 배워요.","Aprendo portugués."] ]},
+  { id:"trabajos", titulo:"Trabajos", nota:"저는 + trabajo + 이에요 / 예요. 선생님 lleva 님, que es respeto: para decir «soy profesor» también se usa 교사.", letras:[
+    ["학생","hak-ssaeng","estudiante","저는 학생이에요.","Soy estudiante."], ["선생님","seon-saeng-nim","profesor, profesora","우리 선생님이에요.","Es nuestra profesora."],
+    ["회사원","hwe-sa-won","empleado de empresa","저는 회사원이에요.","Trabajo en una empresa."], ["의사","ui-sa","médico, médica","저는 의사예요.","Soy médico."],
+    ["간호사","gan-ho-sa","enfermero, enfermera","저는 간호사예요.","Soy enfermera."], ["엔지니어","en-ji-ni-eo","ingeniero, ingeniera","저는 엔지니어예요.","Soy ingeniero."],
+    ["요리사","yo-ri-sa","cocinero, cocinera","저는 요리사예요.","Soy cocinero."], ["변호사","byeon-ho-sa","abogado, abogada","저는 변호사예요.","Soy abogada."],
+    ["경찰관","gyeong-chal-gwan","policía","저는 경찰관이에요.","Soy policía."], ["주부","ju-bu","ama de casa","저는 주부예요.","Soy ama de casa."] ]}
+];
+const CORTESIA = [
+  { id:"pares", titulo:"Parejas que se confunden", nota:"Se parecen, pero se dicen en momentos distintos. Van de dos en dos.", letras:[
+    ["안녕히 가세요","an-nyeong-hi ga-se-yo","adiós, al que se va","안녕히 가세요. 또 만나요.","Adiós. Nos vemos.","가다 = ir. También cuando los dos se van."],
+    ["안녕히 계세요","an-nyeong-hi gye-se-yo","adiós, al que se queda","저는 가요. 안녕히 계세요.","Me voy. Adiós.","계시다 = estar, con respeto. Lo dice quien se va."],
+    ["잘 먹겠습니다","jal meok-kke-sseum-ni-da","gracias por la comida, antes de comer","와, 잘 먹겠습니다!","¡Guau, gracias por la comida!","겠 = lo que vas a hacer."],
+    ["잘 먹었습니다","jal meo-geo-sseum-ni-da","gracias por la comida, al terminar","정말 잘 먹었습니다.","Comí muy bien, gracias.","었 = pasado."],
+    ["실례합니다","shil-lye-ham-ni-da","disculpe, con permiso","실례합니다. 화장실이 어디예요?","Disculpe, ¿dónde está el baño?","Antes de molestar a alguien."],
+    ["죄송합니다","jwe-song-ham-ni-da","lo siento, perdón","늦어서 죄송합니다.","Perdón por llegar tarde.","Después de un error. Más formal que 미안해요."],
+    ["어서 오세요","eo-seo o-se-yo","bienvenido, al que entra","어서 오세요. 여기 앉으세요.","Bienvenido. Siéntese aquí.","Lo oirás al entrar a tiendas y restaurantes."],
+    ["또 오세요","tto o-se-yo","vuelva pronto, al que sale","감사합니다. 또 오세요.","Gracias. Vuelva pronto.","또 = otra vez."] ]},
+  { id:"momentos", titulo:"Para cada momento", nota:"Frases hechas de todos los días, en forma cortés o formal.", letras:[
+    ["처음 뵙겠습니다","cheo-eum bwep-kke-sseum-ni-da","es un placer conocerle","처음 뵙겠습니다. 저는 민준입니다.","Es un placer conocerle. Soy Minjun.","Solo la primera vez. Muy formal."],
+    ["고맙습니다","go-map-sseum-ni-da","gracias","선물 고맙습니다.","Gracias por el regalo.","Igual de correcto que 감사합니다, un poco más cercano."],
+    ["아니에요","a-ni-e-yo","no es nada, de nada","아니에요. 괜찮아요.","No es nada. Está bien.","Respuesta natural cuando te agradecen. También significa «no es»."],
+    ["축하합니다","chu-ka-ham-ni-da","felicidades","생일 축하합니다!","¡Feliz cumpleaños!","Pon delante lo que celebras: 생일 (cumpleaños), 결혼 (boda)."],
+    ["잠시만요","jam-shi-man-nyo","un momento, por favor","잠시만요. 전화가 왔어요.","Un momento, por favor. Me están llamando.","También para pedir paso entre la gente."],
+    ["또 만나요","tto man-na-yo","nos vemos","내일 또 만나요.","Nos vemos mañana.","Despedida amable, con quien verás de nuevo."],
+    ["안녕히 주무세요","an-nyeong-hi ju-mu-se-yo","buenas noches, al ir a dormir","할머니, 안녕히 주무세요.","Buenas noches, abuela.","Con mayores. A un amigo: 잘 자."] ]}
+];
+// ¿Qué dices?: situación, correcta, pronunciación, incorrectas, por qué
+const SITUACIONES = [
+  ["Una visita se va y tú te quedas en casa.","안녕히 가세요","an-nyeong-hi ga-se-yo",["안녕히 계세요","어서 오세요"],"Se va la otra persona: 가세요."],
+  ["Te vas de una tienda y el dueño se queda.","안녕히 계세요","an-nyeong-hi gye-se-yo",["안녕히 가세요","어서 오세요"],"El otro se queda: 계세요."],
+  ["Sales del trabajo con un colega y cada uno se va a su casa.","안녕히 가세요","an-nyeong-hi ga-se-yo",["안녕히 계세요","어서 오세요"],"Los dos se van: 가세요."],
+  ["Te sirven la comida y vas a empezar.","잘 먹겠습니다","jal meok-kke-sseum-ni-da",["잘 먹었습니다","또 오세요"],"Todavía no comes: 겠."],
+  ["Terminaste de comer y quieres agradecer.","잘 먹었습니다","jal meo-geo-sseum-ni-da",["잘 먹겠습니다","실례합니다"],"Ya comiste: 었, pasado."],
+  ["Quieres preguntarle algo a un desconocido en la calle.","실례합니다","shil-lye-ham-ni-da",["축하합니다","어서 오세요"],"Antes de molestar: 실례합니다."],
+  ["Rompiste un vaso en un restaurante.","죄송합니다","jwe-song-ham-ni-da",["고맙습니다","축하합니다"],"Pides perdón por un error: 죄송합니다."],
+  ["Entra un cliente a tu tienda.","어서 오세요","eo-seo o-se-yo",["또 오세요","안녕히 계세요"],"Recibes a quien entra: 어서 오세요."],
+  ["Un cliente sale de tu tienda y quieres que regrese.","또 오세요","tto o-se-yo",["어서 오세요","안녕히 계세요"],"또 = otra vez."],
+  ["Es el cumpleaños de tu profesora.","생일 축하합니다","saeng-il chu-ka-ham-ni-da",["잘 먹겠습니다","안녕히 주무세요"],"생일 = cumpleaños."],
+  ["Conoces a un jefe en una reunión de trabajo.","처음 뵙겠습니다","cheo-eum bwep-kke-sseum-ni-da",["안녕히 계세요","또 오세요"],"처음 = primera vez."],
+  ["Tu abuela se va a dormir.","안녕히 주무세요","an-nyeong-hi ju-mu-se-yo",["안녕히 가세요","잘 먹었습니다"],"주무시다 = dormir, con respeto."],
+  ["Alguien te da las gracias por un favor.","아니에요","a-ni-e-yo",["실례합니다","어서 오세요"],"Es la respuesta natural: «no es nada»."]
+].map(([es, ko, rom, mala, regla]) => ({ curso:"¿Qué dices?", es, ko, rom, mala, regla, enunciado:"¿Qué dices?" }));
+
+// Sílabas: consonante + vocal. 가 = 0xAC00; cada consonante ocupa 588 lugares y cada vocal 28
+const S_CON = [["ㄱ","g",0],["ㄴ","n",2],["ㄷ","d",3],["ㄹ","r",5],["ㅁ","m",6],["ㅂ","b",7],["ㅅ","s",9],["ㅇ","",11],["ㅈ","j",12],["ㅊ","ch",14],["ㅋ","k",15],["ㅌ","t",16],["ㅍ","p",17],["ㅎ","h",18]];
+const S_VOC = [["ㅏ","a",0],["ㅑ","ya",2],["ㅓ","eo",4],["ㅕ","yeo",6],["ㅗ","o",8],["ㅛ","yo",12],["ㅜ","u",13],["ㅠ","yu",17],["ㅡ","eu",18],["ㅣ","i",20]];
+function silaba([c, cr, ci], [v, vr, vi]) {
+  const y = vr[0] === "y";
+  // ㅅ suena sh ante ㅣ y ante ㅑ ㅕ ㅛ ㅠ; ㅈ y ㅊ se comen la y: 쟈 suena como 자
+  const son = c === "ㅅ" && (y || v === "ㅣ") ? "sh" + vr.replace("y", "") : (c === "ㅈ" || c === "ㅊ") && y ? cr + vr.slice(1) : cr + vr;
+  const igual = (c === "ㅈ" || c === "ㅊ") && y ? ` Suena igual que ${String.fromCharCode(0xAC00 + ci * 588 + (vi - 2 - (v === "ㅛ" || v === "ㅠ" ? 2 : 0)) * 28)}; casi no se usa.` : "";
+  return { ko:String.fromCharCode(0xAC00 + ci * 588 + vi * 28), es:son, c, v, silaba:true, uso:`${c} (${c === "ㅇ" ? "muda" : cr}) + ${v} (${vr})${c === "ㅅ" && son.startsWith("sh") ? ". Aquí la ㅅ suena sh" : ""}.${igual}` };
+}
+const SILABAS = [["s1","De ㄱ a ㅁ",0,5,"Lee cada fila de izquierda a derecha: 가 나 다 라 마."],["s2","De ㅂ a ㅈ",5,9,"La ㅇ de arriba no suena: 아 es solo «a». La ㅅ suena sh en 시, 샤, 셔, 쇼 y 슈."],["s3","De ㅊ a ㅎ",9,14,"Las cinco se dicen soltando aire. Pon la mano frente a la boca: debes sentirlo."]]
+  .map(([id, titulo, a, b, nota]) => ({ id, titulo, nota, cols:b - a, letras:S_VOC.flatMap(v => S_CON.slice(a, b).map(c => silaba(c, v))) }));
+[PRESENTARSE, CORTESIA].forEach(gs => gs.forEach(g => g.letras = g.letras.map(([ko, rom, es, ej, ejes, uso]) => ({ ko, rom, es, ej, ejes, uso }))));
+[PRESENTARSE, CORTESIA, SILABAS].forEach(gs => gs.forEach(g => g.letras.forEach(l => { l.curso = g.titulo; l.grupos = gs; })));
+
+// Pronunciación aproximada de un nombre en hangul, unida a lo que sigue (이에요, 입니다)
+const R_INI = ["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+const R_VOC = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","we","yo","u","wo","we","wi","yu","eu","ui","i"];
+const R_FIN = ["","k","k","k","n","n","n","t","l","k","m","l","l","l","p","l","m","p","p","t","t","ng","t","t","k","t","p","t"];
+const R_PASA = { 1:"g", 2:"kk", 4:"n", 7:"d", 8:"r", 16:"m", 17:"b", 19:"s", 20:"ss", 22:"j", 23:"ch", 24:"k", 25:"t", 26:"p", 27:"" };
+function romanizar(texto) {
+  const s = [...texto].map(c => { const n = c.charCodeAt(0) - 0xAC00; return [Math.floor(n / 588), Math.floor(n % 588 / 28), n % 28]; });
+  let pasa = null;
+  return s.map(([i, v, f], k) => {
+    const sig = s[k + 1];
+    const unida = pasa !== null; let ini = unida ? pasa : R_INI[i], voc = R_VOC[v], fin = R_FIN[f];
+    pasa = null;
+    if (ini === "s" && (voc === "i" || voc[0] === "y")) { ini = "sh"; voc = voc.replace(/^y/, ""); }
+    if (/^(j|jj|ch)$/.test(ini)) voc = voc.replace(/^y/, "");
+    if (ini === "r" && k && !unida && R_FIN[s[k - 1][2]] === "l") ini = "l";
+    if (sig && sig[0] === 11 && R_PASA[f] !== undefined) { pasa = R_PASA[f]; fin = ""; }
+    else if (sig && (sig[0] === 2 || sig[0] === 6)) fin = { k:"ng", t:"n", p:"m" }[fin] || fin;
+    return ini + voc + fin;
+  }).join("-");
+}
+const conBatchim = t => (t.charCodeAt(t.length - 1) - 0xAC00) % 28 > 0;
 
 // ---------- Datos guardados ----------
 const CLAVE = "tarjetas-coreano-v1";
@@ -1031,13 +1193,13 @@ function vozEstado(estado, turno) {
   if (Number(turno) !== vozTurno) return; // aviso de un audio anterior
   if (estado === "inicio") {
     vozReloj.forEach(clearTimeout);
-    pintarVoz("Sonando…");
+    pintarVoz(""); // el botón ya queda marcado mientras suena
     vozReloj = [setTimeout(() => vozEstado("fin", turno), 20000)];
   } else if (estado === "fin") {
     vozLimpiar(); pintarVoz("");
   } else {
     vozLimpiar();
-    pintarVoz("No sonó. Este equipo o navegador puede no tener voz en coreano.");
+    pintarVoz("No sonó: puede faltar la voz en coreano.");
     vozReloj = [setTimeout(() => pintarVoz(""), 6000)];
   }
 }
@@ -1079,21 +1241,81 @@ let filtroEj = "todas"; // tema elegido para los ejercicios
 try { filtroEj = localStorage.getItem(CLAVE_FILTRO + "-ej") || "todas"; } catch(e){}
 let mazo = []; // tarjetas del tema elegido
 function mazoDe(f) {
+  if (f === "hoy") { const h = planHoy(); diaTanda = diaHoy(); return h.repasos.concat(h.nuevas); }
   return f === "todas" ? palabras.slice()
     : f.startsWith("t:") ? palabras.filter(p => temaDe(p) === f.slice(2))
     : f.startsWith("n:") ? NUMEROS.find(g => "n:" + g.id === f).letras
     : f.startsWith("b:") ? BATCHIM.find(g => "b:" + g.id === f).letras
     : f.startsWith("p:") ? PRONOMBRES.find(g => "p:" + g.id === f).letras
     : f.startsWith("v:") ? VERBOS.find(g => "v:" + g.id === f).letras
+    : /^[scy]:/.test(f) ? GRUPOS[f[0]].find(g => g.id === f.slice(2)).letras
     : HANGUL.filter(g => f === (g.letras[0].final ? "h:c" : "h:v") || f === "h:" + g.id).flatMap(g => g.letras);
 }
-const GRUPOS = { h:HANGUL, b:BATCHIM, n:NUMEROS, p:PRONOMBRES, v:VERBOS };
+const GRUPOS = { h:HANGUL, b:BATCHIM, n:NUMEROS, p:PRONOMBRES, v:VERBOS, s:PRESENTARSE, c:CORTESIA, y:SILABAS };
 // Nombre de lo que se estudia; vacío si ese tema ya no existe
 function nombreTema(f) {
+  if (f === "hoy") return "Repaso de hoy";
   if (f === "todas") return "Todas mis palabras";
   if (f === "h:v" || f === "h:c") return f === "h:v" ? "Vocales" : "Consonantes";
   const id = f.slice(2), g = (GRUPOS[f[0]] || []).find(g => g.id === id);
   return f.startsWith("t:") ? (temas().includes(id) ? id : "") : g ? g.titulo : "";
+}
+// ---------- Memoria del repaso ----------
+// t: clave de la tarjeta -> { n:escalón, v:día en que toca, u:último día, f:1 si hoy falló }. Los días son números enteros
+const CLAVE_MEM = "tarjetas-coreano-memoria";
+const PASOS = [1, 3, 7, 14, 30, 60, 120]; // días hasta la próxima vez, según el escalón
+const TOPE_HOY = 40; // repasos por tanda
+let MEM = { t:{}, porDia:5, fuente:"todas", dia:0, nuevas:0, extra:0 };
+const memSana = t => Object.fromEntries(Object.entries(t || {}).filter(([, m]) => m && [m.n, m.v, m.u].every(Number.isFinite) && PASOS[m.n]));
+try { const m = JSON.parse(localStorage.getItem(CLAVE_MEM)); if (m && m.t) MEM = { ...MEM, ...m, t:memSana(m.t) }; } catch(e){}
+function guardarMem() { try { localStorage.setItem(CLAVE_MEM, JSON.stringify(MEM)); } catch(e){} }
+function diaHoy() {
+  const d = new Date(), hoy = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  if (MEM.dia !== hoy) { MEM.dia = hoy; MEM.nuevas = MEM.extra = 0; }
+  return hoy;
+}
+const CLAVES = new Map(), FIJAS = new Map(); // tarjetas de las secciones: tarjeta -> clave y clave -> tarjeta
+Object.entries(GRUPOS).forEach(([k, gs]) => gs.forEach(g => g.letras.forEach(p => { const c = `${k}:${g.id}:${p.niveles ? p.es : p.ko}`; CLAVES.set(p, c); FIJAS.set(c, p); })));
+const claveDe = p => CLAVES.get(p) || "w:" + p.ko;
+function responder(p, bien) {
+  const hoy = diaHoy(), c = claveDe(p), m = MEM.t[c];
+  if (!m) { MEM.nuevas++; MEM.t[c] = bien ? { n:1, v:hoy + PASOS[1], u:hoy } : { n:0, v:hoy, u:hoy, f:1 }; }
+  else {
+    if (!bien) { if (!m.f) m.n = Math.max(0, m.n - 2); m.v = hoy; m.f = 1; }
+    else if (m.f) { delete m.f; m.v = hoy + 1; } // hoy falló: vuelve mañana
+    else if (m.v <= hoy) { m.n = Math.min(m.n + 1, PASOS.length - 1); m.v = hoy + PASOS[m.n]; }
+    m.u = hoy; // si se acierta antes de tiempo, la fecha no cambia
+  }
+  guardarMem();
+}
+// Lo que toca hoy: primero lo más atrasado; las nuevas esperan si hay demasiado por repasar
+function planHoy() {
+  const hoy = diaHoy(), propias = new Map(palabras.map(p => ["w:" + p.ko, p]));
+  const todas = Object.entries(MEM.t).map(([c, m]) => [propias.get(c) || FIJAS.get(c), m]).filter(([p]) => p);
+  const tocan = todas.filter(([, m]) => m.v <= hoy).sort((a, b) => a[1].v - b[1].v).map(([p]) => p);
+  if (!nombreTema(MEM.fuente)) MEM.fuente = "todas";
+  const sinVer = mazoDe(MEM.fuente).filter(p => !MEM.t[claveDe(p)]);
+  const cupo = tocan.length > TOPE_HOY ? 0 : Math.max(0, MEM.porDia + MEM.extra - MEM.nuevas);
+  return { repasos:tocan.slice(0, TOPE_HOY), pendientes:tocan.length, nuevas:sinVer.slice(0, cupo), sinVer:sinVer.length, manana:todas.filter(([, m]) => m.v === hoy + 1).length };
+}
+let diaTanda = 0; // día en que se armó la tanda abierta
+const tandaAbierta = () => filtro === "hoy" && cola.length > 0 && diaTanda === diaHoy();
+function abrirHoy(nueva) {
+  if (nueva || !tandaAbierta()) { filtro = "hoy"; nuevaRonda(false); }
+  irA("estudiar");
+}
+const nVeces = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+function finHoy(zona) {
+  const h = planHoy(), quedan = h.repasos.length + h.nuevas.length, mas = Math.min(5, h.sinVer);
+  zona.innerHTML = `<div class="fin"><h2>${quedan ? "¡Tanda terminada!" : "¡Listo por hoy!"}</h2>
+    ${total ? `<p>${sabidas} de ${total} a la primera.</p>` : ""}
+    <p>${h.manana ? `Mañana te ${h.manana === 1 ? "toca" : "tocan"} ${nVeces(h.manana, "tarjeta", "tarjetas")}.` : "Mañana no hay repasos pendientes."}</p>
+    ${quedan ? `<p><button id="hoy-sigue">Seguir con ${quedan} más</button></p>` : mas ? `<p><button id="hoy-mas">Ver ${nVeces(mas, "nueva", "nuevas")} más</button></p>` : `<p class="nota">Ya viste todas las de «${esc(nombreTema(MEM.fuente))}». En Configuración puedes elegir otro tema para las nuevas.</p>`}
+    <p><button class="suave" id="hoy-casa">Volver al inicio</button></p></div>`;
+  const si = document.getElementById("hoy-sigue"), m = document.getElementById("hoy-mas");
+  if (si) si.onclick = () => abrirHoy(true);
+  if (m) m.onclick = () => { MEM.extra += mas + Math.max(0, MEM.nuevas - MEM.porDia - MEM.extra); guardarMem(); abrirHoy(true); };
+  document.getElementById("hoy-casa").onclick = () => irA("inicio");
 }
 function pintarTemas() {
   const ts = temas();
@@ -1103,6 +1325,9 @@ function pintarTemas() {
   const opciones = f => op("todas", "Todas mis palabras", palabras.length)
     + `<optgroup label="Mis temas">${ts.map(t => op("t:" + t, t, palabras.filter(p => temaDe(p) === t).length)).join("")}</optgroup>`
     + `<optgroup label="Hangul (alfabeto)">${op("h:v", "Vocales", letras("h:v"))}${op("h:c", "Consonantes", letras("h:c"))}${suelto(f)}</optgroup>`
+    + `<optgroup label="Sílabas">${SILABAS.map(g => op("y:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
+    + `<optgroup label="Presentarse">${PRESENTARSE.map(g => op("s:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
+    + `<optgroup label="Expresiones">${CORTESIA.map(g => op("c:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
     + `<optgroup label="Batchim">${BATCHIM.map(g => op("b:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
     + `<optgroup label="Números">${NUMEROS.map(g => op("n:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
     + `<optgroup label="Pronombres">${PRONOMBRES.map(g => op("p:" + g.id, g.titulo, g.letras.length)).join("")}</optgroup>`
@@ -1113,6 +1338,10 @@ function pintarTemas() {
   se.innerHTML = opciones(filtroEj);
   if (![...se.options].some(o => o.value === filtroEj)) filtroEj = "todas";
   se.value = filtroEj;
+  const sh = document.getElementById("sel-hoy");
+  sh.innerHTML = opciones(MEM.fuente);
+  if (![...sh.options].some(o => o.value === MEM.fuente)) MEM.fuente = "todas";
+  sh.value = MEM.fuente;
   document.getElementById("lista-temas").innerHTML = ts.filter(t => t !== SIN_TEMA).map(t => `<option value="${esc(t)}">`).join("");
 }
 function elegirTema(f) {
@@ -1145,11 +1374,12 @@ function mini(titulo, html, ancha) {
 
 function mostrarTarjeta() {
   const zona = document.getElementById("zona-tarjeta");
-  const hechas = sabidas + falladas.size;
+  const hechas = filtro === "hoy" ? total - cola.length : sabidas + falladas.size;
   document.getElementById("txt-progreso").textContent = `${hechas} de ${total}`;
   document.getElementById("txt-falladas").textContent = `✓ ${sabidas}   ✗ ${falladas.size}`;
   document.getElementById("barra").style.width = total ? (hechas/total*100)+"%" : "0";
 
+  if (filtro === "hoy" && !cola.length) { finHoy(zona); return; }
   if (!mazo.length) { zona.innerHTML = `<div class="fin"><p>No tienes palabras. Agrega algunas en «Agregar».</p></div>`; return; }
   if (!cola.length) {
     const n = falladas.size;
@@ -1165,7 +1395,7 @@ function mostrarTarjeta() {
   let html = `<div class="tarjeta"><div class="t-frente">
     ${filtro === "todas" && p.tema ? `<div class="etiqueta">${esc(p.tema)}</div>` : ""}
     ${p.hangul ? "" : FOTOS[p.foto] ? `<img class="foto" alt="" src="${esc(FOTOS[p.foto])}">` : ""}
-    <div class="palabra${String(p.ko).length > 7 ? " larga" : p.hangul ? " letra" : ""}">${trozos(p.ko)}</div>
+    <div class="palabra${String(p.ko).length > 7 ? " larga" : p.hangul || p.silaba ? " letra" : ""}">${trozos(p.ko)}</div>
     <button class="escuchar" id="btn-oir">${IC.oir} Escuchar</button>
     </div><div class="t-detalle"><button class="abrir-todo" id="abrir-todo">Voltear todas</button>
     <div class="mini-grid">`;
@@ -1174,9 +1404,9 @@ function mostrarTarjeta() {
       + mini("Cómo suena", esc(p.como) + alFinal(p), true)
       + mini("Ejemplo", `<div class="ejemplo-ko">${esc(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div>${esc(p.rom)}</div><div class="ejemplo-es">${esc(p.es)}</div>`, true);
   } else {
-  html += mini(p.numero ? "Número" : "Significado", `<strong>${esc(p.es)}</strong>${p.antes ? `<br><small>Delante de un objeto: ${esc(p.antes)}</small>` : ""}${p.uso ? `<br><small>${esc(p.uso)}</small>` : ""}`, !p.rom || p.uso);
+  html += mini(p.numero ? "Número" : p.silaba ? "Cómo suena" : "Significado", `<strong>${esc(p.es)}</strong>${p.antes ? `<br><small>Delante de un objeto: ${esc(p.antes)}</small>` : ""}${p.uso ? `<br><small>${esc(p.uso)}</small>` : ""}`, !p.rom || p.uso);
   if (p.rom) html += mini("Pronunciación", esc(p.rom));
-  if (p.sin) html += [["Sola o ante consonante", p.sin, `Suena ${p.suena}`], ["Ante vocal", p.con, anteVocal(p)]].map(([t, e, n]) => mini(t, `<div class="ejemplo-ko">${trozos(e[0])} <button class="escuchar" style="display:inline;margin:0" data-oir="${esc(e[0])}">${IC.oir}</button></div><div>${pintar(e[1])}</div><div class="ejemplo-es">${esc(e[2])}</div><small>${n}.</small>`, true)).join("");
+  if (p.sin) html += [[p.dobles ? "Ante consonante" : "Sola o ante consonante", p.sin, `Suena ${p.suena}`], ["Ante vocal", p.con, anteVocal(p)]].map(([t, e, n]) => mini(t, `<div class="ejemplo-ko">${trozos(e[0])} <button class="escuchar" style="display:inline;margin:0" data-oir="${esc(e[0])}">${IC.oir}</button></div><div>${pintar(e[1])}</div><div class="ejemplo-es">${esc(e[2])}</div><small>${n}.</small>`, true)).join("");
   if (p.ej) html += mini("Ejemplo", `<div class="ejemplo-ko">${trozos(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div class="ejemplo-es">${esc(p.ejes)}</div>`, true);
   }
   html += `</div></div><div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div><p class="teclas">Teclado: espacio voltea · → la sé · ← no la sé</p></div>`;
@@ -1202,9 +1432,17 @@ function mostrarTarjeta() {
   botonesTarjeta(zona);
 }
 function botonesTarjeta() {
-  document.getElementById("btn-si").onclick = () => { cola.shift(); sabidas++; mostrarTarjeta(); };
+  const p = mazo[cola[0]], hoy = filtro === "hoy";
+  if (hoy) {
+    document.querySelectorAll("#zona-tarjeta .etiqueta").forEach(e => e.remove());
+    const c = claveDe(p), t = c[0] === "w" ? temaDe(p) : nombreTema(c.split(":").slice(0, 2).join(":")), m = MEM.t[c];
+    document.querySelector("#zona-tarjeta .t-frente").insertAdjacentHTML("afterbegin", `<div class="etiqueta">${m ? m.f ? "Otra vez · " : "" : "<b>Nueva</b> · "}${esc(t)}</div>`);
+  }
+  document.getElementById("btn-si").onclick = () => { responder(p, true); if (!hoy || !falladas.has(cola[0])) sabidas++; cola.shift(); mostrarTarjeta(); };
   document.getElementById("btn-no").onclick = () => {
-    falladas.add(cola.shift()); // cada tarjeta sale una sola vez por ronda
+    responder(p, false);
+    const i = cola.shift(); falladas.add(i); // cada tarjeta sale una sola vez por ronda
+    if (hoy) cola.push(i); // en «Hoy» vuelve a salir hasta que se sepa
     mostrarTarjeta();
   };
 }
@@ -1285,6 +1523,7 @@ document.getElementById("form").onsubmit = async e => {
     finally { btnGuardar.disabled = false; }
   }
   let msg;
+  if (editando !== null && palabras[editando].ko !== nueva.ko) { const a = "w:" + palabras[editando].ko; if (MEM.t[a]) { MEM.t["w:" + nueva.ko] = MEM.t[a]; delete MEM.t[a]; guardarMem(); } }
   if (editando !== null) { palabras[editando] = { ...palabras[editando], ...nueva }; msg = "✓ Cambios guardados."; }
   else { palabras.push(nueva); msg = "✓ Guardada. Ya tienes " + palabras.length + " palabras."; }
   borradas = borradas.filter(k => k !== nueva.ko);
@@ -1492,7 +1731,8 @@ function mostrarLista() {
 }
 // La copia lleva las fotos dentro (fotoDatos), para poder pasarla a otro equipo
 function textoCopia() {
-  return JSON.stringify(palabras.map(({ foto, ...p }) => FOTOS[foto] ? { ...p, fotoDatos: FOTOS[foto] } : p), null, 2);
+  // El avance del repaso va en la primera palabra: así la copia sigue sirviendo en versiones anteriores
+  return JSON.stringify(palabras.map(({ foto, ...p }, i) => ({ ...p, ...(FOTOS[foto] ? { fotoDatos: FOTOS[foto] } : {}), ...(i ? {} : { avance: MEM.t }) })), null, 2);
 }
 document.getElementById("btn-exportar").onclick = async () => {
   await fotosListas;
@@ -1509,7 +1749,11 @@ document.getElementById("btn-importar").onchange = e => {
     if (!Array.isArray(d) || !d.length || !d.every(p => p && p.ko && p.es)) { alert("Ese archivo no es una copia válida."); return; }
     if (!await permitirReemplazo(`quedarán solo las ${d.length} de la copia`)) return;
     const pares = d.filter(p => String(p.fotoDatos || "").startsWith("data:image/")).map(p => [p, p.fotoDatos]);
-    d.forEach(p => { delete p.fotoDatos; delete p.foto; });
+    d.forEach(p => {
+      if (p.avance) for (const [c, m] of Object.entries(memSana(p.avance))) if (!MEM.t[c] || m.u > MEM.t[c].u) MEM.t[c] = m; // queda lo más reciente
+      delete p.avance; delete p.fotoDatos; delete p.foto;
+    });
+    guardarMem();
     let aviso = "Copia cargada.";
     if (pares.length) { try { await ponerFotos(pares); } catch (_) { aviso = "Copia cargada, pero las imágenes no se pudieron guardar."; } }
     reemplazarTodo(ponerTemas(d)); mostrarLista(); alert(aviso);
@@ -1544,6 +1788,8 @@ function abrirFicha(b, grande, datos, audios) {
   ficha.classList.remove("oculto");
   ficha.querySelectorAll(".escuchar").forEach(b => b.onclick = () => hablar(b.dataset.t));
   ficha.querySelector(".cerrar").onclick = cerrarFicha;
+  const tapa = b.getBoundingClientRect().bottom + 12 - ficha.getBoundingClientRect().top;
+  if (tapa > 0) scrollBy(0, tapa); // que la ficha no tape lo que se tocó
   hablar(audios[0]);
 }
 
@@ -1556,6 +1802,7 @@ function abrirFicha(b, grande, datos, audios) {
   <div class="botones-num"><button data-est="b:${g.id}">${IC.libro} Estudiar</button><button data-ejer="b:${g.id}">${IC.lapiz} Ejercicios</button></div>
   ${g.id === "sonidos"
     ? `<div class="letras con-nombre">${g.letras.map((l, j) => `<button data-bat="${i},${j}"><b style="font-size:${l.ko.length > 1 ? 21 : 32}px">${l.ko}</b><div class="nombre">${l.letra} → ${l.suena}<small>${l.rom}</small></div></button>`).join("")}</div>`
+    : g.id === "dobles" ? `<div class="tabla-pron tres">${cab("", "Ante consonante", "Ante vocal")}${g.letras.map((l, j) => `<button class="fila" data-bat="${i},${j}"><span class="es">${l.es}<small>${l.letra}</small></span>${[l.cons, l.voc].map(x => `<span class="ko">${x[0]}<small>suena ${x[1]}</small></span>`).join("")}</button>`).join("")}</div>`
     : `<div class="tabla-pron tres">${cab("", "Se escribe", "Suena")}${g.letras.map((l, j) => `<button class="fila" data-bat="${i},${j}"><span class="es">${l.es}</span><span class="ko">${l.ko}</span><span class="ko">${l.suenaKo}<small>${l.rom}</small></span></button>`).join("")}</div>`}</div>`).join("")
   + `<div class="grupo"><div class="grupo-cab"><h2>Qué partícula va</h2></div><p>Algunas partículas tienen dos formas. Mira si la palabra de delante termina en batchim.</p>
   <div class="botones-num"><button data-part>${IC.lapiz} Practicar las partículas</button></div>
@@ -1606,6 +1853,66 @@ function tablaNiveles(id, grupos, pre) {
 tablaNiveles("tabla-pronombres", PRONOMBRES, "p");
 tablaNiveles("tabla-verbos", VERBOS, "v");
 
+// ---------- Presentarse, expresiones y sílabas ----------
+function tablaCurso(id, grupos, pre) {
+  const t = document.getElementById(id);
+  t.innerHTML = grupos.map((g, i) => `<div class="grupo">
+  <div class="grupo-cab"><h2>${g.titulo} (${g.letras.length})</h2></div><p>${g.nota}</p>
+  <div class="botones-num"><button data-est="${pre}:${g.id}">${IC.libro} Estudiar</button><button data-ejer="${pre}:${g.id}">${IC.lapiz} Ejercicios</button></div>
+  ${g.cols ? `<div class="letras" style="grid-template-columns:repeat(${g.cols},1fr)">${g.letras.map((l, j) => `<button data-cur="${i},${j}"><b>${l.ko}</b><span>${l.es}</span></button>`).join("")}</div>`
+    : `<div class="tabla-pron par">${g.letras.map((l, j) => `<button class="fila" data-cur="${i},${j}"><span class="es">${l.es}</span><span class="ko">${l.ko}<small>${l.rom}</small></span></button>`).join("")}</div>`}</div>`).join("");
+  t.querySelectorAll("[data-est]").forEach(b => b.onclick = () => { elegirTema(b.dataset.est); irA("estudiar"); });
+  t.querySelectorAll("[data-ejer]").forEach(b => b.onclick = () => { elegirTemaEj(b.dataset.ejer); irA("ejercicios"); });
+  t.querySelectorAll("[data-cur]").forEach(b => b.onclick = () => {
+    const [i, j] = b.dataset.cur.split(","), p = grupos[i].letras[j];
+    if (p.silaba) abrirFicha(b, p.ko, `<b>${p.es}</b><br><small>${p.uso}</small>`, [p.ko]);
+    else abrirFicha(b, "", `<b>${p.ko} (${p.rom})</b> = ${p.es}${p.uso ? `<br><small>${p.uso}</small>` : ""}<br>${p.ej}<br><small>${p.ejes}</small>`, [p.ko, p.ej]);
+  });
+}
+tablaCurso("tabla-presentarse", PRESENTARSE, "s");
+tablaCurso("tabla-cortesia", CORTESIA, "c");
+tablaCurso("tabla-silabas", SILABAS, "y");
+
+// Arma tu presentación: nombre, país, idioma y trabajo
+(() => {
+  const CLAVE_PRES = "tarjetas-coreano-presentacion", e = id => document.getElementById(id);
+  const grupo = id => PRESENTARSE.find(g => g.id === id).letras;
+  let d = {}; try { d = JSON.parse(localStorage.getItem(CLAVE_PRES)) || {}; } catch (_) {}
+  [["pr-pais", "paises"], ["pr-idioma", "idiomas"], ["pr-trabajo", "trabajos"]].forEach(([id, g]) => {
+    const l = grupo(g).slice().sort((a, b) => a.es.localeCompare(b.es, "es"));
+    e(id).innerHTML = l.map(x => `<option value="${x.ko}">${esc(x.es)}</option>`).join("");
+    if (l.some(x => x.ko === d[id])) e(id).value = d[id];
+  });
+  if (!d["pr-idioma"]) e("pr-idioma").value = "스페인어";
+  if (!d["pr-trabajo"]) e("pr-trabajo").value = "학생";
+  e("pr-nombre").value = d["pr-nombre"] || ""; e("pr-nivel").value = d["pr-nivel"] === "f" ? "f" : "c";
+  function pintar() {
+    const escrito = e("pr-nombre").value.replace(/\s+/g, ""), vale = /^[가-힣]+$/.test(escrito), nombre = vale ? escrito : "민준";
+    const f = e("pr-nivel").value === "f", de = (id, g) => grupo(g).find(x => x.ko === e(id).value);
+    const pais = de("pr-pais", "paises"), idioma = de("pr-idioma", "idiomas"), trabajo = de("pr-trabajo", "trabajos");
+    e("pr-aviso").textContent = escrito && !vale ? "Escribe tu nombre en hangul. Mientras tanto se usa 민준 (Minjun)." : escrito ? "" : "Ejemplo con 민준 (Minjun). Escribe el tuyo en hangul.";
+    const soy = t => t + (f ? "입니다" : conBatchim(t) ? "이에요" : "예요"), rom = t => romanizar(soy(t)).replace("ip-ni-da", "im-ni-da");
+    const lineas = [
+      f ? ["안녕하십니까?", "an-nyeong-ha-shim-ni-kka", "Hola. (formal)"] : ["안녕하세요?", "an-nyeong-ha-se-yo", "Hola."],
+      [`제 이름은 ${soy(nombre)}.`, `je i-reu-meun ${rom(nombre)}`, vale ? "Me llamo así." : "Me llamo Minjun."],
+      [`저는 ${pais.ko} ${soy("사람")}.`, `jeo-neun ${pais.rom} ${f ? "sa-ra-mim-ni-da" : "sa-ra-mi-e-yo"}`, `Soy de ${pais.es}.`],
+      [`저는 ${soy(trabajo.ko)}.`, `jeo-neun ${rom(trabajo.ko).replace("hak-saeng", "hak-ssaeng")}`, `Soy ${trabajo.es.replace(", ", " / ")}.`],
+      [`${idioma.ko}를 ${f ? "합니다" : "해요"}.`, `${idioma.rom}-reul ${f ? "ham-ni-da" : "hae-yo"}`, `Hablo ${idioma.es === "idioma coreano" ? "coreano" : idioma.es}.`],
+      f ? ["만나서 반갑습니다.", "man-na-seo ban-gap-sseum-ni-da", "Mucho gusto."] : ["만나서 반가워요.", "man-na-seo ban-ga-wo-yo", "Mucho gusto."]];
+    e("pr-texto").innerHTML = lineas.map(([k, r, s]) => `<div class="lista-item"><div><div class="ejemplo-ko">${esc(k)}</div><div class="son">${esc(r)}</div><div class="ejemplo-es">${esc(s)}</div></div><button data-di="${esc(k)}" style="font-size:20px;color:var(--acento)" aria-label="Escuchar">${IC.oir}</button></div>`).join("");
+    e("pr-texto").querySelectorAll("[data-di]").forEach(b => b.onclick = () => hablar(b.dataset.di));
+    e("pr-todo").onclick = () => hablar(lineas.map(l => l[0]).join(" "));
+  }
+  ["pr-nombre", "pr-pais", "pr-idioma", "pr-trabajo", "pr-nivel"].forEach(id => e(id).oninput = () => {
+    d[id] = e(id).value; try { localStorage.setItem(CLAVE_PRES, JSON.stringify(d)); } catch (_) {}
+    pintar();
+  });
+  e("pr-todo").innerHTML = `${IC.oir} Escuchar todo`;
+  e("pr-situaciones").innerHTML = `${IC.lapiz} ¿Qué dices? Elige según la situación`;
+  e("pr-situaciones").onclick = () => { elegirTemaEj("c:pares"); empezarEjercicio("situacion"); };
+  pintar();
+})();
+
 // ---------- Ejercicios ----------
 const zonaEj = document.getElementById("ej-zona");
 let ej = null; // ejercicio en curso
@@ -1618,19 +1925,22 @@ const mismoSonido = (a, b) => oirDe(a) === oirDe(b) || (a.hangul && b.hangul && 
 // Letras de forma parecida, para «Marca las iguales»
 const SE_PARECEN = ["ㅏㅑㅓㅕㅣ", "ㅗㅛㅜㅠㅡ", "ㄱㅋㄲㄴ", "ㄴㄷㄹㅌㄸ", "ㅁㅂㅍㅃ", "ㅅㅈㅊㅆㅉ", "ㅇㅎㅁ", "ㅐㅒㅔㅖ", "ㅘㅙㅚㅗ", "ㅝㅞㅟㅜ", "ㅢㅟㅚㅡ"];
 function parecido(a, b) {
+  if (a.silaba) return (a.c === b.c) + (a.v === b.v);
   if (a.hangul) return SE_PARECEN.some(g => g.includes(a.ko) && g.includes(b.ko)) ? 1 : 0;
   return [...a.ko].filter(c => c.trim() && b.ko.includes(c)).length * 2 - Math.abs(a.ko.length - b.ko.length);
 }
 // Otras tarjetas para completar: primero del mismo tema y luego del resto
 function otras(p, n, sirve) {
   const res = [], todas = reservaDe(p);
-  for (const q of [...barajar(ej.base.slice()), ...barajar(todas.slice())]) {
+  const candidatas = [...barajar(ej.base.slice()), ...barajar(todas.slice())];
+  if (p.silaba) candidatas.sort((a, b) => parecido(p, b) - parecido(p, a)); // 가 con 거 y 나, no con cualquiera
+  for (const q of candidatas) {
     if (res.length === n) break;
     if (q.ko !== p.ko && respuesta(q) !== respuesta(p) && !res.some(r => r.ko === q.ko || respuesta(r) === respuesta(q)) && (!sirve || sirve(q))) res.push(q);
   }
   return res;
 }
-const reservaDe = p => p.hangul ? HANGUL.flatMap(g => g.letras) : p.batchim ? BATCHIM.flatMap(g => g.letras) : p.numero ? NUMEROS.flatMap(g => g.letras) : p.pronombre ? FORMAS_PRON : p.verbo ? FORMAS_VERB : palabras;
+const reservaDe = p => p.grupos ? p.grupos.flatMap(g => g.letras) : p.hangul ? HANGUL.flatMap(g => g.letras) : p.batchim ? BATCHIM.flatMap(g => g.letras) : p.numero ? NUMEROS.flatMap(g => g.letras) : p.pronombre ? FORMAS_PRON : p.verbo ? FORMAS_VERB : palabras;
 const EJERCICIOS = {
   marcar: { icono:IC.visto, titulo:"Marca la respuesta", detalle:"Elige el significado, la palabra o la de la imagen" },
   unir: { icono:IC.unir, titulo:"Une con líneas", detalle:"Junta cada palabra con su pareja" },
@@ -1640,6 +1950,8 @@ const EJERCICIOS = {
   final: { icono:"받", titulo:"¿Cómo suena al final?", detalle:"Elige el sonido del batchim", solo:"b:" },
   cambio: { icono:"옷", titulo:"¿Cambia el sonido?", detalle:"La misma letra ante consonante y ante vocal", solo:"b:" },
   particula: { icono:"은", titulo:"¿Qué partícula va?", detalle:"은 o 는, 이 o 가, 을 o 를, 이에요 o 예요", solo:"b:" },
+  doble: { icono:"닭", titulo:"¿Cómo suenan las dos?", detalle:"Dos letras abajo: ante consonante y ante vocal", solo:"b:" },
+  situacion: { icono:"말", titulo:"¿Qué dices?", detalle:"Elige la expresión que va con la situación", solo:"c:" },
   nivel: { icono:"요", titulo:"Casual, cortés o formal", detalle:"Elige la frase que va con cada persona", solo:["p:", "v:"] }
 };
 function mostrarEjercicios() {
@@ -1652,7 +1964,9 @@ function elegirTemaEj(f) {
 }
 document.getElementById("sel-ej").onchange = e => elegirTemaEj(e.target.value);
 function empezarEjercicio(tipo) {
-  let base = tipo === "sistema" ? CUAL_NUMERO.slice() : tipo === "particula" ? CUAL_PARTICULA.slice()
+  let base = tipo === "situacion" ? SITUACIONES.slice()
+    : tipo === "doble" ? BATCHIM.find(g => g.id === "dobles").letras.flatMap(l => [l.cons, l.voc].map((f, i) => ({ batchim:l.batchim, ko:f[0], es:l.es, pregunta:f[0], enunciado:"¿Cómo suena?", resp:f[1], mala:l.malas[i], regla:l.uso })))
+    : tipo === "sistema" ? CUAL_NUMERO.slice() : tipo === "particula" ? CUAL_PARTICULA.slice()
     : tipo === "cambio" ? BATCHIM[0].letras.filter(l => l.suena !== l.suenaV).flatMap(l => [l.sin, l.con].map((e, i) => ({ batchim:l.batchim, ko:e[0], rom:e[1].replace(/[\[\]]/g, ""), es:e[2], pregunta:e[0], enunciado:`Aquí, ¿cómo suena la ${l.letra} de ${l.ko}?`,
         resp:i ? l.suenaV : l.suena, mala:i ? l.suena : l.suenaV, regla:i ? `Sigue una vocal: la ${l.letra} pasa a la otra sílaba y suena ${l.suenaV}.` : `No sigue una vocal: la ${l.letra} suena ${l.suena}.` })))
     : tipo === "final" ? BATCHIM[0].letras.map(l => ({ ...l, pregunta:l.ko, resp:l.suena, regla:l.uso, enunciado:"¿Con qué sonido termina?", mala:barajar(SONIDOS_FINALES.filter(s => s !== l.suena)).slice(0, 3) })) : mazoDe(filtroEj).slice();
@@ -1661,7 +1975,7 @@ function empezarEjercicio(tipo) {
   ej = { tipo, base, rondas:[], i:0, bien:0, hechas:0, total:0, fallos:new Set() };
   irA("ejercicio");
   document.getElementById("titulo").textContent = EJERCICIOS[tipo].titulo;
-  if (!base.length || !base[0].hangul && !base[0].batchim && !base[0].numero && !base[0].pronombre && !base[0].verbo && new Set(palabras.map(respuesta)).size < 4) {
+  if (!base.length || !base[0].hangul && !base[0].batchim && !base[0].numero && !base[0].curso && !base[0].pronombre && !base[0].verbo && new Set(palabras.map(respuesta)).size < 4) {
     ej = null; pintarAvance();
     zonaEj.innerHTML = "<p class='enunciado'>Necesitas al menos 4 palabras con significados distintos para hacer ejercicios.</p>"; return;
   }
@@ -1692,7 +2006,7 @@ function anotar(p, bien) { ej.hechas++; if (bien) ej.bien++; else ej.fallos.add(
 function rondaEjercicio() {
   pintarAvance();
   if (ej.i >= ej.rondas.length) { finEjercicio(); return; }
-  ({ sistema:ejSistema, particula:ejSistema, final:ejSistema, cambio:ejSistema, nivel:ejNivel, marcar:ejMarcar, escuchar:ejMarcar, unir:ejUnir, iguales:ejIguales })[ej.tipo](ej.rondas[ej.i]);
+  ({ sistema:ejSistema, situacion:ejSistema, doble:ejSistema, particula:ejSistema, final:ejSistema, cambio:ejSistema, nivel:ejNivel, marcar:ejMarcar, escuchar:ejMarcar, unir:ejUnir, iguales:ejIguales })[ej.tipo](ej.rondas[ej.i]);
   scrollTo(0, 0);
 }
 function siguiente(texto) {
@@ -1711,7 +2025,7 @@ function ejMarcar(p) {
   const modo = modos[Math.floor(Math.random() * modos.length)];
   const sirve = oir ? q => !mismoSonido(p, q) : modo === "dibujo" ? q => dibujoDe(q) !== dib : null;
   const ops = barajar([p, ...otras(p, 3, sirve)]);
-  const enunciado = { oir:"Escucha y marca lo que oyes.", significado:p.hangul ? "¿Cómo suena?" : p.numero ? "¿Qué número es?" : "¿Qué significa?", palabra:p.hangul ? "¿Qué letra suena así?" : "¿Cómo se dice en coreano?", dibujo:"¿Qué es?" }[modo];
+  const enunciado = { oir:"Escucha y marca lo que oyes.", significado:p.hangul || p.silaba ? "¿Cómo suena?" : p.numero ? "¿Qué número es?" : "¿Qué significa?", palabra:p.silaba ? "¿Qué sílaba suena así?" : p.hangul ? "¿Qué letra suena así?" : "¿Cómo se dice en coreano?", dibujo:"¿Qué es?" }[modo];
   const texto = modo === "significado" ? p.ko : respuesta(p);
   const modelo = modo === "oir" ? `<button class="escuchar" id="ej-oir" style="font-size:20px;padding:14px 24px;margin:0 auto">${IC.oir} Escuchar</button>` : modo === "dibujo" ? dib : esc(texto);
   zonaEj.innerHTML = `<p class="enunciado">${enunciado}</p><div class="modelo${texto.length > 12 ? " media" : ""}">${modelo}</div>
@@ -1763,7 +2077,7 @@ function ejIguales(p) {
   barajar(celdas);
   const largo = Math.max(...celdas.map(c => c.length));
   zonaEj.innerHTML = `<p class="enunciado">Marca todas las que son iguales a esta:</p><div class="modelo${p.ko.length > 7 ? " media" : ""}">${esc(p.ko)}</div>
-    <div class="opciones cuadro${p.hangul ? " letras-sueltas" : largo > 4 ? " ancho" : ""}">${celdas.map(c => `<button>${esc(c)}</button>`).join("")}</div>${PIE}`;
+    <div class="opciones cuadro${p.hangul || p.silaba ? " letras-sueltas" : largo > 4 ? " ancho" : ""}">${celdas.map(c => `<button>${esc(c)}</button>`).join("")}</div>${PIE}`;
   const bs = [...zonaEj.querySelectorAll(".opciones button")], b = document.getElementById("ej-boton");
   bs.forEach(x => x.onclick = () => { x.classList.toggle("sel"); b.classList.toggle("oculto", !bs.some(y => y.classList.contains("sel"))); });
   b.textContent = "Comprobar";
@@ -1784,7 +2098,7 @@ function ejIguales(p) {
 function ejUnir(grupo) {
   const conDibujo = grupo.every(dibujoDe) && new Set(grupo.map(dibujoDe)).size === grupo.length && Math.random() < 0.6;
   const izq = barajar(grupo.slice()), der = barajar(grupo.slice()), falladas = new Set(); let quedan = grupo.length, sel = null, linea = null;
-  zonaEj.innerHTML = `<p class="enunciado">Une cada ${grupo[0].hangul ? "letra con su sonido" : conDibujo ? "palabra con su imagen" : grupo[0].numero ? "palabra con su número" : "palabra con su significado"}. Arrastra el dedo, o toca una y luego la otra.</p>
+  zonaEj.innerHTML = `<p class="enunciado">Une cada ${grupo[0].silaba ? "sílaba con su sonido" : grupo[0].hangul ? "letra con su sonido" : conDibujo ? "palabra con su imagen" : grupo[0].numero ? "palabra con su número" : "palabra con su significado"}. Arrastra el dedo, o toca una y luego la otra.</p>
     <div class="unir"><div class="col izq">${izq.map((p, i) => `<button data-l="i" data-n="${i}"><span>${esc(p.ko)}</span></button>`).join("")}</div>
     <div class="col der">${der.map((p, i) => `<button data-l="d" data-n="${i}">${conDibujo ? dibujoDe(p) : `<span>${esc(respuesta(p))}</span>`}</button>`).join("")}</div><svg></svg></div>${PIE}`;
   const caja = zonaEj.querySelector(".unir"), svg = caja.querySelector("svg");
@@ -1843,6 +2157,9 @@ function finEjercicio() {
 // ---------- Novedades ----------
 // Copia de NOTAS_DE_PARCHE.md: versión, fecha, cambios. La primera es la versión actual
 const NOVEDADES = [
+  ["1.28", "24-12-2026", ["Nuevo botón «Hoy»: te da lo que toca repasar y unas pocas nuevas. La app ya recuerda lo que sabes: lo difícil vuelve pronto y lo fácil, cada vez más tarde.","Inicio más ordenado, por grupos: Practicar, Leer, Gramática y Conversar.","En Configuración eliges cuántas nuevas al día y de qué tema. La copia de tus palabras también guarda tu avance."]],
+  ["1.27", "24-12-2026", ["El aviso «Sonando…» ya no tapa el texto: ahora solo se marca el botón. Los avisos de voz salen arriba.","Al tocar una palabra de una tabla, la lista sube sola para que la ficha de abajo no la tape."]],
+  ["1.26", "24-12-2026", ["Nueva sección: Presentarse. Eliges nombre, país, idioma y trabajo, y la app arma tus frases.","Nueva sección: Expresiones, con las parejas que se confunden (안녕히 가세요 / 안녕히 계세요) y el ejercicio «¿Qué dices?».","Nueva sección: Sílabas, con 140 para oír y leer.","En Batchim: «Dos letras abajo» (닭, 값, 읽다) y su ejercicio."]],
   ["1.25", "24-12-2026", ["En la computadora la app tiene otro diseño: menú fijo a la izquierda, tarjeta grande con los datos al costado y listas en columnas.", "Al estudiar en la computadora puedes usar el teclado: espacio voltea, → la sé, ← no la sé, ↑ escuchar."]],
   ["1.24", "24-12-2026", ["En la barra de arriba hay un botón de casa para volver al inicio en un solo toque.", "El botón de audio se marca mientras suena, y la app avisa si la voz está cargando o no sonó."]],
   ["1.23", "23-12-2026", ["En el Excel modelo, el cuadro de «Ver ejemplo» es más pequeño, para que entre en más pantallas."]],
@@ -1870,7 +2187,7 @@ const NOVEDADES = [
 ];
 
 // ---------- Pantallas ----------
-const vistas = { inicio:"Tarjetas de coreano", temas:"Estudiar", estudiar:"Estudiar", ejercicios:"Ejercicios", ejercicio:"Ejercicios", hangul:"Hangul", batchim:"Batchim", numeros:"Números", pronombres:"Pronombres", verbos:"Verbos", config:"Configuración", novedades:"Novedades", guia:"Cómo llenar el Excel", sumar:"Agregar", agregar:"Agregar palabra", lista:"Mis palabras" };
+const vistas = { inicio:"Tarjetas de coreano", temas:"Estudiar", estudiar:"Estudiar", ejercicios:"Ejercicios", ejercicio:"Ejercicios", hangul:"Hangul", silabas:"Sílabas", presentarse:"Presentarse", cortesia:"Expresiones", batchim:"Batchim", numeros:"Números", pronombres:"Pronombres", verbos:"Verbos", config:"Configuración", novedades:"Novedades", guia:"Cómo llenar el Excel", sumar:"Agregar", agregar:"Agregar palabra", lista:"Mis palabras" };
 let actual = "inicio";
 const previas = []; // pantallas por las que se pasó, para «Volver»
 function irA(n, volviendo) {
@@ -1921,25 +2238,41 @@ function pintarMenu(id, opciones) {
 }
 const cuantas = n => n === 1 ? "1 palabra" : n + " palabras";
 function mostrarInicio() {
-  const hechas = sabidas + falladas.size, op = [];
-  if (hechas && cola.length) op.push([IC.seguir, "Continuar donde me quedé", `${nombreTema(filtro)}: ${hechas} de ${total}`, () => irA("estudiar"), "continuar"]);
-  op.push([IC.libro, "Estudiar", "Tarjetas de todas tus palabras o por tema", () => irA("temas")],
+  const hechas = sabidas + falladas.size, h = planHoy(), abierta = tandaAbierta();
+  const n = abierta ? cola.length : h.repasos.length + h.nuevas.length;
+  const partes = [h.pendientes > TOPE_HOY ? `${TOPE_HOY} de ${h.pendientes} repasos` : h.pendientes && nVeces(h.pendientes, "repaso", "repasos"), h.nuevas.length && nVeces(h.nuevas.length, "nueva", "nuevas")].filter(Boolean).join(" y ");
+  const op = [[n || IC.visto, n ? "Hoy" : "Listo por hoy", n ? abierta && total > n ? `Te faltan ${n} de ${total}` : partes : h.manana ? `Mañana: ${nVeces(h.manana, "tarjeta", "tarjetas")}` : "No hay repasos pendientes", () => abrirHoy(), "continuar"]];
+  if (filtro !== "hoy" && hechas && cola.length) op.push([IC.seguir, "Continuar donde me quedé", `${nombreTema(filtro)}: ${hechas} de ${total}`, () => irA("estudiar")]);
+  pintarMenu("menu-hoy", op);
+  const grupos = [["Practicar", 0, 2], ["Leer", 2, 5], ["Gramática", 5, 8], ["Conversar", 8, 10]], sec = [
+    [IC.libro, "Estudiar", "Tarjetas de todas tus palabras o por tema", () => irA("temas")],
     [IC.lapiz, "Ejercicios", "Marcar, unir con líneas, escuchar", () => irA("ejercicios")],
     ["한", "Hangul", "El alfabeto: 40 letras con sonido", () => irA("hangul"), "aprender"],
+    ["가", "Sílabas", "Consonante + vocal: 가, 나, 다…", () => irA("silabas"), "aprender"],
     ["받", "Batchim", "La consonante de abajo: cómo suena", () => irA("batchim"), "aprender"],
     ["123", "Números", "Las dos formas de contar", () => irA("numeros"), "num aprender"],
     ["저", "Pronombres", "Yo, tú, esto, aquí, quién…", () => irA("pronombres"), "aprender"],
     ["해", "Verbos", "Conjugar: casual, cortés y formal", () => irA("verbos"), "aprender"],
+    ["나", "Presentarse", "Tu nombre, país, idioma y trabajo", () => irA("presentarse"), "aprender"],
+    ["말", "Expresiones", "Saludar, agradecer, despedirse", () => irA("cortesia"), "aprender"]];
+  document.getElementById("menu-grupos").innerHTML = grupos.map(([t, a, b], i) => `<div class="g-inicio"><h2>${t}</h2><div class="menu mosaico${b - a === 2 ? " dos" : ""}" id="menu-g${i}"></div></div>`).join("");
+  grupos.forEach(([, a, b], i) => pintarMenu("menu-g" + i, sec.slice(a, b)));
+  pintarMenu("menu-pie", [
     [IC.mas, "Agregar", "A mano o desde un Excel", () => irA("sumar"), "propio"],
-    [IC.ajustes, "Configuración", "Ver mis palabras y novedades", () => irA("config"), "propio"]);
-  pintarMenu("menu", op);
+    [IC.ajustes, "Configuración", "Ver mis palabras y novedades", () => irA("config"), "propio"]]);
 }
 function mostrarSumar() {
   pintarMenu("menu-sumar", [
     [IC.lapiz, "A mano", "Una palabra, con su imagen", () => { modoAgregar(); abrirAgregar(false); }, "propio"],
     [IC.hoja, "Desde un Excel", "Muchas a la vez, con imágenes", () => { document.getElementById("b-ok").textContent = ""; abrirAgregar(true); }, "propio"]]);
 }
+function cambiarHoy() {
+  MEM.porDia = Number(document.getElementById("sel-pordia").value); MEM.fuente = document.getElementById("sel-hoy").value; guardarMem();
+  if (filtro === "hoy") nuevaRonda(false);
+}
+document.getElementById("sel-pordia").onchange = document.getElementById("sel-hoy").onchange = cambiarHoy;
 function mostrarConfig() {
+  document.getElementById("sel-pordia").value = MEM.porDia; document.getElementById("sel-hoy").value = MEM.fuente;
   pintarMenu("menu-config", [
     [IC.lista, "Ver mis palabras", "Editar, borrar y guardar copia", () => irA("lista")],
     [IC.nuevo, "Novedades", `Versión ${NOVEDADES[0][0]}: qué cambió`, () => irA("novedades")]]);
@@ -1952,8 +2285,8 @@ function mostrarTemas() {
 
 // ---------- Modo claro / noche ----------
 // ---------- Computadora: menú lateral y teclado ----------
-const LATERAL = [["inicio", IC.casa, "Inicio"], ["temas", IC.libro, "Estudiar"], ["ejercicios", IC.lapiz, "Ejercicios"], ["hangul", "한", "Hangul"], ["batchim", "받", "Batchim"],
-  ["numeros", "123", "Números"], ["pronombres", "저", "Pronombres"], ["verbos", "해", "Verbos"], ["sumar", IC.mas, "Agregar"], ["config", IC.ajustes, "Configuración"]];
+const LATERAL = [["inicio", IC.casa, "Inicio"], ["temas", IC.libro, "Estudiar"], ["ejercicios", IC.lapiz, "Ejercicios"], ["hangul", "한", "Hangul"], ["silabas", "가", "Sílabas"], ["batchim", "받", "Batchim"],
+  ["numeros", "123", "Números"], ["pronombres", "저", "Pronombres"], ["verbos", "해", "Verbos"], ["presentarse", "나", "Presentarse"], ["cortesia", "말", "Expresiones"], ["sumar", IC.mas, "Agregar"], ["config", IC.ajustes, "Configuración"]];
 const PADRE = { estudiar:"temas", ejercicio:"ejercicios", agregar:"sumar", guia:"sumar", lista:"config", novedades:"config" };
 const lateral = document.getElementById("lateral");
 lateral.innerHTML = LATERAL.map(([v, ic, t]) => `<button data-v="${v}"><span class="icono">${ic}</span>${t}</button>`).join("");
