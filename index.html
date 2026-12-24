@@ -16,6 +16,11 @@
   header { position:sticky; top:0; z-index:5; min-height:56px; }
   header h1 { flex:1; }
   #btn-volver { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:7px 12px; font-size:15px; cursor:pointer; }
+  #btn-inicio { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); border-radius:8px; padding:6px 10px; cursor:pointer; line-height:0; }
+  #btn-inicio .ic { width:20px; height:20px; }
+  #estado-voz { position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:30; max-width:min(92vw, 420px); background:var(--azul); color:#fff; border-radius:12px; padding:10px 14px; font-size:14px; line-height:1.35; text-align:center; box-shadow:0 4px 14px rgba(0,0,0,.3); pointer-events:none; }
+  .sonando { outline:3px solid var(--acento); outline-offset:2px; animation:latido .8s ease-in-out infinite; }
+  @keyframes latido { 50% { outline-color:transparent; } }
   .pregunta { font-size:24px; margin:10px 0 16px; }
   .menu { display:grid; gap:12px; }
   .menu button { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--tarjeta); border:2px solid var(--borde); border-radius:14px; padding:14px; cursor:pointer; font-family:inherit; }
@@ -204,6 +209,42 @@
   .oculto { display:none !important; }
   :root[data-tema="oscuro"] .fin button, :root[data-tema="oscuro"] .principal { color:#14171c; }
   :root[data-tema="oscuro"] .tarjeta { box-shadow:none; }
+  /* ---------- Computadora: menú a la izquierda y más columnas ---------- */
+  #lateral, .teclas { display:none; }
+  @media (min-width:900px) and (min-height:560px) {
+    #lateral { display:flex; flex-direction:column; gap:4px; position:fixed; top:56px; bottom:0; left:0; width:220px; overflow-y:auto; padding:12px 10px; background:var(--tarjeta); border-right:1px solid var(--borde); z-index:4; }
+    #lateral button { display:flex; align-items:center; gap:12px; text-align:left; background:none; border:none; border-radius:10px; padding:10px 12px; font-size:15px; font-family:inherit; cursor:pointer; }
+    #lateral button:hover { background:rgba(127,127,127,.14); }
+    #lateral button.activo { background:var(--acento); color:var(--fondo); font-weight:600; }
+    #lateral .icono { width:24px; text-align:center; flex:none; font-size:17px; font-weight:600; }
+    main { max-width:none; margin:0 0 0 220px; padding:24px 32px; }
+    main > section { max-width:1040px; margin:0 auto; }
+    #vista-sumar, #vista-agregar, #vista-config, #vista-guia, #vista-novedades, #vista-ejercicio, #vista-lista { max-width:760px; }
+    #btn-inicio:not(.oculto) { display:none; }
+    #menu { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+    #menu-ejercicios { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    #menu button, #menu-ejercicios button { min-height:170px; }
+    #menu .continuar { min-height:0; }
+    #menu-temas { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    #menu-temas .continuar { grid-column:1 / -1; }
+    .tarjeta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); column-gap:28px; padding:28px; }
+    .t-frente { display:flex; flex-direction:column; justify-content:center; }
+    .t-frente .palabra { font-size:72px; }
+    .t-frente .palabra.larga { font-size:48px; }
+    .t-frente .palabra.letra { font-size:140px; }
+    .t-frente .foto { max-height:300px; }
+    .tarjeta > .botones, .tarjeta > .teclas { grid-column:1 / -1; }
+    .teclas { display:block; margin:12px 0 0; text-align:center; font-size:13px; color:var(--suave); }
+    #tabla-hangul .letras { grid-template-columns:repeat(8,1fr); }
+    #tabla-hangul .letras.con-nombre { grid-template-columns:repeat(5,1fr); }
+    #lista .contenido { display:grid; grid-template-columns:1fr 1fr; column-gap:10px; align-items:start; }
+    #lista .contenido .acciones { grid-column:1 / -1; }
+    #ficha { left:220px; }
+    #estado-voz { left:calc(50% + 110px); }
+  }
+  @media (min-width:1200px) and (min-height:560px) {
+    #tabla-batchim, #tabla-pronombres, #tabla-numeros { display:grid; grid-template-columns:1fr 1fr; column-gap:28px; align-items:start; }
+  }
 </style>
 <script>
   // Aplica el tema guardado (o el del sistema) antes de pintar la página
@@ -223,8 +264,11 @@
 <header>
   <button id="btn-volver" class="oculto">‹ Volver</button>
   <h1 id="titulo">Tarjetas de coreano</h1>
+  <button id="btn-inicio" class="oculto" title="Ir al inicio" aria-label="Ir al inicio"></button>
   <button id="btn-tema" class="tema" title="Cambiar modo claro / noche"></button>
 </header>
+<div id="estado-voz" class="oculto" role="status"></div>
+<nav id="lateral" aria-label="Secciones"></nav>
 
 <main>
   <!-- INICIO -->
@@ -253,6 +297,7 @@
   <!-- CONFIGURACIÓN -->
   <section id="vista-config" class="oculto">
     <div class="menu" id="menu-config" style="margin-top:6px"></div>
+    <small style="display:block;margin-top:16px;color:var(--suave)">El sonido no son grabaciones: usa la voz de tu equipo o navegador. Algunas voces necesitan internet.</small>
   </section>
 
   <!-- GUÍA DEL EXCEL -->
@@ -950,6 +995,7 @@ async function leerExcel(u) {
 
 // ---------- Utilidades ----------
 const IC = Object.fromEntries(Object.entries({
+  casa:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
   oir:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
   libro:'<path d="M12 6C10 4.5 7 4 3 4v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',
   lapiz:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
@@ -967,13 +1013,49 @@ const IC = Object.fromEntries(Object.entries({
   luna:'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>'
 }).map(([k, d]) => [k, `<svg class="ic" viewBox="0 0 24 24">${d}</svg>`]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Indicador de sonido: avisa que la voz está cargando, sonando o que no sonó
+let vozTurno = 0, vozReloj = [], vozBoton = null, tocado = null;
+document.addEventListener("click", e => {
+  tocado = e.target.closest("button, .trozo, [data-oir]");
+  setTimeout(() => { tocado = null; }, 0);
+}, true);
+function pintarVoz(texto) {
+  const c = document.getElementById("estado-voz");
+  c.textContent = texto; c.classList.toggle("oculto", !texto);
+}
+function vozLimpiar() {
+  vozReloj.forEach(clearTimeout); vozReloj = [];
+  if (vozBoton) vozBoton.classList.remove("sonando");
+}
+function vozEstado(estado, turno) {
+  if (Number(turno) !== vozTurno) return; // aviso de un audio anterior
+  if (estado === "inicio") {
+    vozReloj.forEach(clearTimeout);
+    pintarVoz("Sonando…");
+    vozReloj = [setTimeout(() => vozEstado("fin", turno), 20000)];
+  } else if (estado === "fin") {
+    vozLimpiar(); pintarVoz("");
+  } else {
+    vozLimpiar();
+    pintarVoz("No sonó. Este equipo o navegador puede no tener voz en coreano.");
+    vozReloj = [setTimeout(() => pintarVoz(""), 6000)];
+  }
+}
 function hablar(texto) {
-  if (!("speechSynthesis" in window)) { alert("Tu navegador no tiene voz."); return; }
+  vozLimpiar(); pintarVoz("");
+  const turno = ++vozTurno;
+  vozBoton = tocado;
+  if (vozBoton) vozBoton.classList.add("sonando");
+  vozReloj = [setTimeout(() => pintarVoz("Cargando la voz…"), 700), setTimeout(() => vozEstado("error", turno), 7000)];
+  if (!("speechSynthesis" in window)) { vozEstado("error", turno); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texto);
   u.lang = "ko-KR"; u.rate = 0.85;
   const voz = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("ko"));
   if (voz) u.voice = voz;
+  u.onstart = () => vozEstado("inicio", turno);
+  u.onend = () => vozEstado("fin", turno);
+  u.onerror = () => vozEstado("error", turno);
   speechSynthesis.speak(u);
 }
 function barajar(a) { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -1080,12 +1162,12 @@ function mostrarTarjeta() {
   }
   const p = mazo[cola[0]];
   if (p.niveles) { tarjetaPronombre(zona, p); return; }
-  let html = `<div class="tarjeta">
+  let html = `<div class="tarjeta"><div class="t-frente">
     ${filtro === "todas" && p.tema ? `<div class="etiqueta">${esc(p.tema)}</div>` : ""}
     ${p.hangul ? "" : FOTOS[p.foto] ? `<img class="foto" alt="" src="${esc(FOTOS[p.foto])}">` : ""}
     <div class="palabra${String(p.ko).length > 7 ? " larga" : p.hangul ? " letra" : ""}">${trozos(p.ko)}</div>
     <button class="escuchar" id="btn-oir">${IC.oir} Escuchar</button>
-    <button class="abrir-todo" id="abrir-todo">Voltear todas</button>
+    </div><div class="t-detalle"><button class="abrir-todo" id="abrir-todo">Voltear todas</button>
     <div class="mini-grid">`;
   if (p.hangul) {
     html += mini("Sonido", `<strong>${esc(p.son)}</strong>`) + mini("Nombre", `${esc(p.nombre)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-nom">${IC.oir}</button>`)
@@ -1097,7 +1179,7 @@ function mostrarTarjeta() {
   if (p.sin) html += [["Sola o ante consonante", p.sin, `Suena ${p.suena}`], ["Ante vocal", p.con, anteVocal(p)]].map(([t, e, n]) => mini(t, `<div class="ejemplo-ko">${trozos(e[0])} <button class="escuchar" style="display:inline;margin:0" data-oir="${esc(e[0])}">${IC.oir}</button></div><div>${pintar(e[1])}</div><div class="ejemplo-es">${esc(e[2])}</div><small>${n}.</small>`, true)).join("");
   if (p.ej) html += mini("Ejemplo", `<div class="ejemplo-ko">${trozos(p.ej)} <button class="escuchar" style="display:inline;margin:0" id="btn-oir-ej">${IC.oir}</button></div><div class="ejemplo-es">${esc(p.ejes)}</div>`, true);
   }
-  html += `</div><div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div></div>`;
+  html += `</div></div><div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div><p class="teclas">Teclado: espacio voltea · → la sé · ← no la sé</p></div>`;
   zona.innerHTML = html;
 
   document.getElementById("btn-oir").onclick = () => hablar(p.oir || p.ko);
@@ -1129,16 +1211,16 @@ function botonesTarjeta() {
 // Pronombre: se ve en español y se voltean sus formas casual, cortés y formal
 function tarjetaPronombre(zona, p) {
   const oir = t => `<button class="escuchar" style="display:inline;margin:0" data-oir="${esc(t)}">${IC.oir}</button>`;
-  zona.innerHTML = `<div class="tarjeta">
+  zona.innerHTML = `<div class="tarjeta"><div class="t-frente">
     <div class="palabra${p.es.length > 7 ? " larga" : ""}">${esc(p.es)}</div>
     ${p.dic ? `<p style="text-align:center;margin:0 0 6px;font-size:20px"><b>${esc(p.dic)}</b> <small style="color:var(--suave)">${esc(p.dicRom)}</small> ${oir(p.dic)}</p>` : ""}
     <p class="nota" style="text-align:center">${esc(p.ejes)}</p>
-    <button class="abrir-todo" id="abrir-todo">Voltear todas</button>
+    </div><div class="t-detalle"><button class="abrir-todo" id="abrir-todo">Voltear todas</button>
     <div class="mini-grid">${p.niveles.map(n => mini(n.nivel, `<strong class="ejemplo-ko">${esc(n.ko)}</strong> · ${esc(n.rom)} ${oir(n.ko)}
       <div class="ejemplo-ko">${trozos(n.ej)} ${oir(n.ej)}</div>`, true)).join("")}
       ${mini("Cuándo se usa", esc(p.uso), true)}
-      ${p.frase ? mini("Frase larga", `<div class="ejemplo-ko">${trozos(p.frase)} ${oir(p.frase)}</div><div class="ejemplo-es">${esc(p.fraseEs)}</div>`, true) : ""}</div>
-    <div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div></div>`;
+      ${p.frase ? mini("Frase larga", `<div class="ejemplo-ko">${trozos(p.frase)} ${oir(p.frase)}</div><div class="ejemplo-es">${esc(p.fraseEs)}</div>`, true) : ""}</div></div>
+    <div class="botones"><button class="no" id="btn-no">No la sé</button><button class="si" id="btn-si">La sé</button></div><p class="teclas">Teclado: espacio voltea · → la sé · ← no la sé</p></div>`;
   zona.querySelectorAll("[data-oir]").forEach(b => b.onclick = e => { e.stopPropagation(); hablar(b.dataset.oir); });
   zona.querySelectorAll(".trozo").forEach(t => t.onclick = e => {
     e.stopPropagation();
@@ -1761,6 +1843,8 @@ function finEjercicio() {
 // ---------- Novedades ----------
 // Copia de NOTAS_DE_PARCHE.md: versión, fecha, cambios. La primera es la versión actual
 const NOVEDADES = [
+  ["1.25", "24-12-2026", ["En la computadora la app tiene otro diseño: menú fijo a la izquierda, tarjeta grande con los datos al costado y listas en columnas.", "Al estudiar en la computadora puedes usar el teclado: espacio voltea, → la sé, ← no la sé, ↑ escuchar."]],
+  ["1.24", "24-12-2026", ["En la barra de arriba hay un botón de casa para volver al inicio en un solo toque.", "El botón de audio se marca mientras suena, y la app avisa si la voz está cargando o no sonó."]],
   ["1.23", "23-12-2026", ["En el Excel modelo, el cuadro de «Ver ejemplo» es más pequeño, para que entre en más pantallas."]],
   ["1.22", "22-12-2026", ["En Agregar → Desde un Excel puedes descargar el Excel modelo, listo para llenar.", "Ahí mismo está la guía «Cómo llenar el Excel», paso a paso."]],
   ["1.21", "22-12-2026", ["Aviso más claro antes de reemplazar tus palabras, con opción de guardar una copia primero.", "Nuevo: «Recuperar mis palabras anteriores», por si te equivocas.", "«Sumar a mis palabras» y «Reemplazar todo» ya no están pegados."]],
@@ -1797,6 +1881,8 @@ function irA(n, volviendo) {
   document.getElementById("titulo").textContent = vistas[n];
   document.getElementById("btn-volver").classList.toggle("oculto", n === "inicio");
   btnTema.classList.toggle("oculto", n !== "inicio");
+  // La casa solo aparece cuando «Volver» no llega al inicio de un toque
+  document.getElementById("btn-inicio").classList.toggle("oculto", n === "inicio" || previas.length < 2);
   if (n === "inicio") mostrarInicio();
   if (n === "temas") mostrarTemas();
   if (n === "ejercicios") mostrarEjercicios();
@@ -1805,6 +1891,7 @@ function irA(n, volviendo) {
   pintarRecuperar();
   if (n === "lista") mostrarLista();
   cerrarFicha();
+  marcarLateral(n);
   scrollTo(0, 0);
 }
 // La usa también el botón «atrás» del celular. Devuelve false si ya está en el inicio
@@ -1816,6 +1903,8 @@ function volver() {
   return true;
 }
 document.getElementById("btn-volver").onclick = () => { cerrarFicha(); volver(); };
+document.getElementById("btn-inicio").innerHTML = IC.casa;
+document.getElementById("btn-inicio").onclick = () => { cerrarFicha(); irA("inicio"); };
 // Un solo uso por pantalla: agregar una palabra (o editarla) o cargar muchas
 function abrirAgregar(muchas) {
   const b = document.getElementById("bloque");
@@ -1862,6 +1951,31 @@ function mostrarTemas() {
 }
 
 // ---------- Modo claro / noche ----------
+// ---------- Computadora: menú lateral y teclado ----------
+const LATERAL = [["inicio", IC.casa, "Inicio"], ["temas", IC.libro, "Estudiar"], ["ejercicios", IC.lapiz, "Ejercicios"], ["hangul", "한", "Hangul"], ["batchim", "받", "Batchim"],
+  ["numeros", "123", "Números"], ["pronombres", "저", "Pronombres"], ["verbos", "해", "Verbos"], ["sumar", IC.mas, "Agregar"], ["config", IC.ajustes, "Configuración"]];
+const PADRE = { estudiar:"temas", ejercicio:"ejercicios", agregar:"sumar", guia:"sumar", lista:"config", novedades:"config" };
+const lateral = document.getElementById("lateral");
+lateral.innerHTML = LATERAL.map(([v, ic, t]) => `<button data-v="${v}"><span class="icono">${ic}</span>${t}</button>`).join("");
+lateral.querySelectorAll("button").forEach(b => b.onclick = () => {
+  if (cerrarAviso) return;
+  irA("inicio");
+  if (b.dataset.v !== "inicio") irA(b.dataset.v);
+});
+function marcarLateral(n) {
+  const v = PADRE[n] || n;
+  lateral.querySelectorAll("button").forEach(b => b.classList.toggle("activo", b.dataset.v === v));
+}
+document.addEventListener("keydown", e => {
+  if (actual !== "estudiar" || cerrarAviso || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const id = { " ":"abrir-todo", ArrowRight:"btn-si", ArrowLeft:"btn-no", ArrowUp:"btn-oir" }[e.key];
+  const b = id && document.getElementById(id);
+  if (!b) return;
+  e.preventDefault();
+  b.click();
+});
+
 const btnTema = document.getElementById("btn-tema");
 function pintarBotonTema() { btnTema.innerHTML = document.documentElement.dataset.tema === "oscuro" ? IC.sol : IC.luna; }
 btnTema.onclick = () => {
